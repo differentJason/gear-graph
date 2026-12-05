@@ -12,7 +12,9 @@ Checks (exit 1 on any failure):
              (after case, hyphen and plural folding), `close` never points up or down its own hierarchy
   ontology   every relation uses a declared predicate, and its subject and object fall in the predicate's
              domain and range facets
-  grounding  every concept that is not a `grouping` occurs in at least one manual: a term nobody uses is invented
+  grounding  every concept that is not a `grouping` occurs in at least one manual: a term nobody uses is invented.
+             A concept with `source: {kind: document, doc, approved}` was added after a reviewer approved its
+             `definition` for a document that uses it; that document is its grounding, so it is exempt.
 """
 import hashlib
 import json
@@ -54,6 +56,11 @@ def load():
         c["alt"] = [str(a) for a in c["alt"]]
         c["pref"] = str(c["pref"])
     return t
+
+
+def document_sourced(c):
+    """Added from a document after review, not found in the manuals (see `grounding` above)."""
+    return isinstance(c.get("source"), dict) and c["source"].get("kind") == "document"
 
 
 def labels_of(c):
@@ -216,7 +223,7 @@ def main():
     counts, sizes = count(t, manuals)
     for c in t["concepts"]:
         used = sum(sum(counts[lab].values()) for lab in labels_of(c))
-        if not c.get("grouping") and used == 0:
+        if not c.get("grouping") and not document_sourced(c) and used == 0:
             errors.append(f"{c['id']}: no label ({', '.join(labels_of(c))}) occurs in any manual; remove it or mark it grouping")
     for e in errors:
         print("FAIL  " + e)
@@ -235,6 +242,8 @@ def main():
         "concepts": [{
             "id": c["id"], "pref": c["pref"], "alt": c["alt"], "broader": c["broader"], "close": c["close"],
             "facet": facet_of[c["id"]], "tag": c["tag"], "grouping": bool(c.get("grouping")), **({"note": " ".join(c["note"].split())} if c.get("note") else {}),
+            **({"definition": " ".join(c["definition"].split())} if c.get("definition") else {}),
+            **({"source": {k: str(v) for k, v in c["source"].items()}} if c.get("source") else {}),
             "labels": {lab: dict(sorted(counts[lab].items())) for lab in labels_of(c)}} for c in t["concepts"]],
         "relations": [{"s": s, "p": p, "o": o} for s, p, o in t.get("relations", [])],
         "homographs": [{"label": h["label"], "senses": h["senses"], "counts": dict(sorted(counts[h["label"]].items()))} for h in t.get("homographs", [])],

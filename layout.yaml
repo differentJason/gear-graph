@@ -1,0 +1,108 @@
+# The permanent studio layout, as data. tools/plan_layout.py packs the items onto these surfaces, computes where
+# everything ends up and how much floor it needs, and writes data/layout.json. tools/validate_layout.py checks the
+# result against layout_rules.yaml.
+#
+# This file says WHICH surface and tier each item goes on, in what order, and the furniture's heights. It does NOT
+# say how long a surface is: lengths are computed from what sits on it (sizes from physical.yaml), so if the gear
+# changes, the furniture and the room size follow.
+#
+# Coordinates (cm), seen from above: the chair's swivel at the home position is (0, 0). +y points at the front wall
+# (the way the player faces at home), +x to the player's right. z is height above the floor.
+#
+# surface:
+#   side:   front | back | left | right    which wall the surface stands against, seen from the chair
+#   inner:  distance from the swivel to the surface's front edge (the edge the player faces)
+#   start:  front/back surfaces: x of the left end, or `center`; left/right surfaces: y of the end nearest the front wall
+#           (left/right surfaces run from there toward the back of the room)
+#   knee_space: true if the knees can go under it (a desk); the chair then gets closer and the knees don't hit it
+#   kind:   desk | riser | stand | platform | floor | wall   (what to build; see the build list on the layout page)
+#   tiers:  front to back. z = height of the tier's top, depth = how deep it is. `offset` puts a tier at a given distance
+#           behind the front edge instead of right behind the previous tier (for something under a desk).
+#   items:  [id, tier index, priority]. priority 1 = reachable from the surface's station by swivelling only;
+#           2 = after rolling the chair as close as it can get; 3 = stand-up gear (amp knobs, guitars on hangers);
+#           0 = not operated during play (no reach check). For foot gear: 1 = stomped while playing (leg reach is
+#           checked), 0 = always-on or set-and-forget (only checked to be low). Order = along the surface from its start (front/back: left to right as you face it).
+#           A tier may say `align: center` to centre its row on the surface.
+#
+# planned: things this layout needs that are not in the inventory yet (furniture-mounted gear, the patchbay).
+#          They are drawn and checked like everything else and listed on the shopping/build list.
+
+updated: 2026-10-25
+default_variant: ring
+
+planned:
+  desktop-rack:  {name: "Angled desktop rack, 8U", form: rack, operated: hands, w: 53, d: 30, h: 26, status: allowance,
+                  holds: [behringer-umc1820, patchbay-1, patchbay-2, behringer-umc404hd], rack_units: 8, shelf_units: {behringer-umc404hd: 2},
+                  note: "Generic 8U angled desktop rack (19 in). Holds the UMC1820 (1U), two 1U patchbays and the UMC404HD on a 2U rack shelf, with 3U to spare."}
+  patchbay-1:    {name: "TRS patchbay A (48 point)", form: rack, operated: hands, w: 48.26, d: 10, h: 4.445, status: planned, rack_units: 1, in: desktop-rack,
+                  note: "24 columns x 2 rows of 1/4 in TRS, half-normalled. Columns 1-12 are normalled to the interface inputs."}
+  patchbay-2:    {name: "TRS patchbay B (48 point)", form: rack, operated: hands, w: 48.26, d: 10, h: 4.445, status: planned, rack_units: 1, in: desktop-rack,
+                  note: "The remaining sources (top row) and spare inputs."}
+  display:       {name: "Display (shared by both computers)", form: computer, operated: none, w: 62, d: 20, h: 45, status: allowance,
+                  note: "One display with a KVM switch so the Mac and the Linux machine share it, along with the keyboard and mouse. Measure yours."}
+  qwerty:        {name: "Computer keyboard + mouse", form: desktop, operated: hands, w: 45, d: 15, h: 3, status: allowance}
+  headphone-hook: {name: "Headphone hook (AKG)", form: desktop, operated: hands, w: 5, d: 5, h: 10, status: planned}
+
+variants:
+  ring:
+    name: "Ring around the walls"
+    description: >-
+      Every wall carries two-tier furniture and the chair rolls in the open middle. Home faces the front wall: the
+      drum machines and Analog Four straight ahead, the computer keyboard on a tray under them, the display between
+      the monitors, and the FCB1010 and the guitar pedals under the desk at your feet (always-on pedals in the
+      back row). The KeyStep sits on the keyboard tray beside the computer keyboard. The guitars stand in the two
+      front corners, within reach of the chair. A quarter turn right is the patchbay rack and the Eurorack, with the
+      grooveboxes further along the right wall; a quarter turn left the Proteus and M1, then the small synths. The
+      amps sit on raised platforms along the back wall, either side of the door.
+    stations: {home: [0, 0]}
+    surfaces:
+      keyboard-tray:
+        {side: front, inner: 25, start: center, knee_space: true, kind: tray,
+         tiers: [{z: 66, depth: 20}],
+         items: [[qwerty, 0, 1], [arturia-keystep, 0, 1]]}
+      front-desk:
+        {side: front, inner: 40, start: center, knee_space: true, kind: desk,
+         tiers: [{z: 72, depth: 40, align: center}, {z: 84, depth: 30, align: center}],
+         items: [[akai-mpk-mini-mk3, 0, 2], [elektron-analog-four, 0, 1], [behringer-rd-9, 0, 1], [elektron-digitakt-mk1, 0, 1],
+                 [akai-apc20, 0, 2], [headphone-hook, 0, 2],
+                 [display, 1, 0]]}
+      foot-zone:
+        {side: front, inner: 40, start: center, knee_space: true, kind: floor,
+         tiers: [{z: 0, depth: 26, align: center}, {z: 3, depth: 27, align: center}, {z: 7, depth: 14, align: center}],
+         items: [[behringer-chromatic-tuner, 0, 1], [behringer-hell-babe, 0, 1], [behringer-fcb1010, 0, 1], [behringer-ultra-fuzz, 0, 1], [proco-rat, 0, 1],
+                 [behringer-ultra-tremolo, 1, 1], [electro-harmonix-modrex, 1, 1], [earthquaker-bit-commander, 1, 1], [sonicake-levitate, 1, 1],
+                 [behringer-digital-delay, 1, 1], [deadbeat-echolation-station, 1, 1],
+                 [behringer-gdi21, 2, 0], [tc-electronic-combo-deluxe-65, 2, 0], [sonicake-tonegroup-10-band-eq, 2, 0]]}
+      guitar-corner-left:
+        {side: front, inner: 40, start: -142, knee_space: false, kind: floor,
+         tiers: [{z: 0, depth: 50}],
+         items: [[schecter-ultra-iii, 0, 2]]}
+      guitar-corner-right:
+        {side: front, inner: 40, start: 101, knee_space: false, kind: floor,
+         tiers: [{z: 0, depth: 50}],
+         items: [[fender-mustang-bass, 0, 2]]}
+      right-side:
+        {side: right, inner: 72.5, start: 39.5, knee_space: true, kind: desk,
+         tiers: [{z: 72, depth: 40}, {z: 76, depth: 30}],
+         items: [[desktop-rack, 0, 1], [cre8audio-niftycase, 0, 2], [akai-timbre-wolf, 0, 2], [roland-mc-303, 0, 2],
+                 [custom-reel-case, 1, 2], [midi-thru5, 1, 0], [roland-tr-505, 1, 2], [akai-rhythm-wolf, 1, 2], [sonicware-liven-texture-lab, 1, 2]]}
+      left-keys:
+        {side: left, inner: 72.5, start: 39.5, knee_space: true, kind: stand,
+         tiers: [{z: 60, depth: 34}, {z: 74, depth: 36}],
+         items: [[emu-proteus-mps, 0, 2], [korg-microkorg, 1, 2], [line-mixer-4ch, 1, 2]]}   # keys mixer beside the microKORG: planner's choice, not the owner's   # microKORG in the M1's spot "for now" (owner, 2026-12-04)
+      left-bench:
+        {side: left, inner: 72.5, start: -76.3, knee_space: true, kind: desk,
+         tiers: [{z: 72, depth: 40}, {z: 82, depth: 30}],
+         items: [[donner-b1, 0, 2], [dreadbox-typhon, 0, 2], [behringer-k2, 1, 2], [korg-sq-64, 1, 2]]}
+      computers:
+        {side: left, inner: 97.5, start: -100, knee_space: true, kind: floor,
+         tiers: [{z: 0, depth: 45}],
+         items: [[linux-workstation, 0, 0], [mac-mini-m4, 0, 0]]}
+      amps-left:
+        {side: back, inner: 163.0, start: -36.7, knee_space: false, kind: platform,
+         tiers: [{z: 35, depth: 42}],
+         items: [[roland-kc-150, 0, 2], [roland-kc-100, 0, 2]]}
+      amps-right:
+        {side: back, inner: 163.0, start: 129.3, knee_space: false, kind: platform,
+         tiers: [{z: 35, depth: 42}],
+         items: [[laney-150w-bass-amp, 0, 2]]}

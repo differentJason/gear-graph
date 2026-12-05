@@ -1,0 +1,137 @@
+# Physical facts about each piece of gear: footprint, height, weight, and how it is operated. The layout planner
+# (tools/plan_layout.py) reads this file. tools/check_physical.py verifies it.
+#
+# Units: centimetres and kilograms.
+# w = side to side as you face the controls, d = front to back, h = height (feet and knobs included where the source says so).
+#
+# status (one per item, applies to its numbers):
+#   manual         = taken from the maker's spec table in a manual we hold locally (sources/, git-ignored).
+#                    `quote` is copied from that page, and check_physical.py re-finds it in the PDF text and re-parses the numbers.
+#   web            = a single web listing (maker or retailer). `quote` is the listing's own line, `url` the page.
+#   owner-measured = measured by the owner with a tape measure (wins over everything else).
+#   allowance      = NOT a fact: a planning size so the layout can be drawn at all. Every allowance is on the
+#                    "measure these" list and the validator warns about it until it is replaced.
+#
+# operated: hands | feet | none (none = nothing to reach, e.g. a computer or monitor).
+# form:     desktop | keyboard | rack | pedal | amp | instrument | case | computer | speaker.
+# audio_outs: main outputs that go to the patchbay (the owner: "main outs are used on everything"). Counted from the
+#             panel; status `assumed` until the owner confirms. 0 = feeds something else (pedals feed the guitar chain).
+# midi_in: has a MIDI input that the permanent setup should feed. Also `assumed` until confirmed.
+#
+# Manuals sometimes print the axis labels in the wrong order. Where a label contradicts the device's obvious shape,
+# `note` says how it was read.
+
+updated: 2026-10-25
+connection_status: assumed     # audio_outs and midi_in below: proposed by the assistant from panel layouts, not owner-confirmed
+
+items:
+  # --- interfaces, computers, monitoring ---
+  behringer-umc1820: {form: rack, operated: hands, w: 48.3, d: 13.0, h: 4.6, kg: 1.8, status: manual,
+    quote: "Dimensions (H x W x D) 46 x 483 x 130 mm", quote_kg: "Weight 1.8 kg", rack_units: 1}
+  behringer-umc404hd: {form: desktop, operated: hands, w: 29.2, d: 13.0, h: 4.6, kg: 1.2, status: manual,
+    quote: "45.81 x 292 x 130 mm", quote_kg: "Weight 1.2 kg", note: "First column of a shared five-model table; the UMC404HD is the first model."}
+  mac-mini-m4: {form: computer, operated: none, w: 12.7, d: 12.7, h: 5.0, status: web, url: "https://www.apple.com/mac-mini/specs/",
+    quote: "5.0 inches (12.7 cm) ... 2.0 inches (5.0 cm)", quote_unit: in, note: "Apple's page now lists newer models in the same chassis as the M4. Weight not taken."}
+  linux-workstation: {form: computer, operated: none, w: 20, d: 45, h: 45, status: allowance, note: "Model unknown. A mid-tower allowance; measure it, or say if it is a laptop."}
+  yamaha-hs4: {form: speaker, operated: none, w: 15.0, d: 21.3, h: 24.0, kg: 3.7, status: manual,
+    quote: "150×240×213 mm", quote_kg: "3.7 kg", note: "One speaker (the left/powered side, the larger and heavier of the pair). The manual's order is W×H×D."}
+
+  # --- controllers ---
+  akai-mpk-mini-mk3: {form: keyboard, operated: hands, w: 31.8, d: 18.1, h: 4.4, kg: 0.75, status: manual,
+    quote: "31.8 cm x 18.1 cm x 4.4 cm", quote_kg: "0.75 kg", midi_in: false}
+  akai-apc20: {form: desktop, operated: hands, w: 29.5, d: 33.3, h: 5.7, kg: 1.7, status: web, url: "https://akaipro.com/apc20",
+    quote: "29.5 x 33.3 x 5.7 cm", quote_kg: "3.8 lbs", note: "Maker's page; height is to the CUE knob."}
+  behringer-fcb1010: {form: pedal, operated: feet, w: 68.6, d: 22.1, h: 6.1, kg: 4.34, status: manual,
+    quote: "approx. 2.4 x 8.7 x 27\"", quote_kg: "approx. 9.5 lbs / 4.34 kg", note: "Labelled H x W x D, but the 27-inch figure is the long side, so it is read as H 2.4, D 8.7, W 27 inches."}
+  arturia-keystep: {form: keyboard, operated: hands, w: 48.3, d: 15.2, h: 3.8, kg: 1.4, status: allowance, midi_in: true,
+    note: "Retailer listings disagree (48.3 x 15.2 x 3.8 cm 1.4 kg vs 56 x 18.5 x 8 cm 1.7 kg) and the manual has no spec table. The smaller figure is used for planning; measure it."}
+
+  # --- synths, samplers, sequencers ---
+  elektron-analog-four: {form: desktop, operated: hands, w: 38.5, d: 22.5, h: 8.2, kg: 2.4, status: manual,
+    quote: "Dimensions: W385 × D225 × H82 mm", quote_kg: "Weight: approximately 2.4 kg", audio_outs: 2, midi_in: true}
+  elektron-digitakt-mk1: {form: desktop, operated: hands, w: 21.5, d: 17.6, h: 6.3, kg: 1.45, status: manual,
+    quote: "Dimensions: W 215 × D 176 × H 63 mm", quote_kg: "Weight: approximately 1.45 kg", audio_outs: 2, midi_in: true}
+  donner-b1: {form: desktop, operated: hands, w: 32.3, d: 13.0, h: 5.4, kg: 0.66, status: manual,
+    quote: "54*323*130mm", quote_kg: "0.66kg", audio_outs: 1, midi_in: true}
+  behringer-k2: {form: desktop, operated: hands, w: 42.4, d: 13.6, h: 9.5, kg: 1.8, status: manual,
+    quote: "95 x 424 x 136 mm", quote_kg: "1.8 kg", audio_outs: 1, midi_in: true}
+  dreadbox-typhon: {form: desktop, operated: hands, w: 23.0, d: 13.0, h: 6.0, kg: 1.0, status: manual,
+    quote: "Dimensions: 23 x 13 x 6 cm", quote_kg: "Weight: 1kg", audio_outs: 2, midi_in: true}
+  korg-m1: {form: keyboard, operated: hands, w: 105.8, d: 35.6, h: 11.0, kg: 13.5, status: manual,
+    quote: "1058 (W) x 356 (D) x 110 (H)", quote_unit: mm, quote_kg: "13.5 kg", audio_outs: 2, midi_in: true}
+  emu-proteus-mps: {form: keyboard, operated: hands, w: 100.3, d: 33.0, h: 8.3, kg: 10.34, status: manual,
+    quote: "Dimensions: H: 3.25\" W: 13\" L: 39.5\"", quote_kg: "Weight: 22.8 lb (10.34 Kg)", audio_outs: 2, midi_in: true,
+    note: "The manual's W (13 in) is front to back and L (39.5 in) is the keyboard's length."}
+  korg-microkorg: {form: keyboard, operated: hands, w: 52.4, d: 23.2, h: 7.0, kg: 2.2, status: manual,
+    quote: "524 x 232 x 70 mm", quote_kg: "2.2kg", audio_outs: 2, midi_in: true}
+  line-mixer-4ch: {form: desktop, operated: hands, w: 20, d: 15, h: 6, status: allowance, audio_outs: 2,
+    note: "Make and model not stated. A small 4-channel line mixer allowance; measure it, or give the model."}
+  roland-mc-303: {form: desktop, operated: hands, w: 37.8, d: 24.4, h: 9.1, kg: 3.0, status: manual,
+    quote: "378(W) x 244(D) x 91(H)mm", quote_kg: "3.0Kg", audio_outs: 2, midi_in: true}
+  akai-timbre-wolf: {form: desktop, operated: hands, w: 42.7, d: 34.8, h: 7.9, kg: 3.9, status: manual,
+    quote: "427 mm x 348 mm x 79 mm", quote_kg: "3.9 kg", audio_outs: 1, midi_in: true}
+  sonicware-liven-texture-lab: {form: desktop, operated: hands, w: 29.7, d: 17.6, h: 4.8, kg: 0.79, status: web,
+    url: "https://www.thomann.de/ie/sonicware_liven_texture_lab.htm", quote: "297 × 176 × 48 mm", quote_kg: "790 g", audio_outs: 2, midi_in: true,
+    note: "Retailer listings (several agree); the manual has no spec table."}
+  korg-sq-64: {form: desktop, operated: hands, w: 34.1, d: 11.9, h: 3.9, kg: 1.0, status: manual,
+    quote: "Dimensions (W x D x H): 341 × 119 × 39 mm", quote_kg: "Weight: 1.0 kg", audio_outs: 0, midi_in: true}
+
+  # --- drum machines ---
+  behringer-rd-9: {form: desktop, operated: hands, w: 47.7, d: 26.4, h: 7.8, kg: 3.0, status: manual,
+    quote: "78 x 477 x 264 mm", quote_kg: "Weight 3.0 kg", audio_outs: 1, midi_in: false, note: "Master clock: it sends MIDI, nothing feeds it."}
+  roland-tr-505: {form: desktop, operated: hands, w: 30.5, d: 17.5, h: 7.5, kg: 0.82, status: manual,
+    quote: "305(W) X 175(D) X 75(H) mm", quote_kg: "820 g", audio_outs: 2, midi_in: true}
+  akai-rhythm-wolf: {form: desktop, operated: hands, w: 31.5, d: 22.1, h: 5.1, kg: 2.1, status: manual,
+    quote: "12.4\" x 8.7\" x 2.0\"", quote_kg: "2.1 kg", audio_outs: 1, midi_in: true}
+
+  # --- MIDI ---
+  midi-thru5: {form: desktop, operated: none, w: 6.4, d: 8.3, h: 3.4, kg: 0.1, status: manual,
+    quote: "82.5 mm (L) x 64 mm (W) x 33.5 mm (H)", quote_kg: "96 g"}
+
+  # --- Eurorack cases ---
+  cre8audio-niftycase: {form: case, operated: hands, w: 44.6, d: 18.6, h: 6.8, kg: 1.8, status: web,
+    url: "https://turramusic.com.au/products/cre8audio-niftycase-modular-case", quote: "6.8 cm x 44.6 cm x 18.6 cm", quote_kg: "1.8kg",
+    note: "Retailer listings don't say which figure is which; read as W 44.6 (84 HP + sides), D 18.6, H 6.8. The case is wedge-shaped, so measure it."}
+  custom-reel-case: {form: case, operated: hands, w: 50, d: 30, h: 40, status: allowance,
+    note: "Owner-built from a reel-to-reel deck: 1U + two 3U rows of 84 HP (84 HP = 42.7 cm of rail). Allowance only: measure width, depth, height, weight and the face angle."}
+
+  # --- guitars, bass, amps ---
+  schecter-ultra-iii: {form: instrument, operated: hands, w: 35, d: 45, h: 100, status: allowance, note: "Floor space for the guitar on a floor stand (stand footprint x guitar length); not measured."}
+  fender-mustang-bass: {form: instrument, operated: hands, w: 35, d: 45, h: 105, status: allowance, note: "Floor space for the bass on a floor stand; not measured."}
+  laney-150w-bass-amp: {form: amp, operated: hands, w: 60, d: 40, h: 60, kg: 30, status: allowance,
+    note: "Model unconfirmed (see the inventory). A generous 150 W bass-combo allowance; read the badge and measure it."}
+  roland-kc-150: {form: amp, operated: hands, w: 48.0, d: 29.5, h: 43.5, kg: 15.5, status: manual,
+    quote: "480 (W) x 295 (D) x 435 (H) mm", quote_kg: "15.5 kg", audio_outs: 0}
+  roland-kc-100: {form: amp, operated: hands, w: 47.8, d: 27.3, h: 43.0, kg: 14.5, status: manual,
+    quote: "478 (W) x 273 (D) x 430 (H)mm", quote_kg: "32 Ibs", audio_outs: 0,
+    note: "The scanned manual's kg figure reads '145 kg' (an OCR loss of the decimal point); 32 lb = 14.5 kg is used."}
+
+  # --- guitar chain: DIs/preamps (the chain's outputs) and pedals ---
+  behringer-gdi21: {form: pedal, operated: feet, w: 9.9, d: 12.7, h: 5.1, kg: 0.46, status: manual,
+    quote: "approx. 5 x 3 9/10 x 2\"", quote_kg: "0.46 kg", audio_outs: 1,
+    note: "Labelled H x W x D, but a stompbox is 2 in high and 5 in deep, so it is read as D 5, W 3.9, H 2 inches."}
+  tc-electronic-combo-deluxe-65: {form: pedal, operated: feet, w: 11.3, d: 13.6, h: 5.1, kg: 0.53, status: web,
+    url: "https://www.andertons.co.uk/guitar-dept/guitar-pedals/preamp-pedals/tc-electronic-ampworx-vintage-combo-deluxe-65-preamp-pedal",
+    quote: "11.3 x 13.6 x 5.1 cm", quote_kg: "0.53 kg", audio_outs: 1, note: "An AmpWorx preamp pedal, not a combo amp."}
+  behringer-hell-babe: {form: pedal, operated: feet, w: 12.0, d: 25.4, h: 9.9, kg: 0.46, status: manual,
+    quote: "approx. 99 mm (3 9/10\") x 120 mm (4 3/4\") x 254 mm (10\")", quote_kg: "approx. 0.46 kg", audio_outs: 0}
+  behringer-ultra-tremolo: {form: pedal, operated: feet, w: 7.0, d: 12.3, h: 5.4, kg: 0.33, status: manual,
+    quote: "approx. 54 x 70 x 123 mm", quote_kg: "approx. 0.33 kg", audio_outs: 0}
+  behringer-digital-delay: {form: pedal, operated: feet, w: 7.0, d: 12.3, h: 5.4, kg: 0.33, status: manual,
+    quote: "approx. 54 mm (2 ⅛\") x 70 mm (2 ¾\") x 123 mm (4 4/5\")", quote_kg: "approx. 0.33 kg", audio_outs: 0}
+  behringer-chromatic-tuner: {form: pedal, operated: feet, w: 7.0, d: 12.3, h: 5.4, kg: 0.33, status: manual,
+    quote: "approx. 54 mm (2 1/8\") x 70 mm (2 3/4\") x 123 mm (4 4/5\")", quote_kg: "approx. 0.33 kg", audio_outs: 0}
+  behringer-ultra-fuzz: {form: pedal, operated: feet, w: 7.0, d: 12.3, h: 5.4, status: allowance, audio_outs: 0,
+    note: "Probably the same Behringer stomp housing as the tremolo, but no manual says so; measure it."}
+  electro-harmonix-modrex: {form: pedal, operated: feet, w: 14.6, d: 12.1, h: 6.4, status: web, url: "https://www.ehx.com/products/mod-rex/",
+    quote: "5.75 x 4.75 x 2.5", quote_unit: in, audio_outs: 0, midi_in: true, note: "Maker's page, inches; read as W x D x H."}
+  earthquaker-bit-commander: {form: pedal, operated: feet, w: 12.1, d: 6.4, h: 5.7, status: web, url: "https://www.earthquakerdevices.com/bit-commander",
+    quote: "4.75 x 2.50 x 2.25 in. (121 x 64 x 57 mm)", audio_outs: 0,
+    note: "Maker's page. EarthQuaker lists length first; the long side may run front to back, so the footprint is the same either way."}
+  proco-rat: {form: pedal, operated: feet, w: 10, d: 14, h: 6, status: allowance, audio_outs: 0, note: "No spec page found; measure it."}
+  sonicake-tonegroup-10-band-eq: {form: pedal, operated: feet, w: 7, d: 12.5, h: 5.5, status: allowance, audio_outs: 0, note: "Measure it."}
+  sonicake-levitate: {form: pedal, operated: feet, w: 7, d: 12.5, h: 5.5, status: allowance, audio_outs: 0, note: "Measure it."}
+  deadbeat-echolation-station: {form: pedal, operated: feet, w: 12, d: 14, h: 6, status: allowance, audio_outs: 0, note: "Measure it."}
+
+# In scope but nothing to place: the headphones hang on a hook (the planner puts one at the centre desk).
+no_footprint: [akg-open-back-headphones, cme-u2midi-pro]   # the U2MIDI Pro is a USB-MIDI cable: no desk space

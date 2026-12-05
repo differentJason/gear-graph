@@ -48,6 +48,17 @@ Written so a reader can judge how far to trust the project. Current counts are o
   shows it is coherent and used in the manuals, not that it is the best model.
 - **Only manual vocabulary is covered.** Eurorack modules have no manuals here, so their vocabulary is absent.
 
+## Studio layout
+
+- **The body numbers are defaults**, not the owner's measurements, and the reach rules are distances only: something
+  can pass on paper and still feel wrong. Sit at the furniture before building it.
+- **14 sizes are planning allowances** (the custom case, the Laney, the KeyStep, several pedals, the guitars, the
+  computer, the display), and the room size depends on them.
+- **The real room is not modelled**: the door position is what the layout needs, not where the door is. Windows,
+  outlets and heating are absent.
+- **Which instruments have MIDI inputs and how many audio outputs** each has is the assistant's reading of the panels,
+  not owner-confirmed.
+
 ## Evaluation
 
 - **The golden set is small** (22 questions, 17 answerable), and one label is known to be too strict.

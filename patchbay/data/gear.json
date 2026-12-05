@@ -1,6 +1,6 @@
 {
- "generated": "2026-10-10T15:14:50",
- "kb_commit": "f8d9af4-dirty",
+ "generated": "2026-12-04T19:08:01",
+ "kb_commit": "a160390-dirty",
  "media": [
   "audio",
   "midi",
@@ -320,6 +320,27 @@
      "evidence": "default for category 'audio-interface' (not found in the manual)"
     }
    ]
+  },
+  {
+   "id": "line-mixer-4ch",
+   "name": "4-channel line mixer",
+   "manufacturer": "",
+   "model": "",
+   "category": "mixer",
+   "group": "MIDI & utility",
+   "in_use": true,
+   "role": "",
+   "note": "Added 2026-11-10 from the owner's routing answer: the E-mu Proteus MPS and Korg M1 go through it into UMC1820 Input 5/6 (setup main-studio-overbridge). Make and model not stated.",
+   "icon": "icons/line-mixer-4ch.svg",
+   "icon_kind": "drawn",
+   "specs": {},
+   "placement": null,
+   "hp": null,
+   "format": "3U",
+   "panel": null,
+   "supply_load": null,
+   "midi": null,
+   "ports": []
   },
   {
    "id": "yamaha-hs4",
@@ -1157,6 +1178,13 @@
      "source": "connections"
     },
     {
+     "name": "USB",
+     "dir": "bidir",
+     "evidence": "connections.yaml (owner-stated)",
+     "medium": "usb",
+     "source": "connections"
+    },
+    {
      "name": "main out (L/R)",
      "dir": "out",
      "evidence": "connections.yaml (owner-stated)",
@@ -1560,9 +1588,9 @@
    "model": "M1",
    "category": "synth",
    "group": "Synths & drum machines",
-   "in_use": true,
+   "in_use": false,
    "role": "",
-   "note": "",
+   "note": "Set aside 2026-12-04: the owner said the new microKORG replaces the M1 \"for now\" (its stand spot and MIDI channel 3). Its MIDI output slot already went to the Proteus MPS on 2026-10-10.",
    "icon": "icons/korg-m1.svg",
    "icon_kind": "drawn",
    "specs": {},
@@ -1571,11 +1599,7 @@
    "format": "3U",
    "panel": null,
    "supply_load": null,
-   "midi": {
-    "in": 3,
-    "out": 3,
-    "note": "Set in GLOBAL mode, F5-1 (Global MIDI channel) -- verified in the OCR'd owner's manual 2026-09-23. In Combination/Multi use, each Timbre also has its own receive channel (Combination F2-1 MIDI CH); only Timbres on the Global channel sound from the M1's own keyboard."
-   },
+   "midi": null,
    "ports": [
     {
      "name": "MIDI OUT",
@@ -1814,6 +1838,74 @@
      "evidence": "connections.yaml (owner-stated)",
      "medium": "midi",
      "source": "connections"
+    }
+   ]
+  },
+  {
+   "id": "korg-microkorg",
+   "name": "Korg microKORG",
+   "manufacturer": "Korg",
+   "model": "microKORG (2002)",
+   "category": "synth",
+   "group": "Synths & drum machines",
+   "in_use": true,
+   "role": "",
+   "note": "Bought 2026-12-04 (used, $180; the owner had sold one earlier and bought another). Original 2002 model, not the microKORG S or microKORG 2: confirmed by its MIDI identity reply (Korg family 58 00, member 11 = 'micro KORG', firmware major 1) on 2026-12-04. 37-key analog-modelling synth/vocoder. Official owner's manual ingested 2026-12-04. MIDI IN/OUT on the CME U2MIDI Pro (owner, 2026-12-04).",
+   "icon": "icons/korg-microkorg.svg",
+   "icon_kind": "drawn",
+   "specs": {},
+   "placement": null,
+   "hp": null,
+   "format": "3U",
+   "panel": null,
+   "supply_load": null,
+   "midi": {
+    "in": 3,
+    "out": 3,
+    "note": "Owner set MIDI CH 3 on 2026-12-04; verified the same day by a Global Data Dump request on channel 3 (reply reads MIDI Ch 3; that reply comes from the edit buffer, so it shows the setting, not that it was written to memory). Takes the Korg M1's channel 3 when the microKORG replaced it \"for now\" (owner, 2026-12-04). Before that the unit was on ch 1 (All Data dump, 2026-12-04). No main-studio MIDI cable to it is recorded yet."
+   },
+   "ports": [
+    {
+     "name": "Audio In 1",
+     "dir": "in",
+     "evidence": "korg-microkorg-manual/24-audio-in-1-vocoder.md (bold jack label; manual text is not copied)",
+     "medium": "audio",
+     "source": "manual"
+    },
+    {
+     "name": "CLOCK",
+     "dir": "bidir",
+     "evidence": "korg-microkorg-manual/44-midi.md (bold jack label; manual text is not copied)",
+     "medium": "midi",
+     "source": "manual"
+    },
+    {
+     "name": "MIDI IN",
+     "dir": "in",
+     "evidence": "connections.yaml (owner-stated)",
+     "medium": "midi",
+     "source": "connections"
+    },
+    {
+     "name": "MIDI OUT",
+     "dir": "out",
+     "evidence": "connections.yaml (owner-stated)",
+     "medium": "midi",
+     "source": "connections"
+    },
+    {
+     "name": "PITCH",
+     "dir": "bidir",
+     "evidence": "korg-microkorg-manual/44-midi.md (bold jack label; manual text is not copied)",
+     "medium": "midi",
+     "source": "manual"
+    },
+    {
+     "name": "Audio Out",
+     "dir": "out",
+     "medium": "audio",
+     "source": "default",
+     "evidence": "default for category 'synth' (not found in the manual)"
     }
    ]
   },
@@ -2377,6 +2469,70 @@
    "role": "",
    "note": "1-in/5-out MIDI thru box. Equipment List.md wrote 'MIDI Thru5 WC'; the owner believes WC is a typo, so the name is kept as MIDI Thru5. FLAG (2026-09-23, assistant, not owner-confirmed): a manual search found an official CME product literally named 'MIDI Thru5 WC' (WC = its Bluetooth-MIDI variant) at cme-pro.com, matching the original 'WC' spelling exactly -- it may not be a typo after all, and the manufacturer may be CME rather than unknown. Owner should confirm against the physical unit before this is treated as fact.",
    "icon": "icons/midi-thru5.svg",
+   "icon_kind": "drawn",
+   "specs": {},
+   "placement": null,
+   "hp": null,
+   "format": "3U",
+   "panel": null,
+   "supply_load": null,
+   "midi": null,
+   "ports": [
+    {
+     "name": "MIDI In",
+     "dir": "in",
+     "medium": "midi",
+     "source": "default",
+     "evidence": "default for category 'midi-utility' (not found in the manual)"
+    },
+    {
+     "name": "MIDI Out 1",
+     "dir": "out",
+     "medium": "midi",
+     "source": "default",
+     "evidence": "default for category 'midi-utility' (not found in the manual)"
+    },
+    {
+     "name": "MIDI Out 2",
+     "dir": "out",
+     "medium": "midi",
+     "source": "default",
+     "evidence": "default for category 'midi-utility' (not found in the manual)"
+    },
+    {
+     "name": "MIDI Out 3",
+     "dir": "out",
+     "medium": "midi",
+     "source": "default",
+     "evidence": "default for category 'midi-utility' (not found in the manual)"
+    },
+    {
+     "name": "MIDI Out 4",
+     "dir": "out",
+     "medium": "midi",
+     "source": "default",
+     "evidence": "default for category 'midi-utility' (not found in the manual)"
+    },
+    {
+     "name": "MIDI Out 5",
+     "dir": "out",
+     "medium": "midi",
+     "source": "default",
+     "evidence": "default for category 'midi-utility' (not found in the manual)"
+    }
+   ]
+  },
+  {
+   "id": "cme-u2midi-pro",
+   "name": "CME U2MIDI Pro",
+   "manufacturer": "CME",
+   "model": "U2MIDI Pro",
+   "category": "midi-utility",
+   "group": "MIDI & utility",
+   "in_use": true,
+   "role": "",
+   "note": "USB-MIDI cable interface (1 in / 1 out). Added 2026-12-04: the owner said the microKORG is attached 'via usb2midi', and ALSA on the Linux workstation lists 'U2MIDI Pro MIDI 1'. Used for SysEx dumps.",
+   "icon": "icons/cme-u2midi-pro.svg",
    "icon_kind": "drawn",
    "specs": {},
    "placement": null,

@@ -1,6 +1,6 @@
 {
  "generated_by": "tools/query_graph.py",
- "graph_sha256": "a493267e2d14545c1d9e14eeb6771cc33e48081316207f96fdca2c79069ca9d5",
+ "graph_sha256": "b290ed4aad885966de8d634765c7a1904eb0195b8f0a79db4ae5964251282c99",
  "answers": [
   {
    "id": "q1",
@@ -41,12 +41,12 @@
    "id": "q4",
    "question": "What does the Korg M1 feed?",
    "answer": [
-    "nothing recorded (not the same as nothing connected)"
+    "audio: 4-channel line mixer"
    ],
    "checks": {
     "hand": "pass"
    },
-   "note": "An empty answer here means the wiring was not stated, not that the M1 is unplugged."
+   "note": "Updated 2026-12-04: the expectation was stale since the 2026-11-10 routing commit. The M1 has been set aside since 2026-12-04 (in_use: false), but this link stays as its last recorded routing."
   },
   {
    "id": "q5",
@@ -67,7 +67,7 @@
    "id": "q6",
    "question": "Which items have no recorded connection, by category?",
    "answer": [
-    "36 items have no confirmed connection, placement or supply link",
+    "35 items have no confirmed connection, placement or supply link",
     "amp: 3",
     "bass: 1",
     "controller: 2",
@@ -86,7 +86,7 @@
     "pedal-utility: 1",
     "pedal-wah: 1",
     "software: 2",
-    "synth: 3"
+    "synth: 2"
    ],
    "checks": {
     "cross": "pass"
@@ -109,12 +109,12 @@
    "id": "q8",
    "question": "Which concepts do different manufacturers name differently in their manuals?",
    "answer": [
-    "28 concepts are named differently by different manufacturers",
+    "27 concepts are named differently by different manufacturers",
     "envelope: 'EG' (Dreadbox, Korg); 'envelope' (After Later Audio, Akai Professional, Antumbra, Arturia, Behringer, Cosmotronic, Donner, E-mu Systems, EarthQuaker Devices, Elektron, Intellijel, Moth Hunter Mods, Roland, Tiptop Audio, maker not recorded); 'envelope = envelope generator (tie)' (Cre8audio); 'envelope generator' (Sonicware)",
-    "high-pass: 'HPF' (Behringer, Electro-Harmonix, Sonicware); 'high-pass' (After Later Audio, Dreadbox, Roland); 'high-pass = highpass (tie)' (Tiptop Audio); 'highpass' (Elektron)",
-    "control-change: 'CC' (Akai Professional, Antumbra, Arturia, Cre8audio, Dreadbox, Elektron, Roland); 'control change' (Behringer, Electro-Harmonix, Korg, Sonicware)",
-    "waveform: 'wave' (Akai Professional, Cre8audio, Donner, Dreadbox, E-mu Systems, EarthQuaker Devices, Electro-Harmonix, Intellijel, Roland, Sonicware, Synthrotek, Tiptop Audio); 'wave = waveform (tie)' (Jake's Custom Shop); 'waveform' (After Later Audio, Antumbra, Behringer, Elektron, Korg, maker not recorded)",
-    "audio-in: 'audio in' (Behringer); 'audio input' (After Later Audio, Antumbra, Cosmotronic, Cre8audio, Dreadbox, Elektron, Erica Synths, Intellijel, Tiptop Audio, Yamaha); 'line in' (E-mu Systems, Sonicware)"
+    "high-pass: 'HPF' (Behringer, Electro-Harmonix, Korg, Sonicware); 'high-pass' (After Later Audio, Dreadbox, Roland); 'high-pass = highpass (tie)' (Tiptop Audio); 'highpass' (Elektron)",
+    "control-change: 'CC' (Akai Professional, Antumbra, Arturia, Cre8audio, Dreadbox, Elektron, Korg, Roland); 'control change' (Behringer, Electro-Harmonix, Sonicware)",
+    "waveform: 'wave' (Akai Professional, Cre8audio, Donner, Dreadbox, E-mu Systems, EarthQuaker Devices, Electro-Harmonix, Intellijel, Roland, Sonicware, Synthrotek, Tiptop Audio); 'wave = waveform (tie)' (Jake's Custom Shop, Korg); 'waveform' (After Later Audio, Antumbra, Behringer, Elektron, maker not recorded)",
+    "audio-in: 'audio in' (Behringer, Korg); 'audio input' (After Later Audio, Antumbra, Cosmotronic, Cre8audio, Dreadbox, Elektron, Erica Synths, Intellijel, Tiptop Audio, Yamaha); 'line in' (E-mu Systems, Sonicware)"
    ],
    "checks": {
     "cross": "pass"
@@ -138,6 +138,7 @@
     "Elektron Digitakt Mk1: envelope, lfo",
     "Intellijel Quadratt 1U: adsr, envelope, lfo",
     "Korg M1 (1993): envelope, lfo",
+    "Korg microKORG: adsr, envelope, lfo",
     "Roland MC-303: envelope, lfo",
     "Sonicware Liven Texture Lab: envelope, lfo",
     "Tiptop Audio Forbidden Planet filter: envelope, lfo",
@@ -175,10 +176,10 @@
    "id": "q12",
    "question": "Which knowledge-base datasets does the Patchbay read, and how many knowledge-graph vertices does each one define or describe?",
    "answer": [
-    "connections.yaml: 43 knowledge-graph vertices",
-    "inventory.yaml: 79 knowledge-graph vertices",
+    "connections.yaml: 47 knowledge-graph vertices",
+    "inventory.yaml: 82 knowledge-graph vertices",
     "midi_channels.yaml: 14 knowledge-graph vertices",
-    "tools/image_manifest.yaml: 79 knowledge-graph vertices"
+    "tools/image_manifest.yaml: 82 knowledge-graph vertices"
    ],
    "checks": {
     "cross": "pass"
@@ -189,7 +190,7 @@
    "id": "q13",
    "question": "Where is clock and sync covered: how many manuals, which sections of each app's docs, and which code?",
    "answer": [
-    "32 manuals",
+    "33 manuals",
     "Documentation site docs: Choices the owner made that changed the outcome",
     "Patchbay docs: Eurorack, Patching cables, Session file format, Using it",
     "code: patchbay/tools/extract_ports.py, patchbay/web/app.js, tools/build_public.py, tools/viz_graph.py"
@@ -221,9 +222,9 @@
    "id": "q15",
    "question": "Which concepts do our apps use that no manual does, and how many manual concepts do our apps never mention?",
    "answer": [
-    "55 concepts are used by both the manuals and the apps",
+    "57 concepts are used by both the manuals and the apps",
     "used only by the apps: none",
-    "59 manual concepts are not mentioned by any app"
+    "57 manual concepts are not mentioned by any app"
    ],
    "checks": {
     "cross": "pass"

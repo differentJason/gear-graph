@@ -97,3 +97,6 @@ images:
 - {device: behringer-cm1a-midi-to-cv, file: images/behringer-cm1a-midi-to-cv.jpg, svg: images/behringer-cm1a-midi-to-cv.svg, photo_type: original, source: tools/draw_devices.py, generated: '2026-09-23'}
 - {device: cre8audio-niftycase, file: images/cre8audio-niftycase.jpg, svg: images/cre8audio-niftycase.svg, photo_type: original, source: tools/draw_devices.py, generated: '2026-09-23'}
 - {device: custom-reel-case, file: images/custom-reel-case.jpg, svg: images/custom-reel-case.svg, photo_type: original, source: tools/draw_devices.py, generated: '2026-09-23'}
+- {device: korg-microkorg, file: images/korg-microkorg.jpg, svg: images/korg-microkorg.svg, photo_type: original, source: tools/draw_devices.py, generated: '2026-12-04'}
+- {device: cme-u2midi-pro, file: images/cme-u2midi-pro.jpg, svg: images/cme-u2midi-pro.svg, photo_type: original, source: tools/draw_devices.py, generated: '2026-12-04'}
+- {device: line-mixer-4ch, file: images/line-mixer-4ch.jpg, svg: images/line-mixer-4ch.svg, photo_type: original, source: tools/draw_devices.py, generated: '2026-12-04'}

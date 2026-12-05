@@ -341,6 +341,12 @@
   "visibility": "public"
  },
  {
+  "id": "cat:mixer",
+  "name": "mixer",
+  "type": "category",
+  "visibility": "public"
+ },
+ {
   "id": "cat:monitors",
   "name": "monitors",
   "type": "category",
@@ -780,6 +786,14 @@
   "visibility": "public"
  },
  {
+  "id": "doc:docs/about/limitations.md#studio-layout",
+  "name": "Studio layout",
+  "role": "operator",
+  "type": "doc_section",
+  "url": "docs/about/limitations.md",
+  "visibility": "public"
+ },
+ {
   "id": "doc:docs/about/limitations.md#terminology",
   "name": "Terminology",
   "role": "operator",
@@ -1206,6 +1220,13 @@
   "visibility": "public"
  },
  {
+  "id": "file:tools/check_physical.py",
+  "name": "tools/check_physical.py",
+  "role": "python",
+  "type": "code_file",
+  "visibility": "public"
+ },
+ {
   "id": "file:tools/convert_manual.py",
   "name": "tools/convert_manual.py",
   "role": "python",
@@ -1229,6 +1250,13 @@
  {
   "id": "file:tools/midi_reference.py",
   "name": "tools/midi_reference.py",
+  "role": "python",
+  "type": "code_file",
+  "visibility": "public"
+ },
+ {
+  "id": "file:tools/plan_layout.py",
+  "name": "tools/plan_layout.py",
   "role": "python",
   "type": "code_file",
   "visibility": "public"
@@ -1269,6 +1297,13 @@
   "visibility": "public"
  },
  {
+  "id": "file:tools/validate_layout.py",
+  "name": "tools/validate_layout.py",
+  "role": "python",
+  "type": "code_file",
+  "visibility": "public"
+ },
+ {
   "id": "file:tools/validate_midi.py",
   "name": "tools/validate_midi.py",
   "role": "python",
@@ -1292,6 +1327,13 @@
  {
   "id": "file:tools/viz_graph.py",
   "name": "tools/viz_graph.py",
+  "role": "python",
+  "type": "code_file",
+  "visibility": "public"
+ },
+ {
+  "id": "file:tools/viz_layout.py",
+  "name": "tools/viz_layout.py",
   "role": "python",
   "type": "code_file",
   "visibility": "public"
@@ -2788,7 +2830,7 @@
   "name": "code_graph_page",
   "role": "python",
   "type": "function",
-  "value": 55,
+  "value": 218,
   "visibility": "public"
  },
  {
@@ -2796,7 +2838,7 @@
   "name": "context_graph_page",
   "role": "python",
   "type": "function",
-  "value": 197,
+  "value": 360,
   "visibility": "public"
  },
  {
@@ -2804,7 +2846,7 @@
   "name": "fig",
   "role": "python",
   "type": "function",
-  "value": 51,
+  "value": 52,
   "visibility": "public"
  },
  {
@@ -2812,7 +2854,15 @@
   "name": "group_of",
   "role": "python",
   "type": "function",
-  "value": 41,
+  "value": 42,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/build_public.py:layout_page",
+  "name": "layout_page",
+  "role": "python",
+  "type": "function",
+  "value": 56,
   "visibility": "public"
  },
  {
@@ -2820,7 +2870,7 @@
   "name": "main",
   "role": "python",
   "type": "function",
-  "value": 314,
+  "value": 477,
   "visibility": "public"
  },
  {
@@ -2828,7 +2878,7 @@
   "name": "page",
   "role": "python",
   "type": "function",
-  "value": 45,
+  "value": 46,
   "visibility": "public"
  },
  {
@@ -2868,7 +2918,7 @@
   "name": "check",
   "role": "python",
   "type": "function",
-  "value": 63,
+  "value": 70,
   "visibility": "public"
  },
  {
@@ -2876,7 +2926,7 @@
   "name": "concepts_in",
   "role": "python",
   "type": "function",
-  "value": 169,
+  "value": 176,
   "visibility": "public"
  },
  {
@@ -2884,7 +2934,15 @@
   "name": "count",
   "role": "python",
   "type": "function",
-  "value": 180,
+  "value": 187,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/build_terms.py:document_sourced",
+  "name": "document_sourced",
+  "role": "python",
+  "type": "function",
+  "value": 61,
   "visibility": "public"
  },
  {
@@ -2892,7 +2950,7 @@
   "name": "fold",
   "role": "python",
   "type": "function",
-  "value": 30,
+  "value": 32,
   "visibility": "public"
  },
  {
@@ -2900,7 +2958,7 @@
   "name": "is_short_acronym",
   "role": "python",
   "type": "function",
-  "value": 36,
+  "value": 38,
   "visibility": "public"
  },
  {
@@ -2908,7 +2966,7 @@
   "name": "label_regex",
   "role": "python",
   "type": "function",
-  "value": 42,
+  "value": 44,
   "visibility": "public"
  },
  {
@@ -2916,7 +2974,7 @@
   "name": "labels_of",
   "role": "python",
   "type": "function",
-  "value": 59,
+  "value": 66,
   "visibility": "public"
  },
  {
@@ -2924,7 +2982,7 @@
   "name": "load",
   "role": "python",
   "type": "function",
-  "value": 49,
+  "value": 51,
   "visibility": "public"
  },
  {
@@ -2932,7 +2990,7 @@
   "name": "main",
   "role": "python",
   "type": "function",
-  "value": 197,
+  "value": 204,
   "visibility": "public"
  },
  {
@@ -2940,7 +2998,7 @@
   "name": "matcher",
   "role": "python",
   "type": "function",
-  "value": 154,
+  "value": 161,
   "visibility": "public"
  },
  {
@@ -2948,7 +3006,7 @@
   "name": "section_text",
   "role": "python",
   "type": "function",
-  "value": 147,
+  "value": 154,
   "visibility": "public"
  },
  {
@@ -2965,6 +3023,78 @@
   "role": "python",
   "type": "function",
   "value": 27,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/check_physical.py:check",
+  "name": "check",
+  "role": "python",
+  "type": "function",
+  "value": 117,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/check_physical.py:dims_from_quote",
+  "name": "dims_from_quote",
+  "role": "python",
+  "type": "function",
+  "value": 47,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/check_physical.py:kg_from_quote",
+  "name": "kg_from_quote",
+  "role": "python",
+  "type": "function",
+  "value": 62,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/check_physical.py:load",
+  "name": "load",
+  "role": "python",
+  "type": "function",
+  "value": 110,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/check_physical.py:main",
+  "name": "main",
+  "role": "python",
+  "type": "function",
+  "value": 180,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/check_physical.py:manual_texts",
+  "name": "manual_texts",
+  "role": "python",
+  "type": "function",
+  "value": 89,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/check_physical.py:norm",
+  "name": "norm",
+  "role": "python",
+  "type": "function",
+  "value": 33,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/check_physical.py:numbers",
+  "name": "numbers",
+  "role": "python",
+  "type": "function",
+  "value": 39,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/check_physical.py:same",
+  "name": "same",
+  "role": "python",
+  "type": "function",
+  "value": 76,
   "visibility": "public"
  },
  {
@@ -3336,6 +3466,134 @@
   "visibility": "public"
  },
  {
+  "id": "fn:tools/plan_layout.py:body_and_rules",
+  "name": "body_and_rules",
+  "role": "python",
+  "type": "function",
+  "value": 44,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/plan_layout.py:box",
+  "name": "box",
+  "role": "python",
+  "type": "function",
+  "value": 74,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/plan_layout.py:cable_runs",
+  "name": "cable_runs",
+  "role": "python",
+  "type": "function",
+  "value": 140,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/plan_layout.py:fit",
+  "name": "fit",
+  "role": "python",
+  "type": "function",
+  "value": 304,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/plan_layout.py:inputs_digest",
+  "name": "inputs_digest",
+  "role": "python",
+  "type": "function",
+  "value": 32,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/plan_layout.py:item_specs",
+  "name": "item_specs",
+  "role": "python",
+  "type": "function",
+  "value": 50,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/plan_layout.py:load_yaml",
+  "name": "load_yaml",
+  "role": "python",
+  "type": "function",
+  "value": 40,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/plan_layout.py:main",
+  "name": "main",
+  "role": "python",
+  "type": "function",
+  "value": 311,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/plan_layout.py:midi_plan",
+  "name": "midi_plan",
+  "role": "python",
+  "type": "function",
+  "value": 208,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/plan_layout.py:monitors",
+  "name": "monitors",
+  "role": "python",
+  "type": "function",
+  "value": 129,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/plan_layout.py:pack_surface",
+  "name": "pack_surface",
+  "role": "python",
+  "type": "function",
+  "value": 81,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/plan_layout.py:patchbay_sheet",
+  "name": "patchbay_sheet",
+  "role": "python",
+  "type": "function",
+  "value": 167,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/plan_layout.py:plan_variant",
+  "name": "plan_variant",
+  "role": "python",
+  "type": "function",
+  "value": 239,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/plan_layout.py:power_plan",
+  "name": "power_plan",
+  "role": "python",
+  "type": "function",
+  "value": 221,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/plan_layout.py:rear_point",
+  "name": "rear_point",
+  "role": "python",
+  "type": "function",
+  "value": 158,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/plan_layout.py:to_world",
+  "name": "to_world",
+  "role": "python",
+  "type": "function",
+  "value": 63,
+  "visibility": "public"
+ },
+ {
   "id": "fn:tools/query_graph.py:_app_of",
   "name": "_app_of",
   "role": "python",
@@ -3672,6 +3930,94 @@
   "visibility": "public"
  },
  {
+  "id": "fn:tools/validate_layout.py:_dist2d_point_box",
+  "name": "_dist2d_point_box",
+  "role": "python",
+  "type": "function",
+  "value": 39,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/validate_layout.py:_f",
+  "name": "_f",
+  "role": "python",
+  "type": "function",
+  "value": 45,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/validate_layout.py:_flood",
+  "name": "_flood",
+  "role": "python",
+  "type": "function",
+  "value": 178,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/validate_layout.py:_move",
+  "name": "_move",
+  "role": "python",
+  "type": "function",
+  "value": 254,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/validate_layout.py:_overlap",
+  "name": "_overlap",
+  "role": "python",
+  "type": "function",
+  "value": 34,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/validate_layout.py:chair_floor",
+  "name": "chair_floor",
+  "role": "python",
+  "type": "function",
+  "value": 207,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/validate_layout.py:main",
+  "name": "main",
+  "role": "python",
+  "type": "function",
+  "value": 309,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/validate_layout.py:run",
+  "name": "run",
+  "role": "python",
+  "type": "function",
+  "value": 239,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/validate_layout.py:selftest",
+  "name": "selftest",
+  "role": "python",
+  "type": "function",
+  "value": 287,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/validate_layout.py:validate",
+  "name": "validate",
+  "role": "python",
+  "type": "function",
+  "value": 49,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/validate_layout.py:walkway",
+  "name": "walkway",
+  "role": "python",
+  "type": "function",
+  "value": 216,
+  "visibility": "public"
+ },
+ {
   "id": "fn:tools/validate_midi.py:main",
   "name": "main",
   "role": "python",
@@ -3917,6 +4263,54 @@
   "role": "python",
   "type": "function",
   "value": 47,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/viz_layout.py:_legend",
+  "name": "_legend",
+  "role": "python",
+  "type": "function",
+  "value": 44,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/viz_layout.py:elevation",
+  "name": "elevation",
+  "role": "python",
+  "type": "function",
+  "value": 143,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/viz_layout.py:floor_plan",
+  "name": "floor_plan",
+  "role": "python",
+  "type": "function",
+  "value": 54,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/viz_layout.py:numbering",
+  "name": "numbering",
+  "role": "python",
+  "type": "function",
+  "value": 37,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/viz_layout.py:reach_class",
+  "name": "reach_class",
+  "role": "python",
+  "type": "function",
+  "value": 22,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/viz_layout.py:short_name",
+  "name": "short_name",
+  "role": "python",
+  "type": "function",
+  "value": 28,
   "visibility": "public"
  },
  {
@@ -4275,6 +4669,16 @@
   "visibility": "public"
  },
  {
+  "category": "midi-utility",
+  "id": "item:cme-u2midi-pro",
+  "in_use": true,
+  "manufacturer": "CME",
+  "name": "CME U2MIDI Pro",
+  "status": "owned",
+  "type": "item",
+  "visibility": "public"
+ },
+ {
   "category": "eurorack-module",
   "id": "item:cosmotronic-delta-v",
   "in_use": true,
@@ -4553,13 +4957,23 @@
  {
   "category": "synth",
   "id": "item:korg-m1",
+  "in_use": false,
+  "manufacturer": "Korg",
+  "name": "Korg M1 (1993)",
+  "status": "owned",
+  "type": "item",
+  "visibility": "public"
+ },
+ {
+  "category": "synth",
+  "id": "item:korg-microkorg",
   "in_use": true,
   "manufacturer": "Korg",
-  "midi_confirmed": "2026-09-23",
+  "midi_confirmed": "2026-12-04",
   "midi_in_ch": "3",
   "midi_out_ch": "3",
   "midi_status": "confirmed",
-  "name": "Korg M1 (1993)",
+  "name": "Korg microKORG",
   "status": "owned",
   "type": "item",
   "visibility": "public"
@@ -4580,6 +4994,15 @@
   "in_use": true,
   "manufacturer": "Laney",
   "name": "Laney 150W bass amp",
+  "status": "owned",
+  "type": "item",
+  "visibility": "public"
+ },
+ {
+  "category": "mixer",
+  "id": "item:line-mixer-4ch",
+  "in_use": true,
+  "name": "4-channel line mixer",
   "status": "owned",
   "type": "item",
   "visibility": "public"
@@ -5225,6 +5648,14 @@
  },
  {
   "doc_type": "user-manual",
+  "id": "manual:korg-microkorg-manual",
+  "name": "microKORG Owner's Manual",
+  "type": "manual",
+  "version": "E2 (KORG download dated 2015.06.01)",
+  "visibility": "public"
+ },
+ {
+  "doc_type": "user-manual",
   "id": "manual:korg-sq-64-manual",
   "name": "SQ-64 Owner's Manual",
   "type": "manual",
@@ -5396,6 +5827,12 @@
  {
   "id": "mfr:Bitwig",
   "name": "Bitwig",
+  "type": "manufacturer",
+  "visibility": "public"
+ },
+ {
+  "id": "mfr:CME",
+  "name": "CME",
   "type": "manufacturer",
   "visibility": "public"
  },

@@ -20,6 +20,7 @@ import viz
 import viz_graph
 import viz_terms
 import viz_code
+import viz_layout
 from site_theme import EXTRA_CSS, THEME, versioned
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -50,6 +51,168 @@ def page(rel, title, body):
 
 def fig(svg, note=""):
     return f'<div class="viz">{svg}</div>\n' + (f'\n<p class="viz-note">{note}</p>\n' if note else "")
+
+
+def layout_page():
+    """The permanent studio layout: computed by tools/plan_layout.py, checked by tools/validate_layout.py."""
+    import plan_layout
+    data = json.loads((ROOT / "data" / "layout.json").read_text())
+    if data["inputs_sha256"] != plan_layout.inputs_digest():
+        raise SystemExit("data/layout.json is STALE (layout/physical/rules/inventory/connections changed). Run: .venv/bin/python tools/plan_layout.py")
+    L = data["variants"][data["default_variant"]]
+    body = {k: v["value"] for k, v in data["body"].items()}
+    rules = data["rules"]
+    room = L["room"]
+    errs = [c for c in L["checks"] if c["level"] == "error"]
+    allow = [c for c in L["checks"] if c["rule"] == "allowance"]
+    nums = viz_layout.numbering(L)
+    ft = lambda cm: f"{round(cm / 2.54) // 12}'{round(cm / 2.54) % 12}\""
+    slack_w, slack_d = 304.8 - room["width"], 335.3 - room["depth"]
+    cls_label = {"r1": "swivel", "r2": "roll", "r3": "stand", "r0": "-", "rf": "feet"}
+    rows = []
+    for p in sorted(L["items"], key=lambda p: nums[p["id"]]):
+        c = viz_layout.reach_class(p)
+        reach = p.get("reach_primary_cm") if p["priority"] == 1 else p.get("reach_secondary_cm") if p["priority"] == 2 else p.get("reach_standing_cm")
+        rows.append(f"| {nums[p['id']]} | {viz_layout.short_name(p)} | {p['surface']} (tier {p['tier'] + 1}) | {p['z0']:.0f}-{p['z1']:.0f} | "
+                    f"{cls_label[c]}{f' ({reach:.0f} cm)' if reach is not None and p['operated'] != 'feet' else ''} | {p.get('kg') or '-'} | "
+                    f"{'**planning size**' if p['status'] == 'allowance' else p['status']} |")
+    build = []
+    for sid, sf in L["surfaces"].items():
+        tiers = "; ".join(f"top at {t['z']} cm, {t['depth']} cm deep" for t in sf["tiers"])
+        build.append(f"| {sid} | {sf['kind']} | {sf['length']:.0f} x {sf['depth']:.0f} | {tiers} | {'yes' if sf['knee_space'] else 'no'} |")
+    pb = L["patchbay"]
+    src = lambda t: "-" if not t else f"{viz_layout.short_name(next((p for p in L['items'] if p['id'] == t[0]), {'id': t[0], 'name': t[0]}))} {t[1]}"
+    pb_rows = "\n".join(f"| {c['col']} | {src(c['top'])} | {c['bottom'] or '-'} | {c['normal']} |" for c in pb["columns"])
+    from collections import Counter as C
+    stock = C(c["stock_m"] for c in L["cables"])
+    cable_rows = "\n".join(f"| {m} m | {n} |" for m, n in sorted(stock.items()))
+    md = L["midi"]
+    power_rows = "\n".join(f"| {pw['surface']} | {pw['outlets']} | {pw['strip_outlets']} | {len(pw['pedals_on_one_supply']) or '-'} |" for pw in L["power"])
+    measure = "\n".join(f"- **{viz_layout.short_name(next(p for p in L['items'] if p['id'] == a['item']))}**: {a['message'].split(': ', 1)[1]}" for a in allow)
+    body_rows = "\n".join(f"| {k.replace('_', ' ')} | {v['value']} cm | {v['status']} | {v['what']} |" for k, v in data["body"].items())
+    elev = "\n\n".join(fig(viz_layout.elevation(L, side, body)) for side in ("front", "right", "left", "back"))
+    door = L.get("entry", [])
+    door_txt = "; ".join(f"{d['wall']}, centred between {d['from']:.0f} and {d['to']:.0f} cm from the room's centre line" for d in door) or "none found"
+    return f"""
+# Studio layout
+
+The question: *can every instrument stay set up and wired all the time, within reach of one chair, without bending,
+lifting or stretching, and how big a room does that take?* Everything here is computed from data: each item's size
+and weight (`physical.yaml`, every figure quoted from a maker's manual or page, or marked as a planning size), the
+seated body and the rules (`layout_rules.yaml`), and which shelf each item sits on (`layout.yaml`). The furniture
+lengths and the room size follow from what sits on them.
+
+| | |
+|---|---|
+| Layout | **{L['name']}** |
+| Room it needs | **{room['width']:.0f} x {room['depth']:.0f} cm** ({ft(room['width'])} x {ft(room['depth'])}, {room['area_m2']} m²) |
+| Against a 10 x 11 ft room | {'fits' if room['fits_10x11ft'] else 'does not fit'}: {slack_w:+.1f} cm across, {slack_d:+.1f} cm deep. {'That is no slack at all: ' if abs(slack_w) < 5 or abs(slack_d) < 5 else ''}the {len(allow)} planning sizes below decide it |
+| Rule violations | **{len(errs)}** (10 planted defects are caught by the self-test) |
+| Door | {door_txt} |
+
+{fig(viz_layout.floor_plan(L), "Seen from above, front wall at the top. Hover any item for its size, height and weight. Numbers match the table.")}
+
+## How it works for the body
+
+- **Home** faces the front wall. The drum machines and the Analog Four are straight ahead at desk height, the
+  computer keyboard and KeyStep on a tray below them, and the display between the monitors, which stand in an
+  equilateral triangle with their tweeters at ear height (the Yamaha HS4 manual's rule).
+- **Swivel only:** {sum(1 for p in L['items'] if p['priority'] == 1 and p['operated'] != 'feet')} items are reachable from the home position without moving the chair.
+  **Roll:** {sum(1 for p in L['items'] if p['priority'] == 2)} more after rolling to them, checked against the floor the chair can actually reach (shaded).
+- **Feet:** the FCB1010 and the pedals you stomp are under the desk within {rules['feet_band']['reach']} cm of the chair. Always-on pedals (preamp, DI, EQ) are in the back row.
+- **Heavy things** (10 kg or more: the two big keyboards and the amps) sit between {rules['heavy']['min_z']} and {rules['heavy']['max_z']} cm,
+  so nothing is lifted from the floor or above the waist. The amps stand on raised platforms so their knobs are reachable.
+- **Nothing played by hand** is below the knees ({body['knee_z']} cm) or above the eyes ({body['eye_z']} cm). Keyboards sit near the elbow.
+- **The chair** has a clear {rules['turn_circle']['diameter']} cm turning circle at home, and a {rules['walkway']['width']} cm path leads to the door.
+
+## Each wall, at real heights
+
+{elev}
+
+## Every item
+
+| # | Item | Sits on | Height (cm) | Reach (shoulder distance) | kg | Size from |
+|---|---|---|---|---|---|---|
+{chr(10).join(rows)}
+
+"Reach" is the distance from the shoulder to the nearest point of the item's top, from wherever the chair gets
+closest. The limit is {body['reach']} cm.
+
+## Furniture to build
+
+All of it can be built (or adapted from desks and keyboard stands). Lengths are computed from what sits on each piece.
+"Knee space" means the chair's knees go under it.
+
+| Piece | Kind | Length x depth (cm) | Tiers | Knee space |
+|---|---|---|---|---|
+{chr(10).join(build)}
+
+Plus: a cable tray under the back edge of the furniture at {rules['cables']['tray_z']} cm, and the monitors on
+pads or small stands on the desk riser (tweeters at {body['ear_z']} cm).
+
+## Wiring that "always connected" needs
+
+**Patchbay.** {pb['source_channels']} audio outputs go to the top row ({pb['bays_needed']} x 48-point TRS patchbays,
+{pb['spare_columns']} spare columns). Columns 1-8 are half-normalled to the UMC1820 inputs in the owner's default order,
+so a normal session needs no patch cables. Columns 9-12 go to the UMC404HD (a proposal). Everything else is one patch
+cable away.
+
+| Col | Top (source) | Bottom (input) | Normal |
+|---|---|---|---|
+{pb_rows}
+
+**MIDI.** {len(md['midi_in_devices'])} instruments take MIDI. The RD-9 -> FCB1010 -> Digitakt chain feeds
+{len(md['fed_by_chain'])} of them; the rest need {md['need_thru_outputs']} thru outputs (counting the one into the UMC1820),
+and the MIDI Thru5 has {md['thru5_outputs']}. That leaves **{md['shortfall']} short**: about {md['extra_1x5_boxes']} more
+1-in/5-out thru boxes, or one multi-port MIDI interface. (Which instruments have MIDI inputs is the assistant's reading
+of their panels, not yet confirmed.)
+
+**Power.** {sum(pw['outlets'] for pw in L['power'])} outlets in all. One switched strip per piece of furniture
+turns a whole wall on with one switch; the pedals share one isolated pedal supply. This is an upper
+bound: it counts one outlet per device, and USB-powered controllers may need none.
+
+| Furniture | Outlets | Strip size (+2 spare) | Pedals on the pedal supply |
+|---|---|---|---|
+{power_rows}
+
+**Cables.** Every run is estimated along the furniture and the cable tray (with slack and a service loop) and rounded up to a stock length.
+
+| Length | How many |
+|---|---|
+{cable_rows}
+
+## Measure these
+
+These sizes are **planning allowances**, not facts. The layout uses them until they are measured; any one of them
+can change the room size.
+
+{measure}
+
+## The body numbers
+
+The rules are only as good as these. They are defaults until measured, seated in the chair that will be used.
+
+| Measure | Value | Status | What it is |
+|---|---|---|---|
+{body_rows}
+
+## How it is checked
+
+`tools/validate_layout.py` checks every item against every rule: placed exactly once, fits its shelf, no
+collisions, reach, the hand band, heavy items, foot reach, the turning circle, a walkway to the door and cable
+lengths. Its self-test plants ten defects (an item left out, a 13.5 kg keyboard on a high shelf, the door gap
+closed, ...) and fails unless each one is caught. `tools/check_physical.py` re-reads every quoted size from the
+manual it came from.
+
+## Caveats
+
+- A U-shaped cockpit was tried first and needed about 3.4 x 4.2 m while still failing reach and walkway rules. The
+  corners of a U are dead space, and its interior corridor wastes floor.
+- The room itself (where the door, windows and outlets really are) is not modelled yet. The door position above is
+  what this layout *needs*.
+- Reach is distance only. Some things that pass on paper may still feel wrong; sit at the furniture and check
+  before building it.
+"""
 
 
 def code_graph_page(inv):
@@ -326,7 +489,7 @@ def main():
     shutil.copytree(ROOT / "docs" / "about", DOCS / "about")
     eu = build_eurorack.build(items, DOCS)
     (DOCS / "stylesheets").mkdir()
-    (DOCS / "stylesheets" / "viz.css").write_text(viz.CSS + viz_graph.CSS + viz_terms.CSS + viz_code.CSS, encoding="utf-8")
+    (DOCS / "stylesheets" / "viz.css").write_text(viz.CSS + viz_graph.CSS + viz_terms.CSS + viz_code.CSS + viz_layout.CSS, encoding="utf-8")
     shutil.copy(ROOT / "docs" / "stylesheets" / "tni.css", DOCS / "stylesheets" / "tni.css")
 
     manual_devices = {m["device"] for m in man}
@@ -354,6 +517,7 @@ documentation. Source code: [{REPO.split('github.com/')[1]}]({REPO}).
 - [Terminology](visuals/terms.md): a taxonomy and ontology of the words the manuals use, and who says what
 - [What the checks caught](visuals/checks.md): 11 real defects and which check found each
 - [Retrieval results](visuals/retrieval.md): what indexing choices helped a keyword search
+- [Studio layout](visuals/layout.md): a permanent layout for all the gear, checked against the body, and the room it needs
 - [Inventory](inventory.md) and [Eurorack modules](eurorack/index.md)
 - [About the project](about/index.md): architecture, decisions, runbook, limitations
 
@@ -476,6 +640,9 @@ The question: *will each power supply cover the modules it feeds?* The sums are 
 
 The full per-module table is on the [power budget page](../eurorack/power-budget.md).
 """)
+
+    # ---------- studio layout ----------
+    page("visuals/layout.md", "Studio layout", layout_page())
 
     # ---------- knowledge graph ----------
     gr = viz_graph.Graph(ROOT)
@@ -817,7 +984,7 @@ More: [evaluation](../about/evaluation.md). Questions that never found a page: {
     nav = [{"Home": "index.md"},
            {"Visual explanations": [{"How the pipeline works": "visuals/pipeline.md"}, {"Inventory coverage": "visuals/coverage.md"},
                                     {"How well each spec is supported": "visuals/trust.md"}, {"Power budget": "visuals/power.md"}, {"Knowledge graph": "visuals/graph.md"}, {"Terminology": "visuals/terms.md"},
-                                    {"What the checks caught": "visuals/checks.md"}, {"Retrieval results": "visuals/retrieval.md"}]},
+                                    {"What the checks caught": "visuals/checks.md"}, {"Retrieval results": "visuals/retrieval.md"}, {"Studio layout": "visuals/layout.md"}]},
            {"Inventory": "inventory.md"}, {"MIDI channels": "midi-channels.md"},
            {"Patchbay": [{"Overview": "patchbay-app.md"}, {"User guide": "patchbay-guide.md"},
                          {"Code, docs and the knowledge graph": "patchbay-code-graph.md"}]},

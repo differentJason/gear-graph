@@ -571,6 +571,11 @@ elektron-digitakt-mk1:
     evidence: connections.yaml (owner-stated)
     medium: midi
     source: connections
+  USB:
+    dir: bidir
+    evidence: connections.yaml (owner-stated)
+    medium: usb
+    source: connections
   main out (L/R):
     dir: out
     evidence: connections.yaml (owner-stated)
@@ -824,6 +829,32 @@ korg-m1:
     dir: out
     evidence: korg-m1-manual/10-rear-panel.md (bold jack label; manual text is not copied)
     medium: audio
+    source: manual
+korg-microkorg:
+  Audio In 1:
+    dir: in
+    evidence: korg-microkorg-manual/24-audio-in-1-vocoder.md (bold jack label; manual text is not copied)
+    medium: audio
+    source: manual
+  CLOCK:
+    dir: bidir
+    evidence: korg-microkorg-manual/44-midi.md (bold jack label; manual text is not copied)
+    medium: midi
+    source: manual
+  MIDI IN:
+    dir: in
+    evidence: connections.yaml (owner-stated)
+    medium: midi
+    source: connections
+  MIDI OUT:
+    dir: out
+    evidence: connections.yaml (owner-stated)
+    medium: midi
+    source: connections
+  PITCH:
+    dir: bidir
+    evidence: korg-microkorg-manual/44-midi.md (bold jack label; manual text is not copied)
+    medium: midi
     source: manual
 mosaic-quantizer:
   CV Out:

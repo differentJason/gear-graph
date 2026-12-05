@@ -25,7 +25,7 @@
 #                   # Only FIXED facts are recorded (case, supply, row). Patch cables between modules change every session and are not recorded.
 
 schema_version: 1
-updated: 2026-11-10
+updated: 2026-12-04
 
 setups:
   - {id: main-studio, name: Main studio, interface: behringer-umc1820, status: confirmed, confirmed: 2026-09-20,
@@ -34,6 +34,8 @@ setups:
      note: "Started 2026-09-30 when the owner wired the new Proteus MPS's MIDI to the UMC404HD. Whether this is the same as the alternate jam-location setup has not been stated; only its MIDI/USB links are recorded so far."}
   - {id: main-studio-overbridge, name: Main studio (Digitakt over Overbridge), interface: behringer-umc1820, status: confirmed, confirmed: 2026-11-10,
      note: "Alternate routing of the main studio, stated by the owner 2026-11-10 for a Logic Pro template: the Digitakt's audio goes to the Mac over USB (Overbridge, all tracks), which frees UMC1820 Inputs 7/8. Only the audio/USB links the owner stated are recorded here; whether the MIDI, clock and Eurorack cables are the same as main-studio has not been stated."}
+  - {id: workstation-midi, name: Workstation MIDI bench (U2MIDI Pro), interface: cme-u2midi-pro, status: confirmed, confirmed: 2026-12-04,
+     note: "Started 2026-12-04 when the owner attached the new microKORG via the U2MIDI Pro for a SysEx backup. Where the microKORG's audio goes has not been stated."}
 
 links:
   # --- computer ---
@@ -68,7 +70,9 @@ links:
   - {setup: main-studio-overbridge, from: emu-proteus-mps, to: line-mixer-4ch, medium: audio,
      status: confirmed, confirmed: 2026-11-10, note: "Ports and mixer channel not stated."}
   - {setup: main-studio-overbridge, from: korg-m1, to: line-mixer-4ch, medium: audio,
-     status: confirmed, confirmed: 2026-11-10, note: "Ports and mixer channel not stated. In this setup the M1 is in use alongside the Proteus, unlike main-studio, where the Proteus replaced it on 2026-10-10."}
+     status: confirmed, confirmed: 2026-11-10, note: "Ports and mixer channel not stated. In this setup the M1 is in use alongside the Proteus, unlike main-studio, where the Proteus replaced it on 2026-10-10. SET ASIDE 2026-12-04: the owner said the new microKORG replaces the M1 'for now' (inventory in_use: false); this link is kept as the M1's last recorded routing."}
+  - {setup: main-studio-overbridge, from: korg-microkorg, to: line-mixer-4ch, medium: audio,
+     status: unconfirmed, note: "Assistant's reading, 2026-12-04, of the owner's 'should replace the Korg M1 for now': the microKORG takes the M1's mixer channel. Not stated by the owner; ports and mixer channel not stated."}
   - {setup: main-studio-overbridge, from: line-mixer-4ch, to: behringer-umc1820, to_port: "Input 5/6", medium: audio,
      status: confirmed, confirmed: 2026-11-10, note: "Logic tracks 5/6 'Keys L/R'. Mixer output port not stated."}
 
@@ -79,6 +83,12 @@ links:
      status: confirmed, confirmed: 2026-09-30}
   - {setup: umc404hd-rig, from: behringer-umc404hd, from_port: "MIDI OUT", to: emu-proteus-mps, to_port: "MIDI IN", medium: midi,
      status: confirmed, confirmed: 2026-09-30, note: "Lets the workstation send SysEx preset dumps and requests to the Proteus."}
+  - {setup: workstation-midi, from: cme-u2midi-pro, to: linux-workstation, medium: usb, bidirectional: true,
+     status: confirmed, confirmed: 2026-12-04, note: "Seen by ALSA as 'U2MIDI Pro MIDI 1' (hw:1,0,0)."}
+  - {setup: workstation-midi, from: korg-microkorg, from_port: "MIDI OUT", to: cme-u2midi-pro, medium: midi,
+     status: confirmed, confirmed: 2026-12-04, note: "Owner-stated; also shown by the unit answering an identity request and an All Data dump request the same day."}
+  - {setup: workstation-midi, from: cme-u2midi-pro, to: korg-microkorg, to_port: "MIDI IN", medium: midi,
+     status: confirmed, confirmed: 2026-12-04}
 
   # --- inside the Eurorack ---
   - {setup: main-studio, from: intellijel-stereo-line-out-1u, to: intellijel-audio-stereo-line-out-jacks-1u, medium: audio,

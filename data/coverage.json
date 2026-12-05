@@ -318,5 +318,10 @@
   "id": "emu-proteus-mps-manual",
   "unique_word_recall": 0.995493,
   "occurrence_recall": 0.961441
+ },
+ {
+  "id": "korg-microkorg-manual",
+  "unique_word_recall": 0.974156,
+  "occurrence_recall": 0.987093
  }
 ]

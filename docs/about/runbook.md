@@ -58,6 +58,19 @@ Run `build_graph.py` **before** `build_site.py` whenever placements (`connection
 stops with "budget.json is STALE" instead of publishing an out-of-date budget. Comment-only edits do not count as a
 change. Commit the refreshed `graph/public/*.json` with the change that caused it.
 
+### Studio layout
+
+```bash
+.venv/bin/python tools/check_physical.py             # re-parse every quoted size; find each quote in its manual; list what to measure
+.venv/bin/python tools/plan_layout.py                # pack layout.yaml onto furniture, compute the room (writes data/layout.json)
+.venv/bin/python tools/validate_layout.py            # every rule, every variant; exits 1 on any error
+.venv/bin/python tools/validate_layout.py --selftest # ten planted defects must each be caught
+```
+
+After changing `layout.yaml`, `physical.yaml`, `layout_rules.yaml`, `inventory.yaml` or `connections.yaml`, re-run
+`plan_layout.py`: `build_public.py` stops with "layout.json is STALE" otherwise. To record a measurement, change the
+item's numbers in `physical.yaml` and set `status: owner-measured` (and remove `quote`).
+
 To record wiring, edit `connections.yaml`: one entry per cable, a `status`, and a date. Record only what has been
 stated; put anything vaguer under `open_statements`.
 

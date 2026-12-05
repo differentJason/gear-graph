@@ -1252,3 +1252,19 @@ manuals:
     drop_lines:                   # running page headers: the chapter name repeated at the top of each page as a level-6 heading (the real chapter heading is level 3)
       - '^######\s+(INTRODUCTION|BASIC OPERATION|MASTER EDIT MENU|PERFORMANCE EDIT MENU|PROGRAMMING BASICS|PRESET EDIT MENU|EFFECT PROGRAMMING|MIDI SPECIFICATIONS)$'
     applies_to: "E-mu Proteus MPS (Master Performance System) keyboard, bought by the owner 2026-09-30. Not the Proteus/1 module or MPS Plus."
+
+  - id: korg-microkorg-manual
+    device: korg-microkorg
+    manufacturer: Korg
+    model: microKORG (2002)
+    title: microKORG Owner's Manual
+    doc_type: user-manual
+    doc_version: "E2 (KORG download dated 2015.06.01)"
+    language: en
+    pdf: sources/korg-microkorg.pdf
+    source_url: https://www.korg.com/us/support/download/manual/0/104/1616/
+    source_note: "Downloaded 2026-12-04 from KORG's official microKORG (2002) download page (product id 104); file microKORG_OM_E2.pdf. Has an outline. The MIDI Implementation (Rev 1.4, a plain-text file, not ingested) is kept beside it as sources/korg-microkorg-midi-implementation.txt."
+    retrieved: '2026-12-04'
+    pages: [7, 73]                # introduction through specifications; contents, index and the tabular lists at the back excluded
+    split: outline
+    applies_to: "Korg microKORG, original 2002 model (not microKORG S, XL or microKORG 2)."

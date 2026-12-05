@@ -31,9 +31,9 @@ questions:
     question: "What does the Korg M1 feed?"
     query: feeds
     item: korg-m1
-    expected: {}
-    basis: "The M1 receives MIDI but where its audio goes is an open statement in connections.yaml. The graph must say 'nothing recorded', not 'nothing connected'."
-    note: "An empty answer here means the wiring was not stated, not that the M1 is unplugged."
+    expected: {audio: [line-mixer-4ch]}
+    basis: "connections.yaml (2026-11-10, setup main-studio-overbridge): Korg M1 -> 4-channel line mixer -> UMC1820 Input 5/6. Until then this answer was {} (the 'nothing recorded' abstention case)."
+    note: "Updated 2026-12-04: the expectation was stale since the 2026-11-10 routing commit. The M1 has been set aside since 2026-12-04 (in_use: false), but this link stays as its last recorded routing."
 
   - id: q5
     question: "How many spec values rest on a single source, and of what kind?"

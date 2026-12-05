@@ -30,7 +30,7 @@ FINISH = [("#2b2e34", "#eceef1"), ("#d5d8dc", "#1b1d21"), ("#33465b", "#eef2f7")
 ACCENT = ["#e0591a", "#0b7fe0", "#12a594", "#c29100", "#8e4ec6", "#d13b3f", "#5b8c32", "#d0579a"]
 FONT = "DejaVu Sans, Arial, Helvetica, sans-serif"
 KEYS = {"korg-m1": 30, "akai-timbre-wolf": 22, "arturia-keystep": 18, "akai-mpk-mini-mk3": 15,
-        "sonicware-liven-texture-lab": 15}      # instruments with a keyboard: how many white keys to draw
+        "sonicware-liven-texture-lab": 15, "korg-microkorg": 22}      # instruments with a keyboard: how many white keys to draw
 
 
 def h(s):

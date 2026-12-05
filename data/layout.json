@@ -1,0 +1,4888 @@
+{
+ "inputs_sha256": "e16ef769b10dc27301e417f93196a213865b8debe7b0023473f7c4b3d7cab26b",
+ "default_variant": "ring",
+ "body": {
+  "seat_z": {
+   "value": 45,
+   "status": "default",
+   "what": "Seat height, adjustable chair set so the thighs are level."
+  },
+  "knee_z": {
+   "value": 55,
+   "status": "default",
+   "what": "Top of the knee, seated. Nothing operated by hand goes below this (no reaching down)."
+  },
+  "elbow_z": {
+   "value": 66,
+   "status": "default",
+   "what": "Underside of the elbow, seated, arms relaxed. Keys and desk work sit near this height."
+  },
+  "shoulder_z": {
+   "value": 100,
+   "status": "default",
+   "what": "Shoulder joint, seated. Reach is measured from here."
+  },
+  "eye_z": {
+   "value": 118,
+   "status": "default",
+   "what": "Eyes, seated, looking straight ahead. Nothing operated by hand goes above this (no looking up)."
+  },
+  "ear_z": {
+   "value": 115,
+   "status": "default",
+   "what": "Ears, seated. The monitor tweeters aim here."
+  },
+  "reach": {
+   "value": 60,
+   "status": "default",
+   "what": "Comfortable reach from the shoulder WITHOUT leaning: arm out, elbow nearly straight, back on the chair."
+  },
+  "shoulder_offset": {
+   "value": 15,
+   "status": "default",
+   "what": "How far the shoulder sits in front of the chair's swivel when turned toward a surface."
+  }
+ },
+ "rules": {
+  "primary_zone": {
+   "what": "Reachable from the home position by swivelling the chair only (no rolling)",
+   "applies_to": "priority 1"
+  },
+  "secondary_zone": {
+   "what": "Reachable after rolling the chair up to that surface",
+   "applies_to": "priority 2",
+   "approach_knee_space": 25,
+   "approach_no_knee_space": 40,
+   "note": "How close the chair's swivel gets to a surface's front edge: closer where the knees go under it. choice"
+  },
+  "standing_zone": {
+   "applies_to": "priority 3",
+   "min_z": 75,
+   "max_z": 165,
+   "reach": 60,
+   "clearance": 30,
+   "what": "Set-and-forget gear you stand up for (amp knobs, a guitar on a wall hanger): its top between 75 and 165 cm (below the top of the head: no overhead reaching), within 60 cm of a spot a standing person can walk to (30 cm clear of furniture).",
+   "source": "choice"
+  },
+  "hand_band": {
+   "min": "knee_z",
+   "max": "eye_z",
+   "what": "Top of any hand-operated item lies between the knees and the eyes.",
+   "source": "choice: no bending down, no looking up"
+  },
+  "keyboard_band": {
+   "min_below_elbow": 15,
+   "max_above_elbow": 22,
+   "what": "Played keyboards: top of the keys between 15 cm below and 22 cm above the elbow (a lower and an upper tier).",
+   "source": "choice"
+  },
+  "heavy": {
+   "kg": 10,
+   "max_z": 100,
+   "min_z": 12,
+   "what": "Anything 10 kg or heavier sits no higher than 100 cm and no lower than 12 cm (on a platform), so it is never lifted from the floor or above the waist.",
+   "source": "NIOSH Revised Lifting Equation: the best height to lift from is 75 cm (vertical multiplier 1.0); lower or higher costs capacity. The 12/100 cm bounds are this plan's choice."
+  },
+  "feet_band": {
+   "max_z": 12,
+   "reach": 80,
+   "what": "Foot-operated gear sits on the floor or a low board (12 cm or less), within 80 cm of the chair's swivel. A board this low is also where the feet go, so it does not count against the turning circle.",
+   "source": "choice"
+  },
+  "monitors": {
+   "distance": 100,
+   "angle_deg": 30,
+   "tweeter_frac": 0.7,
+   "what": "Yamaha HS4: speakers and listener form an equilateral triangle, tweeters at ear height. Distance (100 cm) and tweeter position (70 % of the cabinet height) are this plan's choices.",
+   "source": "Yamaha HS4 owner's manual: 'position yourself at the apex of an equilateral triangle' and 'Position the tweeters at ear height.'"
+  },
+  "turn_circle": {
+   "diameter": 120,
+   "what": "Clear floor for the seated player to swivel a full turn with knees out.",
+   "source": "choice: sit and check"
+  },
+  "walkway": {
+   "width": 91.5,
+   "what": "Clear path from the door to the chair.",
+   "source": "ADA 2010 Standards 403.5.1: 36 in (91.5 cm) minimum clear width for an accessible route."
+  },
+  "wall_gap": {
+   "value": 10,
+   "what": "Space behind furniture for cables and plugs.",
+   "source": "choice"
+  },
+  "item_gap": {
+   "value": 4,
+   "what": "Space between neighbouring items on a surface (cables, fingers).",
+   "source": "choice"
+  },
+  "end_margin": {
+   "value": 3,
+   "what": "Space at each end of a surface.",
+   "source": "choice"
+  },
+  "rack_unit": {
+   "height": 4.445,
+   "width": 48.26,
+   "what": "One rack unit is 1.75 in (4.445 cm) high; panels are 19 in (48.26 cm) wide.",
+   "source": "EIA-310 rack standard"
+  },
+  "cables": {
+   "stock_m": [
+    0.3,
+    0.6,
+    0.9,
+    1.5,
+    3.0,
+    4.5,
+    6.0
+   ],
+   "slack": 1.15,
+   "service_cm": 30,
+   "tray_z": 65,
+   "what": "Between surfaces a cable drops to a cable tray screwed under the back edge of the furniture (65 cm), runs along it, and climbs back up; on one surface it runs along the back. Plus 15 % slack and 30 cm of service loop, then rounded up to a stock length.",
+   "source": "choice; stock lengths are common catalogue lengths"
+  }
+ },
+ "variants": {
+  "ring": {
+   "id": "ring",
+   "name": "Ring around the walls",
+   "stations": {
+    "home": [
+     0,
+     0
+    ]
+   },
+   "description": "Every wall carries two-tier furniture and the chair rolls in the open middle. Home faces the front wall: the drum machines and Analog Four straight ahead, the computer keyboard on a tray under them, the display between the monitors, and the FCB1010 and the guitar pedals under the desk at your feet (always-on pedals in the back row). The KeyStep sits on the keyboard tray beside the computer keyboard. The guitars stand in the two front corners, within reach of the chair. A quarter turn right is the patchbay rack and the Eurorack, with the grooveboxes further along the right wall; a quarter turn left the Proteus and M1, then the small synths. The amps sit on raised platforms along the back wall, either side of the door.",
+   "surfaces": {
+    "keyboard-tray": {
+     "id": "keyboard-tray",
+     "side": "front",
+     "inner": 25,
+     "start": -51.65,
+     "length": 103.3,
+     "depth": 20.0,
+     "kind": "tray",
+     "knee_space": true,
+     "station": "home",
+     "tiers": [
+      {
+       "z": 66,
+       "depth": 20,
+       "offset": 0.0,
+       "align": "start"
+      }
+     ],
+     "footprint": {
+      "x0": -51.65,
+      "x1": 51.65,
+      "y0": 25,
+      "y1": 45.0,
+      "z0": 0,
+      "z1": 66
+     },
+     "volumes": [
+      {
+       "x0": -51.65,
+       "x1": 51.65,
+       "y0": 25.0,
+       "y1": 45.0,
+       "z0": 63,
+       "z1": 66
+      }
+     ],
+     "tier_lengths": {
+      "0": 103.3
+     }
+    },
+    "front-desk": {
+     "id": "front-desk",
+     "side": "front",
+     "inner": 40,
+     "start": -100.0,
+     "length": 200.0,
+     "depth": 70.0,
+     "kind": "desk",
+     "knee_space": true,
+     "station": "home",
+     "tiers": [
+      {
+       "z": 72,
+       "depth": 40,
+       "offset": 0.0,
+       "align": "center"
+      },
+      {
+       "z": 84,
+       "depth": 30,
+       "offset": 40.0,
+       "align": "center"
+      }
+     ],
+     "footprint": {
+      "x0": -100.0,
+      "x1": 100.0,
+      "y0": 40,
+      "y1": 110.0,
+      "z0": 0,
+      "z1": 84
+     },
+     "volumes": [
+      {
+       "x0": -100.0,
+       "x1": 100.0,
+       "y0": 40.0,
+       "y1": 80.0,
+       "z0": 69,
+       "z1": 72
+      },
+      {
+       "x0": -100.0,
+       "x1": 100.0,
+       "y0": 80.0,
+       "y1": 110.0,
+       "z0": 81,
+       "z1": 84
+      }
+     ],
+     "tier_lengths": {
+      "0": 200.0,
+      "1": 68
+     }
+    },
+    "foot-zone": {
+     "id": "foot-zone",
+     "side": "front",
+     "inner": 40,
+     "start": -63.3,
+     "length": 126.6,
+     "depth": 67.0,
+     "kind": "floor",
+     "knee_space": true,
+     "station": "home",
+     "tiers": [
+      {
+       "z": 0,
+       "depth": 26,
+       "offset": 0.0,
+       "align": "center"
+      },
+      {
+       "z": 3,
+       "depth": 27,
+       "offset": 26.0,
+       "align": "center"
+      },
+      {
+       "z": 7,
+       "depth": 14,
+       "offset": 53.0,
+       "align": "center"
+      }
+     ],
+     "footprint": {
+      "x0": -63.3,
+      "x1": 63.3,
+      "y0": 40,
+      "y1": 107.0,
+      "z0": 0,
+      "z1": 7
+     },
+     "volumes": [
+      {
+       "x0": -63.3,
+       "x1": 63.3,
+       "y0": 66.0,
+       "y1": 93.0,
+       "z0": 0,
+       "z1": 3
+      },
+      {
+       "x0": -63.3,
+       "x1": 63.3,
+       "y0": 93.0,
+       "y1": 107.0,
+       "z0": 4,
+       "z1": 7
+      }
+     ],
+     "tier_lengths": {
+      "0": 126.6,
+      "1": 85.7,
+      "2": 42.2
+     }
+    },
+    "guitar-corner-left": {
+     "id": "guitar-corner-left",
+     "side": "front",
+     "inner": 40,
+     "start": -142,
+     "length": 41,
+     "depth": 50.0,
+     "kind": "floor",
+     "knee_space": false,
+     "station": "home",
+     "tiers": [
+      {
+       "z": 0,
+       "depth": 50,
+       "offset": 0.0,
+       "align": "start"
+      }
+     ],
+     "footprint": {
+      "x0": -142,
+      "x1": -101,
+      "y0": 40,
+      "y1": 90.0,
+      "z0": 0,
+      "z1": 0
+     },
+     "volumes": [],
+     "tier_lengths": {
+      "0": 41
+     }
+    },
+    "guitar-corner-right": {
+     "id": "guitar-corner-right",
+     "side": "front",
+     "inner": 40,
+     "start": 101,
+     "length": 41,
+     "depth": 50.0,
+     "kind": "floor",
+     "knee_space": false,
+     "station": "home",
+     "tiers": [
+      {
+       "z": 0,
+       "depth": 50,
+       "offset": 0.0,
+       "align": "start"
+      }
+     ],
+     "footprint": {
+      "x0": 101,
+      "x1": 142,
+      "y0": 40,
+      "y1": 90.0,
+      "z0": 0,
+      "z1": 0
+     },
+     "volumes": [],
+     "tier_lengths": {
+      "0": 41
+     }
+    },
+    "right-side": {
+     "id": "right-side",
+     "side": "right",
+     "inner": 72.5,
+     "start": 39.5,
+     "length": 196.1,
+     "depth": 70.0,
+     "kind": "desk",
+     "knee_space": true,
+     "station": "home",
+     "tiers": [
+      {
+       "z": 72,
+       "depth": 40,
+       "offset": 0.0,
+       "align": "start"
+      },
+      {
+       "z": 76,
+       "depth": 30,
+       "offset": 40.0,
+       "align": "start"
+      }
+     ],
+     "footprint": {
+      "x0": 72.5,
+      "x1": 142.5,
+      "y0": -156.6,
+      "y1": 39.5,
+      "z0": 0,
+      "z1": 76
+     },
+     "volumes": [
+      {
+       "x0": 72.5,
+       "x1": 112.5,
+       "y0": -156.6,
+       "y1": 39.5,
+       "z0": 69,
+       "z1": 72
+      },
+      {
+       "x0": 112.5,
+       "x1": 142.5,
+       "y0": -156.6,
+       "y1": 39.5,
+       "z0": 73,
+       "z1": 76
+      }
+     ],
+     "tier_lengths": {
+      "0": 196.1,
+      "1": 170.1
+     }
+    },
+    "left-keys": {
+     "id": "left-keys",
+     "side": "left",
+     "inner": 72.5,
+     "start": 39.5,
+     "length": 106.3,
+     "depth": 70.0,
+     "kind": "stand",
+     "knee_space": true,
+     "station": "home",
+     "tiers": [
+      {
+       "z": 60,
+       "depth": 34,
+       "offset": 0.0,
+       "align": "start"
+      },
+      {
+       "z": 74,
+       "depth": 36,
+       "offset": 34.0,
+       "align": "start"
+      }
+     ],
+     "footprint": {
+      "x0": -142.5,
+      "x1": -72.5,
+      "y0": -66.8,
+      "y1": 39.5,
+      "z0": 0,
+      "z1": 74
+     },
+     "volumes": [
+      {
+       "x0": -106.5,
+       "x1": -72.5,
+       "y0": -66.8,
+       "y1": 39.5,
+       "z0": 57,
+       "z1": 60
+      },
+      {
+       "x0": -142.5,
+       "x1": -106.5,
+       "y0": -66.8,
+       "y1": 39.5,
+       "z0": 71,
+       "z1": 74
+      }
+     ],
+     "tier_lengths": {
+      "0": 106.3,
+      "1": 82.4
+     }
+    },
+    "left-bench": {
+     "id": "left-bench",
+     "side": "left",
+     "inner": 72.5,
+     "start": -76.3,
+     "length": 86.5,
+     "depth": 70.0,
+     "kind": "desk",
+     "knee_space": true,
+     "station": "home",
+     "tiers": [
+      {
+       "z": 72,
+       "depth": 40,
+       "offset": 0.0,
+       "align": "start"
+      },
+      {
+       "z": 82,
+       "depth": 30,
+       "offset": 40.0,
+       "align": "start"
+      }
+     ],
+     "footprint": {
+      "x0": -142.5,
+      "x1": -72.5,
+      "y0": -162.8,
+      "y1": -76.3,
+      "z0": 0,
+      "z1": 82
+     },
+     "volumes": [
+      {
+       "x0": -112.5,
+       "x1": -72.5,
+       "y0": -162.8,
+       "y1": -76.3,
+       "z0": 69,
+       "z1": 72
+      },
+      {
+       "x0": -142.5,
+       "x1": -112.5,
+       "y0": -162.8,
+       "y1": -76.3,
+       "z0": 79,
+       "z1": 82
+      }
+     ],
+     "tier_lengths": {
+      "0": 65.3,
+      "1": 86.5
+     }
+    },
+    "computers": {
+     "id": "computers",
+     "side": "left",
+     "inner": 97.5,
+     "start": -100,
+     "length": 42.7,
+     "depth": 45.0,
+     "kind": "floor",
+     "knee_space": true,
+     "station": "home",
+     "tiers": [
+      {
+       "z": 0,
+       "depth": 45,
+       "offset": 0.0,
+       "align": "start"
+      }
+     ],
+     "footprint": {
+      "x0": -142.5,
+      "x1": -97.5,
+      "y0": -142.7,
+      "y1": -100,
+      "z0": 0,
+      "z1": 0
+     },
+     "volumes": [],
+     "tier_lengths": {
+      "0": 42.7
+     }
+    },
+    "amps-left": {
+     "id": "amps-left",
+     "side": "back",
+     "inner": 163.0,
+     "start": -36.7,
+     "length": 105.8,
+     "depth": 42.0,
+     "kind": "platform",
+     "knee_space": false,
+     "station": "home",
+     "tiers": [
+      {
+       "z": 35,
+       "depth": 42,
+       "offset": 0.0,
+       "align": "start"
+      }
+     ],
+     "footprint": {
+      "x0": -142.5,
+      "x1": -36.7,
+      "y0": -205.0,
+      "y1": -163.0,
+      "z0": 0,
+      "z1": 35
+     },
+     "volumes": [
+      {
+       "x0": -142.5,
+       "x1": -36.7,
+       "y0": -205.0,
+       "y1": -163.0,
+       "z0": 0,
+       "z1": 35
+      }
+     ],
+     "tier_lengths": {
+      "0": 105.8
+     }
+    },
+    "amps-right": {
+     "id": "amps-right",
+     "side": "back",
+     "inner": 163.0,
+     "start": 129.3,
+     "length": 66,
+     "depth": 42.0,
+     "kind": "platform",
+     "knee_space": false,
+     "station": "home",
+     "tiers": [
+      {
+       "z": 35,
+       "depth": 42,
+       "offset": 0.0,
+       "align": "start"
+      }
+     ],
+     "footprint": {
+      "x0": 63.3,
+      "x1": 129.3,
+      "y0": -205.0,
+      "y1": -163.0,
+      "z0": 0,
+      "z1": 35
+     },
+     "volumes": [
+      {
+       "x0": 63.3,
+       "x1": 129.3,
+       "y0": -205.0,
+       "y1": -163.0,
+       "z0": 0,
+       "z1": 35
+      }
+     ],
+     "tier_lengths": {
+      "0": 66
+     }
+    }
+   },
+   "items": [
+    {
+     "id": "qwerty",
+     "surface": "keyboard-tray",
+     "station": "home",
+     "tier": 0,
+     "priority": 1,
+     "u0": 3,
+     "u1": 48,
+     "v0": 0.0,
+     "v1": 15.0,
+     "x0": -48.65,
+     "x1": -3.65,
+     "y0": 25.0,
+     "y1": 40.0,
+     "z0": 66,
+     "z1": 69,
+     "name": "Computer keyboard + mouse",
+     "form": "desktop",
+     "operated": "hands",
+     "kg": null,
+     "status": "allowance",
+     "planned": true,
+     "reach_primary_cm": 32.7,
+     "reach_secondary_cm": 32.7
+    },
+    {
+     "id": "arturia-keystep",
+     "surface": "keyboard-tray",
+     "station": "home",
+     "tier": 0,
+     "priority": 1,
+     "u0": 52,
+     "u1": 100.3,
+     "v0": 0.0,
+     "v1": 15.2,
+     "x0": 0.35,
+     "x1": 48.65,
+     "y0": 25.0,
+     "y1": 40.2,
+     "z0": 66,
+     "z1": 69.8,
+     "name": "Arturia KeyStep",
+     "form": "keyboard",
+     "operated": "hands",
+     "kg": 1.4,
+     "status": "allowance",
+     "planned": false,
+     "reach_primary_cm": 31.8,
+     "reach_secondary_cm": 31.8
+    },
+    {
+     "id": "akai-mpk-mini-mk3",
+     "surface": "front-desk",
+     "station": "home",
+     "tier": 0,
+     "priority": 2,
+     "u0": 3.0,
+     "u1": 34.8,
+     "v0": 0.0,
+     "v1": 18.1,
+     "x0": -97.0,
+     "x1": -65.2,
+     "y0": 40.0,
+     "y1": 58.1,
+     "z0": 72,
+     "z1": 76.4,
+     "name": "Akai MPK mini MK3",
+     "form": "keyboard",
+     "operated": "hands",
+     "kg": 0.75,
+     "status": "manual",
+     "planned": false,
+     "reach_primary_cm": 65.9,
+     "reach_secondary_cm": 39.8
+    },
+    {
+     "id": "elektron-analog-four",
+     "surface": "front-desk",
+     "station": "home",
+     "tier": 0,
+     "priority": 1,
+     "u0": 38.8,
+     "u1": 77.3,
+     "v0": 0.0,
+     "v1": 22.5,
+     "x0": -61.2,
+     "x1": -22.7,
+     "y0": 40.0,
+     "y1": 62.5,
+     "z0": 72,
+     "z1": 80.2,
+     "name": "Elektron Analog Four MKII",
+     "form": "desktop",
+     "operated": "hands",
+     "kg": 2.4,
+     "status": "manual",
+     "planned": false,
+     "reach_primary_cm": 36.8,
+     "reach_secondary_cm": 33.9
+    },
+    {
+     "id": "behringer-rd-9",
+     "surface": "front-desk",
+     "station": "home",
+     "tier": 0,
+     "priority": 1,
+     "u0": 81.3,
+     "u1": 129.0,
+     "v0": 0.0,
+     "v1": 26.4,
+     "x0": -18.7,
+     "x1": 29.0,
+     "y0": 40.0,
+     "y1": 66.4,
+     "z0": 72,
+     "z1": 79.8,
+     "name": "Behringer RD-9 Rhythm Designer",
+     "form": "desktop",
+     "operated": "hands",
+     "kg": 3.0,
+     "status": "manual",
+     "planned": false,
+     "reach_primary_cm": 32.1,
+     "reach_secondary_cm": 32.1
+    },
+    {
+     "id": "elektron-digitakt-mk1",
+     "surface": "front-desk",
+     "station": "home",
+     "tier": 0,
+     "priority": 1,
+     "u0": 133.0,
+     "u1": 154.5,
+     "v0": 0.0,
+     "v1": 17.6,
+     "x0": 33.0,
+     "x1": 54.5,
+     "y0": 40.0,
+     "y1": 57.6,
+     "z0": 72,
+     "z1": 78.3,
+     "name": "Elektron Digitakt Mk1",
+     "form": "desktop",
+     "operated": "hands",
+     "kg": 1.45,
+     "status": "manual",
+     "planned": false,
+     "reach_primary_cm": 42.8,
+     "reach_secondary_cm": 35.0
+    },
+    {
+     "id": "akai-apc20",
+     "surface": "front-desk",
+     "station": "home",
+     "tier": 0,
+     "priority": 2,
+     "u0": 158.5,
+     "u1": 188.0,
+     "v0": 0.0,
+     "v1": 33.3,
+     "x0": 58.5,
+     "x1": 88.0,
+     "y0": 40.0,
+     "y1": 73.3,
+     "z0": 72,
+     "z1": 77.7,
+     "name": "Akai APC20",
+     "form": "desktop",
+     "operated": "hands",
+     "kg": 1.7,
+     "status": "web",
+     "planned": false,
+     "reach_primary_cm": 60.2,
+     "reach_secondary_cm": 37.1
+    },
+    {
+     "id": "headphone-hook",
+     "surface": "front-desk",
+     "station": "home",
+     "tier": 0,
+     "priority": 2,
+     "u0": 192.0,
+     "u1": 197.0,
+     "v0": 0.0,
+     "v1": 5.0,
+     "x0": 92.0,
+     "x1": 97.0,
+     "y0": 40.0,
+     "y1": 45.0,
+     "z0": 72,
+     "z1": 82,
+     "name": "Headphone hook (AKG)",
+     "form": "desktop",
+     "operated": "hands",
+     "kg": null,
+     "status": "planned",
+     "planned": true,
+     "reach_primary_cm": 87.2,
+     "reach_secondary_cm": 51.6
+    },
+    {
+     "id": "display",
+     "surface": "front-desk",
+     "station": "home",
+     "tier": 1,
+     "priority": 0,
+     "u0": 69.0,
+     "u1": 131.0,
+     "v0": 40.0,
+     "v1": 60.0,
+     "x0": -31.0,
+     "x1": 31.0,
+     "y0": 80.0,
+     "y1": 100.0,
+     "z0": 84,
+     "z1": 129,
+     "name": "Display (shared by both computers)",
+     "form": "computer",
+     "operated": "none",
+     "kg": null,
+     "status": "allowance",
+     "planned": true
+    },
+    {
+     "id": "behringer-chromatic-tuner",
+     "surface": "foot-zone",
+     "station": "home",
+     "tier": 0,
+     "priority": 1,
+     "u0": 3.0,
+     "u1": 10.0,
+     "v0": 0.0,
+     "v1": 12.3,
+     "x0": -60.3,
+     "x1": -53.3,
+     "y0": 40.0,
+     "y1": 52.3,
+     "z0": 0,
+     "z1": 5.4,
+     "name": "Behringer Chromatic Tuner",
+     "form": "pedal",
+     "operated": "feet",
+     "kg": 0.33,
+     "status": "manual",
+     "planned": false
+    },
+    {
+     "id": "behringer-hell-babe",
+     "surface": "foot-zone",
+     "station": "home",
+     "tier": 0,
+     "priority": 1,
+     "u0": 14.0,
+     "u1": 26.0,
+     "v0": 0.0,
+     "v1": 25.4,
+     "x0": -49.3,
+     "x1": -37.3,
+     "y0": 40.0,
+     "y1": 65.4,
+     "z0": 0,
+     "z1": 9.9,
+     "name": "Behringer Hell Babe",
+     "form": "pedal",
+     "operated": "feet",
+     "kg": 0.46,
+     "status": "manual",
+     "planned": false
+    },
+    {
+     "id": "behringer-fcb1010",
+     "surface": "foot-zone",
+     "station": "home",
+     "tier": 0,
+     "priority": 1,
+     "u0": 30.0,
+     "u1": 98.6,
+     "v0": 0.0,
+     "v1": 22.1,
+     "x0": -33.3,
+     "x1": 35.3,
+     "y0": 40.0,
+     "y1": 62.1,
+     "z0": 0,
+     "z1": 6.1,
+     "name": "Behringer FCB1010",
+     "form": "pedal",
+     "operated": "feet",
+     "kg": 4.34,
+     "status": "manual",
+     "planned": false
+    },
+    {
+     "id": "behringer-ultra-fuzz",
+     "surface": "foot-zone",
+     "station": "home",
+     "tier": 0,
+     "priority": 1,
+     "u0": 102.6,
+     "u1": 109.6,
+     "v0": 0.0,
+     "v1": 12.3,
+     "x0": 39.3,
+     "x1": 46.3,
+     "y0": 40.0,
+     "y1": 52.3,
+     "z0": 0,
+     "z1": 5.4,
+     "name": "Behringer Ultra Fuzz",
+     "form": "pedal",
+     "operated": "feet",
+     "kg": null,
+     "status": "allowance",
+     "planned": false
+    },
+    {
+     "id": "proco-rat",
+     "surface": "foot-zone",
+     "station": "home",
+     "tier": 0,
+     "priority": 1,
+     "u0": 113.6,
+     "u1": 123.6,
+     "v0": 0.0,
+     "v1": 14.0,
+     "x0": 50.3,
+     "x1": 60.3,
+     "y0": 40.0,
+     "y1": 54.0,
+     "z0": 0,
+     "z1": 6,
+     "name": "ProCo Rat",
+     "form": "pedal",
+     "operated": "feet",
+     "kg": null,
+     "status": "allowance",
+     "planned": false
+    },
+    {
+     "id": "behringer-ultra-tremolo",
+     "surface": "foot-zone",
+     "station": "home",
+     "tier": 1,
+     "priority": 1,
+     "u0": 23.45,
+     "u1": 30.45,
+     "v0": 26.0,
+     "v1": 38.3,
+     "x0": -39.85,
+     "x1": -32.85,
+     "y0": 66.0,
+     "y1": 78.3,
+     "z0": 3,
+     "z1": 8.4,
+     "name": "Behringer Ultra Tremolo",
+     "form": "pedal",
+     "operated": "feet",
+     "kg": 0.33,
+     "status": "manual",
+     "planned": false
+    },
+    {
+     "id": "electro-harmonix-modrex",
+     "surface": "foot-zone",
+     "station": "home",
+     "tier": 1,
+     "priority": 1,
+     "u0": 34.45,
+     "u1": 49.05,
+     "v0": 26.0,
+     "v1": 38.1,
+     "x0": -28.85,
+     "x1": -14.25,
+     "y0": 66.0,
+     "y1": 78.1,
+     "z0": 3,
+     "z1": 9.4,
+     "name": "Electro-Harmonix ModRex",
+     "form": "pedal",
+     "operated": "feet",
+     "kg": null,
+     "status": "web",
+     "planned": false
+    },
+    {
+     "id": "earthquaker-bit-commander",
+     "surface": "foot-zone",
+     "station": "home",
+     "tier": 1,
+     "priority": 1,
+     "u0": 53.05,
+     "u1": 65.15,
+     "v0": 26.0,
+     "v1": 32.4,
+     "x0": -10.25,
+     "x1": 1.85,
+     "y0": 66.0,
+     "y1": 72.4,
+     "z0": 3,
+     "z1": 8.7,
+     "name": "EarthQuaker Bit Commander",
+     "form": "pedal",
+     "operated": "feet",
+     "kg": null,
+     "status": "web",
+     "planned": false
+    },
+    {
+     "id": "sonicake-levitate",
+     "surface": "foot-zone",
+     "station": "home",
+     "tier": 1,
+     "priority": 1,
+     "u0": 69.15,
+     "u1": 76.15,
+     "v0": 26.0,
+     "v1": 38.5,
+     "x0": 5.85,
+     "x1": 12.85,
+     "y0": 66.0,
+     "y1": 78.5,
+     "z0": 3,
+     "z1": 8.5,
+     "name": "Sonicake Levitate reverb/delay",
+     "form": "pedal",
+     "operated": "feet",
+     "kg": null,
+     "status": "allowance",
+     "planned": false
+    },
+    {
+     "id": "behringer-digital-delay",
+     "surface": "foot-zone",
+     "station": "home",
+     "tier": 1,
+     "priority": 1,
+     "u0": 80.15,
+     "u1": 87.15,
+     "v0": 26.0,
+     "v1": 38.3,
+     "x0": 16.85,
+     "x1": 23.85,
+     "y0": 66.0,
+     "y1": 78.3,
+     "z0": 3,
+     "z1": 8.4,
+     "name": "Behringer Digital Delay",
+     "form": "pedal",
+     "operated": "feet",
+     "kg": 0.33,
+     "status": "manual",
+     "planned": false
+    },
+    {
+     "id": "deadbeat-echolation-station",
+     "surface": "foot-zone",
+     "station": "home",
+     "tier": 1,
+     "priority": 1,
+     "u0": 91.15,
+     "u1": 103.15,
+     "v0": 26.0,
+     "v1": 40.0,
+     "x0": 27.85,
+     "x1": 39.85,
+     "y0": 66.0,
+     "y1": 80.0,
+     "z0": 3,
+     "z1": 9,
+     "name": "Deadbeat Echolation Station",
+     "form": "pedal",
+     "operated": "feet",
+     "kg": null,
+     "status": "allowance",
+     "planned": false
+    },
+    {
+     "id": "behringer-gdi21",
+     "surface": "foot-zone",
+     "station": "home",
+     "tier": 2,
+     "priority": 0,
+     "u0": 45.2,
+     "u1": 55.1,
+     "v0": 53.0,
+     "v1": 65.7,
+     "x0": -18.1,
+     "x1": -8.2,
+     "y0": 93.0,
+     "y1": 105.7,
+     "z0": 7,
+     "z1": 12.1,
+     "name": "Behringer GDI21 Driver DI",
+     "form": "pedal",
+     "operated": "feet",
+     "kg": 0.46,
+     "status": "manual",
+     "planned": false
+    },
+    {
+     "id": "tc-electronic-combo-deluxe-65",
+     "surface": "foot-zone",
+     "station": "home",
+     "tier": 2,
+     "priority": 0,
+     "u0": 59.1,
+     "u1": 70.4,
+     "v0": 53.0,
+     "v1": 66.6,
+     "x0": -4.2,
+     "x1": 7.1,
+     "y0": 93.0,
+     "y1": 106.6,
+     "z0": 7,
+     "z1": 12.1,
+     "name": "TC Electronic Combo Deluxe '65",
+     "form": "pedal",
+     "operated": "feet",
+     "kg": 0.53,
+     "status": "web",
+     "planned": false
+    },
+    {
+     "id": "sonicake-tonegroup-10-band-eq",
+     "surface": "foot-zone",
+     "station": "home",
+     "tier": 2,
+     "priority": 0,
+     "u0": 74.4,
+     "u1": 81.4,
+     "v0": 53.0,
+     "v1": 65.5,
+     "x0": 11.1,
+     "x1": 18.1,
+     "y0": 93.0,
+     "y1": 105.5,
+     "z0": 7,
+     "z1": 12.5,
+     "name": "Sonicake ToneGroup 10-band EQ",
+     "form": "pedal",
+     "operated": "feet",
+     "kg": null,
+     "status": "allowance",
+     "planned": false
+    },
+    {
+     "id": "schecter-ultra-iii",
+     "surface": "guitar-corner-left",
+     "station": "home",
+     "tier": 0,
+     "priority": 2,
+     "u0": 3,
+     "u1": 38,
+     "v0": 0.0,
+     "v1": 45.0,
+     "x0": -139,
+     "x1": -104,
+     "y0": 40.0,
+     "y1": 85.0,
+     "z0": 0,
+     "z1": 100,
+     "name": "Schecter Ultra III",
+     "form": "instrument",
+     "operated": "hands",
+     "kg": null,
+     "status": "allowance",
+     "planned": false,
+     "reach_primary_cm": 96.4,
+     "reach_secondary_cm": 57.7
+    },
+    {
+     "id": "fender-mustang-bass",
+     "surface": "guitar-corner-right",
+     "station": "home",
+     "tier": 0,
+     "priority": 2,
+     "u0": 3,
+     "u1": 38,
+     "v0": 0.0,
+     "v1": 45.0,
+     "x0": 104,
+     "x1": 139,
+     "y0": 40.0,
+     "y1": 85.0,
+     "z0": 0,
+     "z1": 105,
+     "name": "Fender Mustang Bass",
+     "form": "instrument",
+     "operated": "hands",
+     "kg": null,
+     "status": "allowance",
+     "planned": false,
+     "reach_primary_cm": 96.6,
+     "reach_secondary_cm": 57.9
+    },
+    {
+     "id": "desktop-rack",
+     "surface": "right-side",
+     "station": "home",
+     "tier": 0,
+     "priority": 1,
+     "u0": 3,
+     "u1": 56,
+     "v0": 0.0,
+     "v1": 30.0,
+     "x0": 72.5,
+     "x1": 102.5,
+     "y0": -16.5,
+     "y1": 36.5,
+     "z0": 72,
+     "z1": 98,
+     "name": "Angled desktop rack, 8U",
+     "form": "rack",
+     "operated": "hands",
+     "kg": null,
+     "status": "allowance",
+     "planned": true,
+     "reach_primary_cm": 57.5,
+     "reach_secondary_cm": 12.7
+    },
+    {
+     "id": "cre8audio-niftycase",
+     "surface": "right-side",
+     "station": "home",
+     "tier": 0,
+     "priority": 2,
+     "u0": 60,
+     "u1": 104.6,
+     "v0": 0.0,
+     "v1": 18.6,
+     "x0": 72.5,
+     "x1": 91.1,
+     "y0": -65.1,
+     "y1": -20.5,
+     "z0": 72,
+     "z1": 78.8,
+     "name": "Cre8audio NiftyCASE",
+     "form": "case",
+     "operated": "hands",
+     "kg": 1.8,
+     "status": "web",
+     "planned": false,
+     "reach_primary_cm": 64.0,
+     "reach_secondary_cm": 24.6
+    },
+    {
+     "id": "akai-timbre-wolf",
+     "surface": "right-side",
+     "station": "home",
+     "tier": 0,
+     "priority": 2,
+     "u0": 108.6,
+     "u1": 151.3,
+     "v0": 0.0,
+     "v1": 34.8,
+     "x0": 72.5,
+     "x1": 107.3,
+     "y0": -111.8,
+     "y1": -69.1,
+     "z0": 72,
+     "z1": 79.9,
+     "name": "Akai Timbre Wolf",
+     "form": "desktop",
+     "operated": "hands",
+     "kg": 3.9,
+     "status": "manual",
+     "planned": false,
+     "reach_primary_cm": 87.5,
+     "reach_secondary_cm": 23.7
+    },
+    {
+     "id": "roland-mc-303",
+     "surface": "right-side",
+     "station": "home",
+     "tier": 0,
+     "priority": 2,
+     "u0": 155.3,
+     "u1": 193.1,
+     "v0": 0.0,
+     "v1": 24.4,
+     "x0": 72.5,
+     "x1": 96.9,
+     "y0": -153.6,
+     "y1": -115.8,
+     "z0": 72,
+     "z1": 81.1,
+     "name": "Roland MC-303",
+     "form": "desktop",
+     "operated": "hands",
+     "kg": 3.0,
+     "status": "manual",
+     "planned": false,
+     "reach_primary_cm": 123.1,
+     "reach_secondary_cm": 22.7
+    },
+    {
+     "id": "custom-reel-case",
+     "surface": "right-side",
+     "station": "home",
+     "tier": 1,
+     "priority": 2,
+     "u0": 3,
+     "u1": 53,
+     "v0": 40.0,
+     "v1": 70.0,
+     "x0": 112.5,
+     "x1": 142.5,
+     "y0": -13.5,
+     "y1": 36.5,
+     "z0": 76,
+     "z1": 116,
+     "name": "Custom Eurorack case (gutted Sony reel-to-reel)",
+     "form": "case",
+     "operated": "hands",
+     "kg": null,
+     "status": "allowance",
+     "planned": false,
+     "reach_primary_cm": 98.8,
+     "reach_secondary_cm": 54.9
+    },
+    {
+     "id": "midi-thru5",
+     "surface": "right-side",
+     "station": "home",
+     "tier": 1,
+     "priority": 0,
+     "u0": 57,
+     "u1": 63.4,
+     "v0": 40.0,
+     "v1": 48.3,
+     "x0": 112.5,
+     "x1": 120.8,
+     "y0": -23.9,
+     "y1": -17.5,
+     "z0": 76,
+     "z1": 79.4,
+     "name": "MIDI Thru5",
+     "form": "desktop",
+     "operated": "none",
+     "kg": 0.1,
+     "status": "manual",
+     "planned": false
+    },
+    {
+     "id": "roland-tr-505",
+     "surface": "right-side",
+     "station": "home",
+     "tier": 1,
+     "priority": 2,
+     "u0": 67.4,
+     "u1": 97.9,
+     "v0": 40.0,
+     "v1": 57.5,
+     "x0": 112.5,
+     "x1": 130.0,
+     "y0": -58.4,
+     "y1": -27.9,
+     "z0": 76,
+     "z1": 83.5,
+     "name": "Roland TR-505",
+     "form": "desktop",
+     "operated": "hands",
+     "kg": 0.82,
+     "status": "manual",
+     "planned": false,
+     "reach_primary_cm": 102.2,
+     "reach_secondary_cm": 55.0
+    },
+    {
+     "id": "akai-rhythm-wolf",
+     "surface": "right-side",
+     "station": "home",
+     "tier": 1,
+     "priority": 2,
+     "u0": 101.9,
+     "u1": 133.4,
+     "v0": 40.0,
+     "v1": 62.1,
+     "x0": 112.5,
+     "x1": 134.6,
+     "y0": -93.9,
+     "y1": -62.4,
+     "z0": 76,
+     "z1": 81.1,
+     "name": "Akai Rhythm Wolf",
+     "form": "desktop",
+     "operated": "hands",
+     "kg": 2.1,
+     "status": "manual",
+     "planned": false,
+     "reach_primary_cm": 115.2,
+     "reach_secondary_cm": 55.8
+    },
+    {
+     "id": "sonicware-liven-texture-lab",
+     "surface": "right-side",
+     "station": "home",
+     "tier": 1,
+     "priority": 2,
+     "u0": 137.4,
+     "u1": 167.1,
+     "v0": 40.0,
+     "v1": 57.6,
+     "x0": 112.5,
+     "x1": 130.1,
+     "y0": -127.6,
+     "y1": -97.9,
+     "z0": 76,
+     "z1": 80.8,
+     "name": "Sonicware Liven Texture Lab",
+     "form": "desktop",
+     "operated": "hands",
+     "kg": 0.79,
+     "status": "web",
+     "planned": false,
+     "reach_primary_cm": 135.5,
+     "reach_secondary_cm": 55.9
+    },
+    {
+     "id": "emu-proteus-mps",
+     "surface": "left-keys",
+     "station": "home",
+     "tier": 0,
+     "priority": 2,
+     "u0": 3,
+     "u1": 103.3,
+     "v0": 0.0,
+     "v1": 33.0,
+     "x0": -105.5,
+     "x1": -72.5,
+     "y0": -63.8,
+     "y1": 36.5,
+     "z0": 60,
+     "z1": 68.3,
+     "name": "E-mu Proteus MPS",
+     "form": "keyboard",
+     "operated": "hands",
+     "kg": 10.34,
+     "status": "manual",
+     "planned": false,
+     "reach_primary_cm": 65.7,
+     "reach_secondary_cm": 34.1
+    },
+    {
+     "id": "korg-microkorg",
+     "surface": "left-keys",
+     "station": "home",
+     "tier": 1,
+     "priority": 2,
+     "u0": 3,
+     "u1": 55.4,
+     "v0": 34.0,
+     "v1": 57.2,
+     "x0": -129.7,
+     "x1": -106.5,
+     "y0": -15.9,
+     "y1": 36.5,
+     "z0": 74,
+     "z1": 81.0,
+     "name": "Korg microKORG",
+     "form": "keyboard",
+     "operated": "hands",
+     "kg": 2.2,
+     "status": "manual",
+     "planned": false,
+     "reach_primary_cm": 93.5,
+     "reach_secondary_cm": 50.2
+    },
+    {
+     "id": "line-mixer-4ch",
+     "surface": "left-keys",
+     "station": "home",
+     "tier": 1,
+     "priority": 2,
+     "u0": 59.4,
+     "u1": 79.4,
+     "v0": 34.0,
+     "v1": 49.0,
+     "x0": -121.5,
+     "x1": -106.5,
+     "y0": -39.9,
+     "y1": -19.9,
+     "z0": 74,
+     "z1": 80,
+     "name": "4-channel line mixer",
+     "form": "desktop",
+     "operated": "hands",
+     "kg": null,
+     "status": "allowance",
+     "planned": false,
+     "reach_primary_cm": 95.5,
+     "reach_secondary_cm": 50.6
+    },
+    {
+     "id": "donner-b1",
+     "surface": "left-bench",
+     "station": "home",
+     "tier": 0,
+     "priority": 2,
+     "u0": 3,
+     "u1": 35.3,
+     "v0": 0.0,
+     "v1": 13.0,
+     "x0": -85.5,
+     "x1": -72.5,
+     "y0": -111.6,
+     "y1": -79.3,
+     "z0": 72,
+     "z1": 77.4,
+     "name": "Donner Essential B1",
+     "form": "desktop",
+     "operated": "hands",
+     "kg": 0.66,
+     "status": "manual",
+     "planned": false,
+     "reach_primary_cm": 95.2,
+     "reach_secondary_cm": 25.8
+    },
+    {
+     "id": "dreadbox-typhon",
+     "surface": "left-bench",
+     "station": "home",
+     "tier": 0,
+     "priority": 2,
+     "u0": 39.3,
+     "u1": 62.3,
+     "v0": 0.0,
+     "v1": 13.0,
+     "x0": -85.5,
+     "x1": -72.5,
+     "y0": -138.6,
+     "y1": -115.6,
+     "z0": 72,
+     "z1": 78.0,
+     "name": "Dreadbox Typhon",
+     "form": "desktop",
+     "operated": "hands",
+     "kg": 1.0,
+     "status": "manual",
+     "planned": false,
+     "reach_primary_cm": 123.4,
+     "reach_secondary_cm": 25.3
+    },
+    {
+     "id": "behringer-k2",
+     "surface": "left-bench",
+     "station": "home",
+     "tier": 1,
+     "priority": 2,
+     "u0": 3,
+     "u1": 45.4,
+     "v0": 40.0,
+     "v1": 53.6,
+     "x0": -126.1,
+     "x1": -112.5,
+     "y0": -121.7,
+     "y1": -79.3,
+     "z0": 82,
+     "z1": 91.5,
+     "name": "Behringer K2",
+     "form": "desktop",
+     "operated": "hands",
+     "kg": 1.8,
+     "status": "manual",
+     "planned": false,
+     "reach_primary_cm": 122.9,
+     "reach_secondary_cm": 53.2
+    },
+    {
+     "id": "korg-sq-64",
+     "surface": "left-bench",
+     "station": "home",
+     "tier": 1,
+     "priority": 2,
+     "u0": 49.4,
+     "u1": 83.5,
+     "v0": 40.0,
+     "v1": 51.9,
+     "x0": -124.4,
+     "x1": -112.5,
+     "y0": -159.8,
+     "y1": -125.7,
+     "z0": 82,
+     "z1": 85.9,
+     "name": "Korg SQ-64",
+     "form": "desktop",
+     "operated": "hands",
+     "kg": 1.0,
+     "status": "manual",
+     "planned": false,
+     "reach_primary_cm": 154.3,
+     "reach_secondary_cm": 54.4
+    },
+    {
+     "id": "linux-workstation",
+     "surface": "computers",
+     "station": "home",
+     "tier": 0,
+     "priority": 0,
+     "u0": 3,
+     "u1": 23,
+     "v0": 0.0,
+     "v1": 45.0,
+     "x0": -142.5,
+     "x1": -97.5,
+     "y0": -123,
+     "y1": -103,
+     "z0": 0,
+     "z1": 45,
+     "name": "Linux workstation",
+     "form": "computer",
+     "operated": "none",
+     "kg": null,
+     "status": "allowance",
+     "planned": false
+    },
+    {
+     "id": "mac-mini-m4",
+     "surface": "computers",
+     "station": "home",
+     "tier": 0,
+     "priority": 0,
+     "u0": 27,
+     "u1": 39.7,
+     "v0": 0.0,
+     "v1": 12.7,
+     "x0": -110.2,
+     "x1": -97.5,
+     "y0": -139.7,
+     "y1": -127,
+     "z0": 0,
+     "z1": 5.0,
+     "name": "Mac Mini M4",
+     "form": "computer",
+     "operated": "none",
+     "kg": null,
+     "status": "web",
+     "planned": false
+    },
+    {
+     "id": "roland-kc-150",
+     "surface": "amps-left",
+     "station": "home",
+     "tier": 0,
+     "priority": 2,
+     "u0": 3,
+     "u1": 51.0,
+     "v0": 0.0,
+     "v1": 29.5,
+     "x0": -87.7,
+     "x1": -39.7,
+     "y0": -192.5,
+     "y1": -163.0,
+     "z0": 35,
+     "z1": 78.5,
+     "name": "Roland KC-150",
+     "form": "amp",
+     "operated": "hands",
+     "kg": 15.5,
+     "status": "manual",
+     "planned": false,
+     "reach_primary_cm": 154.3,
+     "reach_secondary_cm": 33.4
+    },
+    {
+     "id": "roland-kc-100",
+     "surface": "amps-left",
+     "station": "home",
+     "tier": 0,
+     "priority": 2,
+     "u0": 55.0,
+     "u1": 102.8,
+     "v0": 0.0,
+     "v1": 27.3,
+     "x0": -139.5,
+     "x1": -91.7,
+     "y0": -190.3,
+     "y1": -163.0,
+     "z0": 35,
+     "z1": 78.0,
+     "name": "Roland KC-100",
+     "form": "amp",
+     "operated": "hands",
+     "kg": 14.5,
+     "status": "manual",
+     "planned": false,
+     "reach_primary_cm": 173.4,
+     "reach_secondary_cm": 51.7
+    },
+    {
+     "id": "laney-150w-bass-amp",
+     "surface": "amps-right",
+     "station": "home",
+     "tier": 0,
+     "priority": 2,
+     "u0": 3,
+     "u1": 63,
+     "v0": 0.0,
+     "v1": 40.0,
+     "x0": 66.3,
+     "x1": 126.3,
+     "y0": -203.0,
+     "y1": -163.0,
+     "z0": 35,
+     "z1": 95,
+     "name": "Laney 150W bass amp",
+     "form": "amp",
+     "operated": "hands",
+     "kg": 30,
+     "status": "allowance",
+     "planned": false,
+     "reach_primary_cm": 161.0,
+     "reach_secondary_cm": 29.1
+    }
+   ],
+   "held": {
+    "behringer-umc1820": "desktop-rack",
+    "patchbay-1": "desktop-rack",
+    "patchbay-2": "desktop-rack",
+    "behringer-umc404hd": "desktop-rack"
+   },
+   "monitors": [
+    {
+     "id": "yamaha-hs4-L",
+     "cx": -50.0,
+     "cy": 86.6,
+     "x0": -57.5,
+     "x1": -42.5,
+     "y0": 75.94999999999999,
+     "y1": 97.25,
+     "z1": 122.2,
+     "speaker_z0": 98.2,
+     "z0": 84,
+     "stand_cm": 14.2,
+     "mount": "riser/pads 14 cm on the desk"
+    },
+    {
+     "id": "yamaha-hs4-R",
+     "cx": 50.0,
+     "cy": 86.6,
+     "x0": 42.5,
+     "x1": 57.5,
+     "y0": 75.94999999999999,
+     "y1": 97.25,
+     "z1": 122.2,
+     "speaker_z0": 98.2,
+     "z0": 84,
+     "stand_cm": 14.2,
+     "mount": "riser/pads 14 cm on the desk"
+    }
+   ],
+   "room": {
+    "x0": -152.5,
+    "x1": 152.5,
+    "y0": -215.0,
+    "y1": 120.0,
+    "width": 305.0,
+    "depth": 335.0,
+    "area_m2": 10.22,
+    "fits_10x11ft": false
+   },
+   "cables": [
+    {
+     "from": "behringer-umc1820",
+     "to": "mac-mini-m4",
+     "medium": "usb",
+     "recorded": true,
+     "estimate_cm": 534,
+     "stock_m": 6.0
+    },
+    {
+     "from": "behringer-umc404hd",
+     "to": "linux-workstation",
+     "medium": "usb",
+     "recorded": true,
+     "estimate_cm": 525,
+     "stock_m": 6.0
+    },
+    {
+     "from": "emu-proteus-mps",
+     "to": "behringer-umc404hd",
+     "medium": "midi",
+     "recorded": true,
+     "estimate_cm": 320,
+     "stock_m": 4.5
+    },
+    {
+     "from": "behringer-umc404hd",
+     "to": "emu-proteus-mps",
+     "medium": "midi",
+     "recorded": true,
+     "estimate_cm": 320,
+     "stock_m": 4.5
+    },
+    {
+     "from": "behringer-rd-9",
+     "to": "behringer-fcb1010",
+     "medium": "midi",
+     "recorded": true,
+     "estimate_cm": 123,
+     "stock_m": 1.5
+    },
+    {
+     "from": "behringer-fcb1010",
+     "to": "elektron-digitakt-mk1",
+     "medium": "midi",
+     "recorded": true,
+     "estimate_cm": 167,
+     "stock_m": 3.0
+    },
+    {
+     "from": "elektron-digitakt-mk1",
+     "to": "midi-thru5",
+     "medium": "midi",
+     "recorded": true,
+     "estimate_cm": 235,
+     "stock_m": 3.0
+    },
+    {
+     "from": "elektron-digitakt-mk1",
+     "to": "elektron-analog-four",
+     "medium": "midi",
+     "recorded": true,
+     "estimate_cm": 135,
+     "stock_m": 1.5
+    },
+    {
+     "from": "midi-thru5",
+     "to": "emu-proteus-mps",
+     "medium": "midi",
+     "recorded": true,
+     "estimate_cm": 314,
+     "stock_m": 4.5
+    },
+    {
+     "from": "midi-thru5",
+     "to": "dreadbox-typhon",
+     "medium": "midi",
+     "recorded": true,
+     "estimate_cm": 416,
+     "stock_m": 4.5
+    },
+    {
+     "from": "midi-thru5",
+     "to": "behringer-k2",
+     "medium": "midi",
+     "recorded": true,
+     "estimate_cm": 445,
+     "stock_m": 4.5
+    },
+    {
+     "from": "midi-thru5",
+     "to": "donner-b1",
+     "medium": "midi",
+     "recorded": true,
+     "estimate_cm": 379,
+     "stock_m": 4.5
+    },
+    {
+     "from": "midi-thru5",
+     "to": "behringer-umc1820",
+     "medium": "midi",
+     "recorded": true,
+     "estimate_cm": 95,
+     "stock_m": 1.5
+    },
+    {
+     "from": "behringer-rd-9",
+     "to": "korg-sq-64",
+     "medium": "clock",
+     "recorded": true,
+     "estimate_cm": 454,
+     "stock_m": 6.0
+    },
+    {
+     "from": "behringer-rd-9",
+     "to": "arturia-keystep",
+     "medium": "clock",
+     "recorded": true,
+     "estimate_cm": 98,
+     "stock_m": 1.5
+    },
+    {
+     "from": "behringer-rd-9",
+     "to": "custom-reel-case",
+     "medium": "clock",
+     "recorded": true,
+     "estimate_cm": 299,
+     "stock_m": 3.0
+    },
+    {
+     "from": "elektron-analog-four",
+     "to": "patchbay-1",
+     "medium": "audio",
+     "recorded": false,
+     "channels": 2,
+     "estimate_cm": 292,
+     "stock_m": 3.0
+    },
+    {
+     "from": "behringer-rd-9",
+     "to": "patchbay-1",
+     "medium": "audio",
+     "recorded": false,
+     "channels": 1,
+     "estimate_cm": 242,
+     "stock_m": 3.0
+    },
+    {
+     "from": "elektron-digitakt-mk1",
+     "to": "patchbay-1",
+     "medium": "audio",
+     "recorded": false,
+     "channels": 2,
+     "estimate_cm": 187,
+     "stock_m": 3.0
+    },
+    {
+     "from": "behringer-gdi21",
+     "to": "patchbay-1",
+     "medium": "audio",
+     "recorded": false,
+     "channels": 1,
+     "estimate_cm": 360,
+     "stock_m": 4.5
+    },
+    {
+     "from": "tc-electronic-combo-deluxe-65",
+     "to": "patchbay-1",
+     "medium": "audio",
+     "recorded": false,
+     "channels": 1,
+     "estimate_cm": 344,
+     "stock_m": 4.5
+    },
+    {
+     "from": "akai-timbre-wolf",
+     "to": "patchbay-1",
+     "medium": "audio",
+     "recorded": false,
+     "channels": 1,
+     "estimate_cm": 161,
+     "stock_m": 3.0
+    },
+    {
+     "from": "roland-mc-303",
+     "to": "patchbay-1",
+     "medium": "audio",
+     "recorded": false,
+     "channels": 2,
+     "estimate_cm": 213,
+     "stock_m": 3.0
+    },
+    {
+     "from": "roland-tr-505",
+     "to": "patchbay-1",
+     "medium": "audio",
+     "recorded": false,
+     "channels": 2,
+     "estimate_cm": 129,
+     "stock_m": 1.5
+    },
+    {
+     "from": "akai-rhythm-wolf",
+     "to": "patchbay-1",
+     "medium": "audio",
+     "recorded": false,
+     "channels": 1,
+     "estimate_cm": 176,
+     "stock_m": 3.0
+    },
+    {
+     "from": "sonicware-liven-texture-lab",
+     "to": "patchbay-1",
+     "medium": "audio",
+     "recorded": false,
+     "channels": 2,
+     "estimate_cm": 210,
+     "stock_m": 3.0
+    },
+    {
+     "from": "emu-proteus-mps",
+     "to": "patchbay-1",
+     "medium": "audio",
+     "recorded": false,
+     "channels": 2,
+     "estimate_cm": 320,
+     "stock_m": 4.5
+    },
+    {
+     "from": "korg-microkorg",
+     "to": "patchbay-1",
+     "medium": "audio",
+     "recorded": false,
+     "channels": 2,
+     "estimate_cm": 335,
+     "stock_m": 4.5
+    },
+    {
+     "from": "line-mixer-4ch",
+     "to": "patchbay-1",
+     "medium": "audio",
+     "recorded": false,
+     "channels": 2,
+     "estimate_cm": 370,
+     "stock_m": 4.5
+    },
+    {
+     "from": "donner-b1",
+     "to": "patchbay-1",
+     "medium": "audio",
+     "recorded": false,
+     "channels": 1,
+     "estimate_cm": 402,
+     "stock_m": 4.5
+    },
+    {
+     "from": "dreadbox-typhon",
+     "to": "patchbay-1",
+     "medium": "audio",
+     "recorded": false,
+     "channels": 2,
+     "estimate_cm": 438,
+     "stock_m": 4.5
+    },
+    {
+     "from": "behringer-k2",
+     "to": "patchbay-1",
+     "medium": "audio",
+     "recorded": false,
+     "channels": 1,
+     "estimate_cm": 468,
+     "stock_m": 6.0
+    },
+    {
+     "from": "custom-reel-case",
+     "to": "patchbay-1",
+     "medium": "audio",
+     "recorded": false,
+     "channels": 2,
+     "estimate_cm": 90,
+     "stock_m": 1.5
+    }
+   ],
+   "patchbay": {
+    "columns": [
+     {
+      "col": 1,
+      "top": [
+       "behringer-rd-9",
+       "out"
+      ],
+      "bottom": "UMC1820 in 1",
+      "normal": "owner default"
+     },
+     {
+      "col": 2,
+      "top": null,
+      "bottom": "UMC1820 in 2",
+      "normal": "open (owner: input 2 is open)"
+     },
+     {
+      "col": 3,
+      "top": [
+       "elektron-analog-four",
+       "L"
+      ],
+      "bottom": "UMC1820 in 3",
+      "normal": "owner default"
+     },
+     {
+      "col": 4,
+      "top": [
+       "elektron-analog-four",
+       "R"
+      ],
+      "bottom": "UMC1820 in 4",
+      "normal": "owner default"
+     },
+     {
+      "col": 5,
+      "top": [
+       "custom-reel-case",
+       "L"
+      ],
+      "bottom": "UMC1820 in 5",
+      "normal": "owner default"
+     },
+     {
+      "col": 6,
+      "top": [
+       "custom-reel-case",
+       "R"
+      ],
+      "bottom": "UMC1820 in 6",
+      "normal": "owner default"
+     },
+     {
+      "col": 7,
+      "top": [
+       "elektron-digitakt-mk1",
+       "L"
+      ],
+      "bottom": "UMC1820 in 7",
+      "normal": "owner default"
+     },
+     {
+      "col": 8,
+      "top": [
+       "elektron-digitakt-mk1",
+       "R"
+      ],
+      "bottom": "UMC1820 in 8",
+      "normal": "owner default"
+     },
+     {
+      "col": 9,
+      "top": [
+       "behringer-gdi21",
+       "out"
+      ],
+      "bottom": "UMC404HD in 1",
+      "normal": "proposal"
+     },
+     {
+      "col": 10,
+      "top": [
+       "tc-electronic-combo-deluxe-65",
+       "out"
+      ],
+      "bottom": "UMC404HD in 2",
+      "normal": "proposal"
+     },
+     {
+      "col": 11,
+      "top": [
+       "emu-proteus-mps",
+       "L"
+      ],
+      "bottom": "UMC404HD in 3",
+      "normal": "proposal"
+     },
+     {
+      "col": 12,
+      "top": [
+       "emu-proteus-mps",
+       "R"
+      ],
+      "bottom": "UMC404HD in 4",
+      "normal": "proposal"
+     },
+     {
+      "col": 13,
+      "top": [
+       "akai-timbre-wolf",
+       "out"
+      ],
+      "bottom": null,
+      "normal": "none: patch to any bottom jack"
+     },
+     {
+      "col": 14,
+      "top": [
+       "roland-mc-303",
+       "L"
+      ],
+      "bottom": null,
+      "normal": "none: patch to any bottom jack"
+     },
+     {
+      "col": 15,
+      "top": [
+       "roland-mc-303",
+       "R"
+      ],
+      "bottom": null,
+      "normal": "none: patch to any bottom jack"
+     },
+     {
+      "col": 16,
+      "top": [
+       "roland-tr-505",
+       "L"
+      ],
+      "bottom": null,
+      "normal": "none: patch to any bottom jack"
+     },
+     {
+      "col": 17,
+      "top": [
+       "roland-tr-505",
+       "R"
+      ],
+      "bottom": null,
+      "normal": "none: patch to any bottom jack"
+     },
+     {
+      "col": 18,
+      "top": [
+       "akai-rhythm-wolf",
+       "out"
+      ],
+      "bottom": null,
+      "normal": "none: patch to any bottom jack"
+     },
+     {
+      "col": 19,
+      "top": [
+       "sonicware-liven-texture-lab",
+       "L"
+      ],
+      "bottom": null,
+      "normal": "none: patch to any bottom jack"
+     },
+     {
+      "col": 20,
+      "top": [
+       "sonicware-liven-texture-lab",
+       "R"
+      ],
+      "bottom": null,
+      "normal": "none: patch to any bottom jack"
+     },
+     {
+      "col": 21,
+      "top": [
+       "korg-microkorg",
+       "L"
+      ],
+      "bottom": null,
+      "normal": "none: patch to any bottom jack"
+     },
+     {
+      "col": 22,
+      "top": [
+       "korg-microkorg",
+       "R"
+      ],
+      "bottom": null,
+      "normal": "none: patch to any bottom jack"
+     },
+     {
+      "col": 23,
+      "top": [
+       "line-mixer-4ch",
+       "L"
+      ],
+      "bottom": null,
+      "normal": "none: patch to any bottom jack"
+     },
+     {
+      "col": 24,
+      "top": [
+       "line-mixer-4ch",
+       "R"
+      ],
+      "bottom": null,
+      "normal": "none: patch to any bottom jack"
+     },
+     {
+      "col": 25,
+      "top": [
+       "donner-b1",
+       "out"
+      ],
+      "bottom": null,
+      "normal": "none: patch to any bottom jack"
+     },
+     {
+      "col": 26,
+      "top": [
+       "dreadbox-typhon",
+       "L"
+      ],
+      "bottom": null,
+      "normal": "none: patch to any bottom jack"
+     },
+     {
+      "col": 27,
+      "top": [
+       "dreadbox-typhon",
+       "R"
+      ],
+      "bottom": null,
+      "normal": "none: patch to any bottom jack"
+     },
+     {
+      "col": 28,
+      "top": [
+       "behringer-k2",
+       "out"
+      ],
+      "bottom": null,
+      "normal": "none: patch to any bottom jack"
+     }
+    ],
+    "source_channels": 27,
+    "bays_needed": 2,
+    "columns_per_bay": 24,
+    "spare_columns": 20
+   },
+   "midi": {
+    "midi_in_devices": [
+     "arturia-keystep",
+     "elektron-analog-four",
+     "elektron-digitakt-mk1",
+     "electro-harmonix-modrex",
+     "akai-timbre-wolf",
+     "roland-mc-303",
+     "roland-tr-505",
+     "akai-rhythm-wolf",
+     "sonicware-liven-texture-lab",
+     "emu-proteus-mps",
+     "korg-microkorg",
+     "donner-b1",
+     "dreadbox-typhon",
+     "behringer-k2",
+     "korg-sq-64"
+    ],
+    "fed_by_chain": [
+     "elektron-analog-four",
+     "elektron-digitakt-mk1"
+    ],
+    "need_thru_outputs": 14,
+    "thru5_outputs": 5,
+    "shortfall": 9,
+    "extra_1x5_boxes": 3,
+    "note": "Each extra 1-in/5-out box fed from a Thru5 output adds 4 outputs. A multi-port USB MIDI interface is the other option."
+   },
+   "power": [
+    {
+     "surface": "keyboard-tray",
+     "devices": [
+      "arturia-keystep"
+     ],
+     "pedals_on_one_supply": [],
+     "outlets": 1,
+     "strip_outlets": 3
+    },
+    {
+     "surface": "front-desk",
+     "devices": [
+      "akai-mpk-mini-mk3",
+      "elektron-analog-four",
+      "behringer-rd-9",
+      "elektron-digitakt-mk1",
+      "akai-apc20",
+      "display"
+     ],
+     "pedals_on_one_supply": [],
+     "outlets": 6,
+     "strip_outlets": 8
+    },
+    {
+     "surface": "foot-zone",
+     "devices": [
+      "behringer-fcb1010"
+     ],
+     "pedals_on_one_supply": [
+      "behringer-chromatic-tuner",
+      "behringer-hell-babe",
+      "behringer-ultra-fuzz",
+      "proco-rat",
+      "behringer-ultra-tremolo",
+      "electro-harmonix-modrex",
+      "earthquaker-bit-commander",
+      "sonicake-levitate",
+      "behringer-digital-delay",
+      "deadbeat-echolation-station",
+      "behringer-gdi21",
+      "tc-electronic-combo-deluxe-65",
+      "sonicake-tonegroup-10-band-eq"
+     ],
+     "outlets": 2,
+     "strip_outlets": 4
+    },
+    {
+     "surface": "right-side",
+     "devices": [
+      "cre8audio-niftycase",
+      "akai-timbre-wolf",
+      "roland-mc-303",
+      "custom-reel-case",
+      "midi-thru5",
+      "roland-tr-505",
+      "akai-rhythm-wolf",
+      "sonicware-liven-texture-lab"
+     ],
+     "pedals_on_one_supply": [],
+     "outlets": 8,
+     "strip_outlets": 10
+    },
+    {
+     "surface": "left-keys",
+     "devices": [
+      "emu-proteus-mps",
+      "korg-microkorg",
+      "line-mixer-4ch"
+     ],
+     "pedals_on_one_supply": [],
+     "outlets": 3,
+     "strip_outlets": 5
+    },
+    {
+     "surface": "left-bench",
+     "devices": [
+      "donner-b1",
+      "dreadbox-typhon",
+      "behringer-k2",
+      "korg-sq-64"
+     ],
+     "pedals_on_one_supply": [],
+     "outlets": 4,
+     "strip_outlets": 6
+    },
+    {
+     "surface": "computers",
+     "devices": [
+      "linux-workstation",
+      "mac-mini-m4"
+     ],
+     "pedals_on_one_supply": [],
+     "outlets": 2,
+     "strip_outlets": 4
+    },
+    {
+     "surface": "amps-left",
+     "devices": [
+      "roland-kc-150",
+      "roland-kc-100"
+     ],
+     "pedals_on_one_supply": [],
+     "outlets": 2,
+     "strip_outlets": 4
+    },
+    {
+     "surface": "amps-right",
+     "devices": [
+      "laney-150w-bass-amp"
+     ],
+     "pedals_on_one_supply": [],
+     "outlets": 1,
+     "strip_outlets": 3
+    },
+    {
+     "surface": "monitors (HS4 pair)",
+     "devices": [
+      "yamaha-hs4"
+     ],
+     "pedals_on_one_supply": [],
+     "outlets": 1,
+     "strip_outlets": 1
+    }
+   ],
+   "chair_floor": {
+    "cell": 5.0,
+    "cells": [
+     [
+      21,
+      18
+     ],
+     [
+      21,
+      19
+     ],
+     [
+      21,
+      20
+     ],
+     [
+      21,
+      21
+     ],
+     [
+      21,
+      22
+     ],
+     [
+      21,
+      23
+     ],
+     [
+      21,
+      24
+     ],
+     [
+      21,
+      25
+     ],
+     [
+      21,
+      26
+     ],
+     [
+      21,
+      27
+     ],
+     [
+      21,
+      28
+     ],
+     [
+      21,
+      29
+     ],
+     [
+      21,
+      30
+     ],
+     [
+      21,
+      31
+     ],
+     [
+      21,
+      32
+     ],
+     [
+      21,
+      33
+     ],
+     [
+      21,
+      34
+     ],
+     [
+      21,
+      35
+     ],
+     [
+      21,
+      36
+     ],
+     [
+      21,
+      37
+     ],
+     [
+      21,
+      38
+     ],
+     [
+      21,
+      39
+     ],
+     [
+      21,
+      40
+     ],
+     [
+      21,
+      41
+     ],
+     [
+      21,
+      42
+     ],
+     [
+      22,
+      18
+     ],
+     [
+      22,
+      19
+     ],
+     [
+      22,
+      20
+     ],
+     [
+      22,
+      21
+     ],
+     [
+      22,
+      22
+     ],
+     [
+      22,
+      23
+     ],
+     [
+      22,
+      24
+     ],
+     [
+      22,
+      25
+     ],
+     [
+      22,
+      26
+     ],
+     [
+      22,
+      27
+     ],
+     [
+      22,
+      28
+     ],
+     [
+      22,
+      29
+     ],
+     [
+      22,
+      30
+     ],
+     [
+      22,
+      31
+     ],
+     [
+      22,
+      32
+     ],
+     [
+      22,
+      33
+     ],
+     [
+      22,
+      34
+     ],
+     [
+      22,
+      35
+     ],
+     [
+      22,
+      36
+     ],
+     [
+      22,
+      37
+     ],
+     [
+      22,
+      38
+     ],
+     [
+      22,
+      39
+     ],
+     [
+      22,
+      40
+     ],
+     [
+      22,
+      41
+     ],
+     [
+      22,
+      42
+     ],
+     [
+      23,
+      18
+     ],
+     [
+      23,
+      19
+     ],
+     [
+      23,
+      20
+     ],
+     [
+      23,
+      21
+     ],
+     [
+      23,
+      22
+     ],
+     [
+      23,
+      23
+     ],
+     [
+      23,
+      24
+     ],
+     [
+      23,
+      25
+     ],
+     [
+      23,
+      26
+     ],
+     [
+      23,
+      27
+     ],
+     [
+      23,
+      28
+     ],
+     [
+      23,
+      29
+     ],
+     [
+      23,
+      30
+     ],
+     [
+      23,
+      31
+     ],
+     [
+      23,
+      32
+     ],
+     [
+      23,
+      33
+     ],
+     [
+      23,
+      34
+     ],
+     [
+      23,
+      35
+     ],
+     [
+      23,
+      36
+     ],
+     [
+      23,
+      37
+     ],
+     [
+      23,
+      38
+     ],
+     [
+      23,
+      39
+     ],
+     [
+      23,
+      40
+     ],
+     [
+      23,
+      41
+     ],
+     [
+      23,
+      42
+     ],
+     [
+      24,
+      18
+     ],
+     [
+      24,
+      19
+     ],
+     [
+      24,
+      20
+     ],
+     [
+      24,
+      21
+     ],
+     [
+      24,
+      22
+     ],
+     [
+      24,
+      23
+     ],
+     [
+      24,
+      24
+     ],
+     [
+      24,
+      25
+     ],
+     [
+      24,
+      26
+     ],
+     [
+      24,
+      27
+     ],
+     [
+      24,
+      28
+     ],
+     [
+      24,
+      29
+     ],
+     [
+      24,
+      30
+     ],
+     [
+      24,
+      31
+     ],
+     [
+      24,
+      32
+     ],
+     [
+      24,
+      33
+     ],
+     [
+      24,
+      34
+     ],
+     [
+      24,
+      35
+     ],
+     [
+      24,
+      36
+     ],
+     [
+      24,
+      37
+     ],
+     [
+      24,
+      38
+     ],
+     [
+      24,
+      39
+     ],
+     [
+      24,
+      40
+     ],
+     [
+      24,
+      41
+     ],
+     [
+      24,
+      42
+     ],
+     [
+      25,
+      18
+     ],
+     [
+      25,
+      19
+     ],
+     [
+      25,
+      20
+     ],
+     [
+      25,
+      21
+     ],
+     [
+      25,
+      22
+     ],
+     [
+      25,
+      23
+     ],
+     [
+      25,
+      24
+     ],
+     [
+      25,
+      25
+     ],
+     [
+      25,
+      26
+     ],
+     [
+      25,
+      27
+     ],
+     [
+      25,
+      28
+     ],
+     [
+      25,
+      29
+     ],
+     [
+      25,
+      30
+     ],
+     [
+      25,
+      31
+     ],
+     [
+      25,
+      32
+     ],
+     [
+      25,
+      33
+     ],
+     [
+      25,
+      34
+     ],
+     [
+      25,
+      35
+     ],
+     [
+      25,
+      36
+     ],
+     [
+      25,
+      37
+     ],
+     [
+      25,
+      38
+     ],
+     [
+      25,
+      39
+     ],
+     [
+      25,
+      40
+     ],
+     [
+      25,
+      41
+     ],
+     [
+      25,
+      42
+     ],
+     [
+      26,
+      18
+     ],
+     [
+      26,
+      19
+     ],
+     [
+      26,
+      20
+     ],
+     [
+      26,
+      21
+     ],
+     [
+      26,
+      22
+     ],
+     [
+      26,
+      23
+     ],
+     [
+      26,
+      24
+     ],
+     [
+      26,
+      25
+     ],
+     [
+      26,
+      26
+     ],
+     [
+      26,
+      27
+     ],
+     [
+      26,
+      28
+     ],
+     [
+      26,
+      29
+     ],
+     [
+      26,
+      30
+     ],
+     [
+      26,
+      31
+     ],
+     [
+      26,
+      32
+     ],
+     [
+      26,
+      33
+     ],
+     [
+      26,
+      34
+     ],
+     [
+      26,
+      35
+     ],
+     [
+      26,
+      36
+     ],
+     [
+      26,
+      37
+     ],
+     [
+      26,
+      38
+     ],
+     [
+      26,
+      39
+     ],
+     [
+      26,
+      40
+     ],
+     [
+      26,
+      41
+     ],
+     [
+      26,
+      42
+     ],
+     [
+      27,
+      17
+     ],
+     [
+      27,
+      18
+     ],
+     [
+      27,
+      19
+     ],
+     [
+      27,
+      20
+     ],
+     [
+      27,
+      21
+     ],
+     [
+      27,
+      22
+     ],
+     [
+      27,
+      23
+     ],
+     [
+      27,
+      24
+     ],
+     [
+      27,
+      25
+     ],
+     [
+      27,
+      26
+     ],
+     [
+      27,
+      27
+     ],
+     [
+      27,
+      28
+     ],
+     [
+      27,
+      29
+     ],
+     [
+      27,
+      30
+     ],
+     [
+      27,
+      31
+     ],
+     [
+      27,
+      32
+     ],
+     [
+      27,
+      33
+     ],
+     [
+      27,
+      34
+     ],
+     [
+      27,
+      35
+     ],
+     [
+      27,
+      36
+     ],
+     [
+      27,
+      37
+     ],
+     [
+      27,
+      38
+     ],
+     [
+      27,
+      39
+     ],
+     [
+      27,
+      40
+     ],
+     [
+      27,
+      41
+     ],
+     [
+      27,
+      42
+     ],
+     [
+      28,
+      16
+     ],
+     [
+      28,
+      17
+     ],
+     [
+      28,
+      18
+     ],
+     [
+      28,
+      19
+     ],
+     [
+      28,
+      20
+     ],
+     [
+      28,
+      21
+     ],
+     [
+      28,
+      22
+     ],
+     [
+      28,
+      23
+     ],
+     [
+      28,
+      24
+     ],
+     [
+      28,
+      25
+     ],
+     [
+      28,
+      26
+     ],
+     [
+      28,
+      27
+     ],
+     [
+      28,
+      28
+     ],
+     [
+      28,
+      29
+     ],
+     [
+      28,
+      30
+     ],
+     [
+      28,
+      31
+     ],
+     [
+      28,
+      32
+     ],
+     [
+      28,
+      33
+     ],
+     [
+      28,
+      34
+     ],
+     [
+      28,
+      35
+     ],
+     [
+      28,
+      36
+     ],
+     [
+      28,
+      37
+     ],
+     [
+      28,
+      38
+     ],
+     [
+      28,
+      39
+     ],
+     [
+      28,
+      40
+     ],
+     [
+      28,
+      41
+     ],
+     [
+      28,
+      42
+     ],
+     [
+      29,
+      15
+     ],
+     [
+      29,
+      16
+     ],
+     [
+      29,
+      17
+     ],
+     [
+      29,
+      18
+     ],
+     [
+      29,
+      19
+     ],
+     [
+      29,
+      20
+     ],
+     [
+      29,
+      21
+     ],
+     [
+      29,
+      22
+     ],
+     [
+      29,
+      23
+     ],
+     [
+      29,
+      24
+     ],
+     [
+      29,
+      25
+     ],
+     [
+      29,
+      26
+     ],
+     [
+      29,
+      27
+     ],
+     [
+      29,
+      28
+     ],
+     [
+      29,
+      29
+     ],
+     [
+      29,
+      30
+     ],
+     [
+      29,
+      31
+     ],
+     [
+      29,
+      32
+     ],
+     [
+      29,
+      33
+     ],
+     [
+      29,
+      34
+     ],
+     [
+      29,
+      35
+     ],
+     [
+      29,
+      36
+     ],
+     [
+      29,
+      37
+     ],
+     [
+      29,
+      38
+     ],
+     [
+      29,
+      39
+     ],
+     [
+      29,
+      40
+     ],
+     [
+      29,
+      41
+     ],
+     [
+      29,
+      42
+     ],
+     [
+      30,
+      14
+     ],
+     [
+      30,
+      15
+     ],
+     [
+      30,
+      16
+     ],
+     [
+      30,
+      17
+     ],
+     [
+      30,
+      18
+     ],
+     [
+      30,
+      19
+     ],
+     [
+      30,
+      20
+     ],
+     [
+      30,
+      21
+     ],
+     [
+      30,
+      22
+     ],
+     [
+      30,
+      23
+     ],
+     [
+      30,
+      24
+     ],
+     [
+      30,
+      25
+     ],
+     [
+      30,
+      26
+     ],
+     [
+      30,
+      27
+     ],
+     [
+      30,
+      28
+     ],
+     [
+      30,
+      29
+     ],
+     [
+      30,
+      30
+     ],
+     [
+      30,
+      31
+     ],
+     [
+      30,
+      32
+     ],
+     [
+      30,
+      33
+     ],
+     [
+      30,
+      34
+     ],
+     [
+      30,
+      35
+     ],
+     [
+      30,
+      36
+     ],
+     [
+      30,
+      37
+     ],
+     [
+      30,
+      38
+     ],
+     [
+      30,
+      39
+     ],
+     [
+      30,
+      40
+     ],
+     [
+      30,
+      41
+     ],
+     [
+      30,
+      42
+     ],
+     [
+      31,
+      0
+     ],
+     [
+      31,
+      1
+     ],
+     [
+      31,
+      2
+     ],
+     [
+      31,
+      3
+     ],
+     [
+      31,
+      4
+     ],
+     [
+      31,
+      5
+     ],
+     [
+      31,
+      6
+     ],
+     [
+      31,
+      7
+     ],
+     [
+      31,
+      8
+     ],
+     [
+      31,
+      9
+     ],
+     [
+      31,
+      10
+     ],
+     [
+      31,
+      11
+     ],
+     [
+      31,
+      12
+     ],
+     [
+      31,
+      13
+     ],
+     [
+      31,
+      14
+     ],
+     [
+      31,
+      15
+     ],
+     [
+      31,
+      16
+     ],
+     [
+      31,
+      17
+     ],
+     [
+      31,
+      18
+     ],
+     [
+      31,
+      19
+     ],
+     [
+      31,
+      20
+     ],
+     [
+      31,
+      21
+     ],
+     [
+      31,
+      22
+     ],
+     [
+      31,
+      23
+     ],
+     [
+      31,
+      24
+     ],
+     [
+      31,
+      25
+     ],
+     [
+      31,
+      26
+     ],
+     [
+      31,
+      27
+     ],
+     [
+      31,
+      28
+     ],
+     [
+      31,
+      29
+     ],
+     [
+      31,
+      30
+     ],
+     [
+      31,
+      31
+     ],
+     [
+      31,
+      32
+     ],
+     [
+      31,
+      33
+     ],
+     [
+      31,
+      34
+     ],
+     [
+      31,
+      35
+     ],
+     [
+      31,
+      36
+     ],
+     [
+      31,
+      37
+     ],
+     [
+      31,
+      38
+     ],
+     [
+      31,
+      39
+     ],
+     [
+      31,
+      40
+     ],
+     [
+      31,
+      41
+     ],
+     [
+      31,
+      42
+     ],
+     [
+      32,
+      0
+     ],
+     [
+      32,
+      1
+     ],
+     [
+      32,
+      2
+     ],
+     [
+      32,
+      3
+     ],
+     [
+      32,
+      4
+     ],
+     [
+      32,
+      5
+     ],
+     [
+      32,
+      6
+     ],
+     [
+      32,
+      7
+     ],
+     [
+      32,
+      8
+     ],
+     [
+      32,
+      9
+     ],
+     [
+      32,
+      10
+     ],
+     [
+      32,
+      11
+     ],
+     [
+      32,
+      12
+     ],
+     [
+      32,
+      13
+     ],
+     [
+      32,
+      14
+     ],
+     [
+      32,
+      15
+     ],
+     [
+      32,
+      16
+     ],
+     [
+      32,
+      17
+     ],
+     [
+      32,
+      18
+     ],
+     [
+      32,
+      19
+     ],
+     [
+      32,
+      20
+     ],
+     [
+      32,
+      21
+     ],
+     [
+      32,
+      22
+     ],
+     [
+      32,
+      23
+     ],
+     [
+      32,
+      24
+     ],
+     [
+      32,
+      25
+     ],
+     [
+      32,
+      26
+     ],
+     [
+      32,
+      27
+     ],
+     [
+      32,
+      28
+     ],
+     [
+      32,
+      29
+     ],
+     [
+      32,
+      30
+     ],
+     [
+      32,
+      31
+     ],
+     [
+      32,
+      32
+     ],
+     [
+      32,
+      33
+     ],
+     [
+      32,
+      34
+     ],
+     [
+      32,
+      35
+     ],
+     [
+      32,
+      36
+     ],
+     [
+      32,
+      37
+     ],
+     [
+      32,
+      38
+     ],
+     [
+      32,
+      39
+     ],
+     [
+      32,
+      40
+     ],
+     [
+      32,
+      41
+     ],
+     [
+      32,
+      42
+     ],
+     [
+      33,
+      0
+     ],
+     [
+      33,
+      1
+     ],
+     [
+      33,
+      2
+     ],
+     [
+      33,
+      3
+     ],
+     [
+      33,
+      4
+     ],
+     [
+      33,
+      5
+     ],
+     [
+      33,
+      6
+     ],
+     [
+      33,
+      7
+     ],
+     [
+      33,
+      8
+     ],
+     [
+      33,
+      9
+     ],
+     [
+      33,
+      10
+     ],
+     [
+      33,
+      11
+     ],
+     [
+      33,
+      12
+     ],
+     [
+      33,
+      13
+     ],
+     [
+      33,
+      14
+     ],
+     [
+      33,
+      15
+     ],
+     [
+      33,
+      16
+     ],
+     [
+      33,
+      17
+     ],
+     [
+      33,
+      18
+     ],
+     [
+      33,
+      19
+     ],
+     [
+      33,
+      20
+     ],
+     [
+      33,
+      21
+     ],
+     [
+      33,
+      22
+     ],
+     [
+      33,
+      23
+     ],
+     [
+      33,
+      24
+     ],
+     [
+      33,
+      25
+     ],
+     [
+      33,
+      26
+     ],
+     [
+      33,
+      27
+     ],
+     [
+      33,
+      28
+     ],
+     [
+      33,
+      29
+     ],
+     [
+      33,
+      30
+     ],
+     [
+      33,
+      31
+     ],
+     [
+      33,
+      32
+     ],
+     [
+      33,
+      33
+     ],
+     [
+      33,
+      34
+     ],
+     [
+      33,
+      35
+     ],
+     [
+      33,
+      36
+     ],
+     [
+      33,
+      37
+     ],
+     [
+      33,
+      38
+     ],
+     [
+      33,
+      39
+     ],
+     [
+      33,
+      40
+     ],
+     [
+      33,
+      41
+     ],
+     [
+      33,
+      42
+     ],
+     [
+      34,
+      0
+     ],
+     [
+      34,
+      1
+     ],
+     [
+      34,
+      2
+     ],
+     [
+      34,
+      3
+     ],
+     [
+      34,
+      4
+     ],
+     [
+      34,
+      5
+     ],
+     [
+      34,
+      6
+     ],
+     [
+      34,
+      7
+     ],
+     [
+      34,
+      8
+     ],
+     [
+      34,
+      9
+     ],
+     [
+      34,
+      10
+     ],
+     [
+      34,
+      11
+     ],
+     [
+      34,
+      12
+     ],
+     [
+      34,
+      13
+     ],
+     [
+      34,
+      14
+     ],
+     [
+      34,
+      15
+     ],
+     [
+      34,
+      16
+     ],
+     [
+      34,
+      17
+     ],
+     [
+      34,
+      18
+     ],
+     [
+      34,
+      19
+     ],
+     [
+      34,
+      20
+     ],
+     [
+      34,
+      21
+     ],
+     [
+      34,
+      22
+     ],
+     [
+      34,
+      23
+     ],
+     [
+      34,
+      24
+     ],
+     [
+      34,
+      25
+     ],
+     [
+      34,
+      26
+     ],
+     [
+      34,
+      27
+     ],
+     [
+      34,
+      28
+     ],
+     [
+      34,
+      29
+     ],
+     [
+      34,
+      30
+     ],
+     [
+      34,
+      31
+     ],
+     [
+      34,
+      32
+     ],
+     [
+      34,
+      33
+     ],
+     [
+      34,
+      34
+     ],
+     [
+      34,
+      35
+     ],
+     [
+      34,
+      36
+     ],
+     [
+      34,
+      37
+     ],
+     [
+      34,
+      38
+     ],
+     [
+      34,
+      39
+     ],
+     [
+      34,
+      40
+     ],
+     [
+      34,
+      41
+     ],
+     [
+      34,
+      42
+     ],
+     [
+      35,
+      13
+     ],
+     [
+      35,
+      14
+     ],
+     [
+      35,
+      15
+     ],
+     [
+      35,
+      16
+     ],
+     [
+      35,
+      17
+     ],
+     [
+      35,
+      18
+     ],
+     [
+      35,
+      19
+     ],
+     [
+      35,
+      20
+     ],
+     [
+      35,
+      21
+     ],
+     [
+      35,
+      22
+     ],
+     [
+      35,
+      23
+     ],
+     [
+      35,
+      24
+     ],
+     [
+      35,
+      25
+     ],
+     [
+      35,
+      26
+     ],
+     [
+      35,
+      27
+     ],
+     [
+      35,
+      28
+     ],
+     [
+      35,
+      29
+     ],
+     [
+      35,
+      30
+     ],
+     [
+      35,
+      31
+     ],
+     [
+      35,
+      32
+     ],
+     [
+      35,
+      33
+     ],
+     [
+      35,
+      34
+     ],
+     [
+      35,
+      35
+     ],
+     [
+      35,
+      36
+     ],
+     [
+      35,
+      37
+     ],
+     [
+      35,
+      38
+     ],
+     [
+      35,
+      39
+     ],
+     [
+      35,
+      40
+     ],
+     [
+      35,
+      41
+     ],
+     [
+      35,
+      42
+     ],
+     [
+      36,
+      15
+     ],
+     [
+      36,
+      16
+     ],
+     [
+      36,
+      17
+     ],
+     [
+      36,
+      18
+     ],
+     [
+      36,
+      19
+     ],
+     [
+      36,
+      20
+     ],
+     [
+      36,
+      21
+     ],
+     [
+      36,
+      22
+     ],
+     [
+      36,
+      23
+     ],
+     [
+      36,
+      24
+     ],
+     [
+      36,
+      25
+     ],
+     [
+      36,
+      26
+     ],
+     [
+      36,
+      27
+     ],
+     [
+      36,
+      28
+     ],
+     [
+      36,
+      29
+     ],
+     [
+      36,
+      30
+     ],
+     [
+      36,
+      31
+     ],
+     [
+      36,
+      32
+     ],
+     [
+      36,
+      33
+     ],
+     [
+      36,
+      34
+     ],
+     [
+      36,
+      35
+     ],
+     [
+      36,
+      36
+     ],
+     [
+      36,
+      37
+     ],
+     [
+      36,
+      38
+     ],
+     [
+      36,
+      39
+     ],
+     [
+      36,
+      40
+     ],
+     [
+      36,
+      41
+     ],
+     [
+      36,
+      42
+     ],
+     [
+      37,
+      16
+     ],
+     [
+      37,
+      17
+     ],
+     [
+      37,
+      18
+     ],
+     [
+      37,
+      19
+     ],
+     [
+      37,
+      20
+     ],
+     [
+      37,
+      21
+     ],
+     [
+      37,
+      22
+     ],
+     [
+      37,
+      23
+     ],
+     [
+      37,
+      24
+     ],
+     [
+      37,
+      25
+     ],
+     [
+      37,
+      26
+     ],
+     [
+      37,
+      27
+     ],
+     [
+      37,
+      28
+     ],
+     [
+      37,
+      29
+     ],
+     [
+      37,
+      30
+     ],
+     [
+      37,
+      31
+     ],
+     [
+      37,
+      32
+     ],
+     [
+      37,
+      33
+     ],
+     [
+      37,
+      34
+     ],
+     [
+      37,
+      35
+     ],
+     [
+      37,
+      36
+     ],
+     [
+      37,
+      37
+     ],
+     [
+      37,
+      38
+     ],
+     [
+      37,
+      39
+     ],
+     [
+      37,
+      40
+     ],
+     [
+      37,
+      41
+     ],
+     [
+      37,
+      42
+     ],
+     [
+      38,
+      17
+     ],
+     [
+      38,
+      18
+     ],
+     [
+      38,
+      19
+     ],
+     [
+      38,
+      20
+     ],
+     [
+      38,
+      21
+     ],
+     [
+      38,
+      22
+     ],
+     [
+      38,
+      23
+     ],
+     [
+      38,
+      24
+     ],
+     [
+      38,
+      25
+     ],
+     [
+      38,
+      26
+     ],
+     [
+      38,
+      27
+     ],
+     [
+      38,
+      28
+     ],
+     [
+      38,
+      29
+     ],
+     [
+      38,
+      30
+     ],
+     [
+      38,
+      31
+     ],
+     [
+      38,
+      32
+     ],
+     [
+      38,
+      33
+     ],
+     [
+      38,
+      34
+     ],
+     [
+      38,
+      35
+     ],
+     [
+      38,
+      36
+     ],
+     [
+      38,
+      37
+     ],
+     [
+      38,
+      38
+     ],
+     [
+      38,
+      39
+     ],
+     [
+      38,
+      40
+     ],
+     [
+      38,
+      41
+     ],
+     [
+      38,
+      42
+     ],
+     [
+      39,
+      18
+     ],
+     [
+      39,
+      19
+     ],
+     [
+      39,
+      20
+     ],
+     [
+      39,
+      21
+     ],
+     [
+      39,
+      22
+     ],
+     [
+      39,
+      23
+     ],
+     [
+      39,
+      24
+     ],
+     [
+      39,
+      25
+     ],
+     [
+      39,
+      26
+     ],
+     [
+      39,
+      27
+     ],
+     [
+      39,
+      28
+     ],
+     [
+      39,
+      29
+     ],
+     [
+      39,
+      30
+     ],
+     [
+      39,
+      31
+     ],
+     [
+      39,
+      32
+     ],
+     [
+      39,
+      33
+     ],
+     [
+      39,
+      34
+     ],
+     [
+      39,
+      35
+     ],
+     [
+      39,
+      36
+     ],
+     [
+      39,
+      37
+     ],
+     [
+      39,
+      38
+     ],
+     [
+      39,
+      39
+     ],
+     [
+      39,
+      40
+     ],
+     [
+      39,
+      41
+     ],
+     [
+      39,
+      42
+     ]
+    ]
+   },
+   "entry": [
+    {
+     "wall": "back wall",
+     "from": 7.5,
+     "to": 17.5
+    }
+   ],
+   "checks": [
+    {
+     "level": "warning",
+     "rule": "allowance",
+     "item": "qwerty",
+     "message": "planning size, not measured: measure it"
+    },
+    {
+     "level": "warning",
+     "rule": "allowance",
+     "item": "arturia-keystep",
+     "message": "planning size, not measured: Retailer listings disagree (48.3 x 15.2 x 3.8 cm 1.4 kg vs 56 x 18.5 x 8 cm 1.7 kg) and the manual has no spec table. The smaller figure is used for planning; measure it."
+    },
+    {
+     "level": "warning",
+     "rule": "allowance",
+     "item": "display",
+     "message": "planning size, not measured: One display with a KVM switch so the Mac and the Linux machine share it, along with the keyboard and mouse. Measure yours."
+    },
+    {
+     "level": "warning",
+     "rule": "allowance",
+     "item": "behringer-ultra-fuzz",
+     "message": "planning size, not measured: Probably the same Behringer stomp housing as the tremolo, but no manual says so; measure it."
+    },
+    {
+     "level": "warning",
+     "rule": "allowance",
+     "item": "proco-rat",
+     "message": "planning size, not measured: No spec page found; measure it."
+    },
+    {
+     "level": "warning",
+     "rule": "allowance",
+     "item": "sonicake-levitate",
+     "message": "planning size, not measured: Measure it."
+    },
+    {
+     "level": "warning",
+     "rule": "allowance",
+     "item": "deadbeat-echolation-station",
+     "message": "planning size, not measured: Measure it."
+    },
+    {
+     "level": "warning",
+     "rule": "allowance",
+     "item": "sonicake-tonegroup-10-band-eq",
+     "message": "planning size, not measured: Measure it."
+    },
+    {
+     "level": "warning",
+     "rule": "allowance",
+     "item": "schecter-ultra-iii",
+     "message": "planning size, not measured: Floor space for the guitar on a floor stand (stand footprint x guitar length); not measured."
+    },
+    {
+     "level": "warning",
+     "rule": "allowance",
+     "item": "fender-mustang-bass",
+     "message": "planning size, not measured: Floor space for the bass on a floor stand; not measured."
+    },
+    {
+     "level": "warning",
+     "rule": "allowance",
+     "item": "desktop-rack",
+     "message": "planning size, not measured: Generic 8U angled desktop rack (19 in). Holds the UMC1820 (1U), two 1U patchbays and the UMC404HD on a 2U rack shelf, with 3U to spare."
+    },
+    {
+     "level": "warning",
+     "rule": "allowance",
+     "item": "custom-reel-case",
+     "message": "planning size, not measured: Owner-built from a reel-to-reel deck: 1U + two 3U rows of 84 HP (84 HP = 42.7 cm of rail). Allowance only: measure width, depth, height, weight and the face angle."
+    },
+    {
+     "level": "warning",
+     "rule": "allowance",
+     "item": "line-mixer-4ch",
+     "message": "planning size, not measured: Make and model not stated. A small 4-channel line mixer allowance; measure it, or give the model."
+    },
+    {
+     "level": "warning",
+     "rule": "allowance",
+     "item": "linux-workstation",
+     "message": "planning size, not measured: Model unknown. A mid-tower allowance; measure it, or say if it is a laptop."
+    },
+    {
+     "level": "warning",
+     "rule": "allowance",
+     "item": "laney-150w-bass-amp",
+     "message": "planning size, not measured: Model unconfirmed (see the inventory). A generous 150 W bass-combo allowance; read the badge and measure it."
+    }
+   ]
+  }
+ }
+}

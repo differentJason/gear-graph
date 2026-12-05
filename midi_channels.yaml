@@ -48,8 +48,11 @@ channels:
      note: "Hold STEP 4 at power-on (sets in and out together, per manual). Own channel, so swapping K2 -> B1 means pointing the Digitakt track at 4. Clock: hold D#2 at power-on for DIN, or leave Automatic."}
   - {setup: main-studio, device: dreadbox-typhon, in: 2, status: confirmed, confirmed: 2026-09-23,
      note: "Global Settings > MIDI CHANNELS > INPUT = 2 (never ALL). MASTER CLOCK = External. The manual's menu lists only an input channel."}
-  - {setup: main-studio, device: korg-m1, in: 3, out: 3, status: confirmed, confirmed: 2026-09-23,
-     note: "Set in GLOBAL mode, F5-1 (Global MIDI channel) -- verified in the OCR'd owner's manual 2026-09-23. In Combination/Multi use, each Timbre also has its own receive channel (Combination F2-1 MIDI CH); only Timbres on the Global channel sound from the M1's own keyboard."}
+  - {setup: main-studio, device: korg-microkorg, in: 3, out: 3, status: confirmed, confirmed: 2026-12-04,
+     note: "Owner set MIDI CH 3 on 2026-12-04; verified the same day by a Global Data Dump request on channel 3 (reply reads MIDI Ch 3; that reply comes from the edit buffer, so it shows the setting, not that it was written to memory). Takes the Korg M1's channel 3 when the microKORG replaced it \"for now\" (owner, 2026-12-04). Before that the unit was on ch 1 (All Data dump, 2026-12-04). No main-studio MIDI cable to it is recorded yet."}
+  # Korg M1 entry (ch 3, confirmed 2026-09-23) retired 2026-12-04 when the microKORG replaced it; the old text:
+  #   - {setup: main-studio, device: korg-m1, in: 3, out: 3, status: confirmed, confirmed: 2026-09-23,
+  #      note: "Set in GLOBAL mode, F5-1 (Global MIDI channel) -- verified in the OCR'd owner's manual 2026-09-23. In Combination/Multi use, each Timbre also has its own receive channel (Combination F2-1 MIDI CH); only Timbres on the Global channel sound from the M1's own keyboard."}
   - {setup: main-studio, device: akai-timbre-wolf, in: 5, out: 5, status: confirmed, confirmed: 2026-09-23, role: "MIDI Ch (Voice 1 channel)",
      note: "Per manual, voices 2-4 answer on the next three channels, so 5-8 are all reserved for it (voice 1 = 5). In Poly/Unison mode only 5 is used, but 6-8 stay reserved."}
   - {setup: main-studio, device: sonicware-liven-texture-lab, in: 9, out: 9, status: confirmed, confirmed: 2026-09-23,

@@ -461,7 +461,14 @@
    "doc_type": "user-manual",
    "device": "emu-proteus-mps",
    "sections": 223
+  },
+  {
+   "id": "korg-microkorg-manual",
+   "title": "microKORG Owner's Manual",
+   "doc_type": "user-manual",
+   "device": "korg-microkorg",
+   "sections": 57
   }
  ],
- "inventory_items": 79
+ "inventory_items": 82
 }

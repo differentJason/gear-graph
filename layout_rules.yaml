@@ -1,0 +1,52 @@
+# Ergonomic rules the layout must satisfy. tools/plan_layout.py places the gear and tools/validate_layout.py checks
+# every placement against these numbers.
+#
+# Two kinds of number live here, and they are kept apart on purpose:
+#   body:  the seated player. These are DEFAULTS until the owner measures himself (the point of a permanent setup is
+#          that it fits ONE body). Measure seated in the chair you will use, feet flat, and write the number here
+#          with `status: owner-measured`. Each default says what it is a stand-in for.
+#   rules: limits derived from the body or from a cited standard/manual. `source` names where a number comes from;
+#          `choice` marks a number that is this plan's judgement call, not a standard.
+#
+# Units: centimetres, kilograms. Heights are from the floor.
+
+updated: 2026-10-25
+
+body:
+  seat_z:     {value: 45,  status: default, what: "Seat height, adjustable chair set so the thighs are level."}
+  knee_z:     {value: 55,  status: default, what: "Top of the knee, seated. Nothing operated by hand goes below this (no reaching down)."}
+  elbow_z:    {value: 66,  status: default, what: "Underside of the elbow, seated, arms relaxed. Keys and desk work sit near this height."}
+  shoulder_z: {value: 100, status: default, what: "Shoulder joint, seated. Reach is measured from here."}
+  eye_z:      {value: 118, status: default, what: "Eyes, seated, looking straight ahead. Nothing operated by hand goes above this (no looking up)."}
+  ear_z:      {value: 115, status: default, what: "Ears, seated. The monitor tweeters aim here."}
+  reach:      {value: 60,  status: default, what: "Comfortable reach from the shoulder WITHOUT leaning: arm out, elbow nearly straight, back on the chair."}
+  shoulder_offset: {value: 15, status: default, what: "How far the shoulder sits in front of the chair's swivel when turned toward a surface."}
+
+rules:
+  # reach: an item is reachable when the 3-D distance from the shoulder to the nearest point of its top is within `reach`.
+  primary_zone: {what: "Reachable from the home position by swivelling the chair only (no rolling)", applies_to: priority 1}
+  secondary_zone: {what: "Reachable after rolling the chair up to that surface", applies_to: priority 2,
+                   approach_knee_space: 25, approach_no_knee_space: 40,
+                   note: "How close the chair's swivel gets to a surface's front edge: closer where the knees go under it. choice"}
+  standing_zone: {applies_to: priority 3, min_z: 75, max_z: 165, reach: 60, clearance: 30,
+                  what: "Set-and-forget gear you stand up for (amp knobs, a guitar on a wall hanger): its top between 75 and 165 cm (below the top of the head: no overhead reaching), within 60 cm of a spot a standing person can walk to (30 cm clear of furniture).",
+                  source: choice}
+  hand_band: {min: knee_z, max: eye_z, what: "Top of any hand-operated item lies between the knees and the eyes.", source: "choice: no bending down, no looking up"}
+  keyboard_band: {min_below_elbow: 15, max_above_elbow: 22,
+                  what: "Played keyboards: top of the keys between 15 cm below and 22 cm above the elbow (a lower and an upper tier).", source: choice}
+  heavy:    {kg: 10, max_z: 100, min_z: 12,
+             what: "Anything 10 kg or heavier sits no higher than 100 cm and no lower than 12 cm (on a platform), so it is never lifted from the floor or above the waist.",
+             source: "NIOSH Revised Lifting Equation: the best height to lift from is 75 cm (vertical multiplier 1.0); lower or higher costs capacity. The 12/100 cm bounds are this plan's choice."}
+  feet_band: {max_z: 12, reach: 80, what: "Foot-operated gear sits on the floor or a low board (12 cm or less), within 80 cm of the chair's swivel. A board this low is also where the feet go, so it does not count against the turning circle.", source: choice}
+  monitors:  {distance: 100, angle_deg: 30, tweeter_frac: 0.7,
+              what: "Yamaha HS4: speakers and listener form an equilateral triangle, tweeters at ear height. Distance (100 cm) and tweeter position (70 % of the cabinet height) are this plan's choices.",
+              source: "Yamaha HS4 owner's manual: 'position yourself at the apex of an equilateral triangle' and 'Position the tweeters at ear height.'"}
+  turn_circle: {diameter: 120, what: "Clear floor for the seated player to swivel a full turn with knees out.", source: "choice: sit and check"}
+  walkway:  {width: 91.5, what: "Clear path from the door to the chair.", source: "ADA 2010 Standards 403.5.1: 36 in (91.5 cm) minimum clear width for an accessible route."}
+  wall_gap: {value: 10, what: "Space behind furniture for cables and plugs.", source: choice}
+  item_gap: {value: 4, what: "Space between neighbouring items on a surface (cables, fingers).", source: choice}
+  end_margin: {value: 3, what: "Space at each end of a surface.", source: choice}
+  rack_unit: {height: 4.445, width: 48.26, what: "One rack unit is 1.75 in (4.445 cm) high; panels are 19 in (48.26 cm) wide.", source: "EIA-310 rack standard"}
+  cables: {stock_m: [0.3, 0.6, 0.9, 1.5, 3.0, 4.5, 6.0], slack: 1.15, service_cm: 30, tray_z: 65,
+           what: "Between surfaces a cable drops to a cable tray screwed under the back edge of the furniture (65 cm), runs along it, and climbs back up; on one surface it runs along the back. Plus 15 % slack and 30 cm of service loop, then rounded up to a stock length.",
+           source: "choice; stock lengths are common catalogue lengths"}
