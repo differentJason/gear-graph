@@ -1,5 +1,5 @@
 {
- "inputs_sha256": "e16ef769b10dc27301e417f93196a213865b8debe7b0023473f7c4b3d7cab26b",
+ "inputs_sha256": "4c0688d3badbf8e00dbcea871de072afd71b6ee54797c32d79155c43338d2fe9",
  "default_variant": "ring",
  "body": {
   "seat_z": {

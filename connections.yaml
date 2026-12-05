@@ -72,7 +72,7 @@ links:
   - {setup: main-studio-overbridge, from: korg-m1, to: line-mixer-4ch, medium: audio,
      status: confirmed, confirmed: 2026-11-10, note: "Ports and mixer channel not stated. In this setup the M1 is in use alongside the Proteus, unlike main-studio, where the Proteus replaced it on 2026-10-10. SET ASIDE 2026-12-04: the owner said the new microKORG replaces the M1 'for now' (inventory in_use: false); this link is kept as the M1's last recorded routing."}
   - {setup: main-studio-overbridge, from: korg-microkorg, to: line-mixer-4ch, medium: audio,
-     status: unconfirmed, note: "Assistant's reading, 2026-12-04, of the owner's 'should replace the Korg M1 for now': the microKORG takes the M1's mixer channel. Not stated by the owner; ports and mixer channel not stated."}
+     status: confirmed, confirmed: 2026-12-04, note: "Owner, 2026-12-04: 'it goes into the M1's mixer channel' (it replaces the M1 for now). Ports and the channel number are still not stated."}
   - {setup: main-studio-overbridge, from: line-mixer-4ch, to: behringer-umc1820, to_port: "Input 5/6", medium: audio,
      status: confirmed, confirmed: 2026-11-10, note: "Logic tracks 5/6 'Keys L/R'. Mixer output port not stated."}
 

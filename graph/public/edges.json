@@ -16618,13 +16618,14 @@
   "visibility": "public"
  },
  {
+  "confirmed": "2026-12-04",
   "dst": "item:line-mixer-4ch",
   "medium": "audio",
-  "note": "Assistant's reading, 2026-12-04, of the owner's 'should replace the Korg M1 for now': the microKORG takes the M1's mixer channel. Not stated by the owner; ports and mixer channel not stated.",
+  "note": "Owner, 2026-12-04: 'it goes into the M1's mixer channel' (it replaces the M1 for now). Ports and the channel number are still not stated.",
   "rel": "CONNECTS",
   "setup": "main-studio-overbridge",
   "src": "item:korg-microkorg",
-  "status": "unconfirmed",
+  "status": "confirmed",
   "visibility": "public"
  },
  {
