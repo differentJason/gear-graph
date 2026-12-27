@@ -5,12 +5,12 @@
 #         assumed    = carried over from the Feb 2025 list and not re-confirmed
 # in_use: false marks gear the owner lists as UNUSED. question: an open question shown on the Inventory page.
 # slice: true => gets a device page and a manual in this first slice (studio signal chain).
-updated: 2026-11-10
+updated: 2026-12-27
 
 items:
   # --- computers & software ---
   - {id: mac-mini-m4, name: Mac Mini M4, category: computer, status: owned, note: "Runs Logic Pro for recording sessions. Confirmed by the owner 2026-09-20 (computers were not in Equipment List.md)."}
-  - {id: linux-workstation, name: Linux workstation, category: computer, status: owned, note: "Runs Bitwig Studio Producer."}
+  - {id: linux-workstation, name: Linux workstation, category: computer, status: owned, note: "A 14-inch laptop. Runs Bitwig Studio Producer."}
   - {id: logic-pro, name: Logic Pro, manufacturer: Apple, category: software, status: owned, version: latest, note: "Used for recording sessions."}
   - {id: bitwig-studio-producer, name: Bitwig Studio Producer, manufacturer: Bitwig, category: software, status: owned, version: "6.1.1"}
 
@@ -38,21 +38,18 @@ items:
      note: "Set aside 2026-12-04: the owner said the new microKORG replaces the M1 \"for now\" (its stand spot and MIDI channel 3). Its MIDI output slot already went to the Proteus MPS on 2026-10-10."}
   - {id: roland-mc-303, slice: true, name: Roland MC-303, manufacturer: Roland, model: MC-303, category: groovebox, status: owned}
   - {id: akai-timbre-wolf, slice: true, name: Akai Timbre Wolf, manufacturer: Akai Professional, model: Timbre Wolf, category: synth, status: owned}
-  - {id: sonicware-liven-texture-lab, slice: true, name: Sonicware Liven Texture Lab, manufacturer: Sonicware, model: Liven Texture Lab, category: synth, status: owned}
   - {id: emu-proteus-mps, slice: true, name: E-mu Proteus MPS, manufacturer: E-mu Systems, model: Proteus MPS, category: synth, status: owned,
      note: "Bought 2026-09-30. Proteus Master Performance System: 61-key sample-playback keyboard (Proteus sounds, onboard effects). Owner-supplied manual ingested 2026-09-30. MIDI IN/OUT wired to the UMC404HD (owner, 2026-09-30) for SysEx work; swapped into the main studio in place of the Korg M1 \"for now\" (owner, 2026-10-10)."}
   - {id: korg-microkorg, slice: true, name: Korg microKORG, manufacturer: Korg, model: microKORG (2002), category: synth, status: owned,
      note: "Bought 2026-12-04 (used, $180; the owner had sold one earlier and bought another). Original 2002 model, not the microKORG S or microKORG 2: confirmed by its MIDI identity reply (Korg family 58 00, member 11 = 'micro KORG', firmware major 1) on 2026-12-04. 37-key analog-modelling synth/vocoder. Official owner's manual ingested 2026-12-04. MIDI IN/OUT on the CME U2MIDI Pro (owner, 2026-12-04)."}
   # added 2026-09-20 while recording routing (mentioned by the owner, absent from Equipment List.md). Names as the owner gave them; not verified.
   - {id: dreadbox-typhon, slice: true, name: Dreadbox Typhon, manufacturer: Dreadbox, model: Typhon, category: synth, status: owned, note: "Added 2026-09-20 from the owner's routing answers; name as given, not verified."}
-  - {id: behringer-k2, slice: true, name: Behringer K2, manufacturer: Behringer, model: K2, category: synth, status: owned, note: "Added 2026-09-20 from the owner's routing answers; name as given, not verified. Swaps with the Donner B1 in the MIDI chain."}
   - {id: korg-sq-64, slice: true, name: Korg SQ-64, manufacturer: Korg, model: SQ-64, category: sequencer, status: owned, note: "Added 2026-09-20 from the owner's routing answers; name as given, not verified. Sends CV/gate/trig to the Eurorack."}
   - {id: arturia-keystep, slice: true, name: Arturia KeyStep, manufacturer: Arturia, model: KeyStep, category: controller, status: owned, note: "Added 2026-09-20 from the owner's routing answers. The original KeyStep (not Pro/32/37); first entered as 'Beatstep' by mistake and corrected by the owner the same day. Sends CV/gate/trig to the Eurorack."}
 
   # --- drum machines ---
   - {id: behringer-rd-9, name: Behringer RD-9 Rhythm Designer, manufacturer: Behringer, model: RD-9, category: drum-machine, status: owned, slice: true,
      role: "Main drum machine for everything.", note: "Owner-downloaded manual ingested 2026-09-20."}
-  - {id: roland-tr-505, slice: true, name: Roland TR-505, manufacturer: Roland, model: TR-505, category: drum-machine, status: owned}
   - {id: akai-rhythm-wolf, slice: true, name: Akai Rhythm Wolf, manufacturer: Akai Professional, model: Rhythm Wolf, category: drum-machine, status: owned}
 
   # --- MIDI ---
@@ -129,8 +126,11 @@ items:
   - {id: cre8audio-niftycase, slice: true, name: "Cre8audio NiftyCASE", manufacturer: Cre8audio, category: eurorack-case, status: owned, note: "Powered 84 HP Eurorack case with built-in supply and MIDI-to-CV. Added 2026-09-20."}
   - {id: custom-reel-case, name: "Custom Eurorack case (gutted Sony reel-to-reel)", category: eurorack-case, status: owned, no_spec_page: true, note: "Built by the owner from a gutted Sony reel-to-reel tape deck that no longer worked. Three rows of 84 HP each: one 1U row on top and two 3U rows below. The Behringer CP1A is mounted in it and powers its modules. Recorded 2026-09-20."}
 
-# Explicit removals from the Feb 2025 list (kept so the history is not lost).
+# Explicit removals, including sold gear (kept so the history is not lost).
 removed:
+  - {name: Behringer K2, reason: "Sold (owner, 2026-12-27)."}
+  - {name: Roland TR-505, reason: "Sold (owner, 2026-12-27)."}
+  - {name: Sonicware Liven Texture Lab, reason: "Sold (owner, 2026-12-27)."}
   - {name: Behringer B-Tron III, reason: "Present in the Feb 2025 list, absent from Equipment List.md (2026-09-20). Treated as removed; correct me if wrong."}
   - {name: Roland Juno-DS61, reason: "Removed by the owner 2026-09-20 (sold or not in use)."}
   - {name: Pigtronix Infinity Looper, reason: "Dead. Excluded by the owner 2026-09-20."}

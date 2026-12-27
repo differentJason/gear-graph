@@ -74,7 +74,7 @@ Written so a reader can judge how far to trust the project. Current counts are o
 
 ## Open questions
 
-- Where does swapped-in gear (Korg M1, Dreadbox Typhon, Behringer K2, Donner B1) plug in for audio?
+- Where does swapped-in gear (Korg M1, Dreadbox Typhon, Donner B1) plug in for audio?
 - What does the alternate jam-location setup look like?
 - Should Eurorack modules get golden questions and be added to the retrieval corpus?
 - Would a plain-language summary or aliases per page fix the vocabulary-mismatch misses?

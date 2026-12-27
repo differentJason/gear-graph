@@ -100,19 +100,9 @@
   "occurrence_recall": 0.992785
  },
  {
-  "id": "sonicware-liven-texture-lab-manual",
-  "unique_word_recall": 0.971264,
-  "occurrence_recall": 0.961999
- },
- {
   "id": "dreadbox-typhon-manual",
   "unique_word_recall": 0.997838,
   "occurrence_recall": 0.990066
- },
- {
-  "id": "behringer-k2-quick-start",
-  "unique_word_recall": 0.990698,
-  "occurrence_recall": 0.963777
  },
  {
   "id": "behringer-cm1a-quick-start",
@@ -263,11 +253,6 @@
   "id": "roland-mc-303-manual",
   "unique_word_recall": 0.796099,
   "occurrence_recall": 0.844079
- },
- {
-  "id": "roland-tr-505-manual",
-  "unique_word_recall": 0.888511,
-  "occurrence_recall": 0.93809
  },
  {
   "id": "roland-kc-100-manual",

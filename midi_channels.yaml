@@ -31,7 +31,7 @@
 # the same way connections.yaml was filled in -- one device at a time, stating only what is actually true.
 
 schema_version: 1
-updated: 2026-10-10
+updated: 2026-12-27
 
 channels:
   # PERMANENT HOME CHANNELS (owner, 2026-09-23): every MIDI-capable instrument keeps one channel for good, whether or
@@ -40,12 +40,10 @@ channels:
   # what it replaced (connections.yaml open_statements). Channels were chosen by the assistant at the owner's request
   # and accepted by the owner ("I will set all as assigned"). Readable table: docs/midi-channels.md (generated).
   #
-  #  1 K2 | 2 Typhon | 3 M1 | 4 B1 | 5-8 Timbre Wolf (voice 1-4) | 9 Liven | 10 RD-9 | 11 TR-505 | 12 Proteus MPS (2026-10-10)
+  #  1 free | 2 Typhon | 3 M1 | 4 B1 | 5-8 Timbre Wolf (voice 1-4) | 9 free | 10 RD-9 | 11 free | 12 Proteus MPS (2026-10-10)
   # 13 Analog Four | 14 Digitakt | 15 FCB1010 pattern select (2026-10-10) | 16 spare (Rhythm Wolf: fixed 10 + 1; MC-303 omni)
-  - {setup: main-studio, device: behringer-k2, in: 1, status: confirmed, confirmed: 2026-09-23,
-     note: "Rear-panel MIDI channel switches. MIDI IN/THRU only, no MIDI OUT, so no out channel. Played by a Digitakt MIDI track set to 1."}
   - {setup: main-studio, device: donner-b1, in: 4, out: 4, status: confirmed, confirmed: 2026-09-23,
-     note: "Hold STEP 4 at power-on (sets in and out together, per manual). Own channel, so swapping K2 -> B1 means pointing the Digitakt track at 4. Clock: hold D#2 at power-on for DIN, or leave Automatic."}
+     note: "Hold STEP 4 at power-on (sets in and out together, per manual). Own channel, so the Digitakt track that plays it points at 4. Clock: hold D#2 at power-on for DIN, or leave Automatic."}
   - {setup: main-studio, device: dreadbox-typhon, in: 2, status: confirmed, confirmed: 2026-09-23,
      note: "Global Settings > MIDI CHANNELS > INPUT = 2 (never ALL). MASTER CLOCK = External. The manual's menu lists only an input channel."}
   - {setup: main-studio, device: korg-microkorg, in: 3, out: 3, status: confirmed, confirmed: 2026-12-04,
@@ -55,20 +53,16 @@ channels:
   #      note: "Set in GLOBAL mode, F5-1 (Global MIDI channel) -- verified in the OCR'd owner's manual 2026-09-23. In Combination/Multi use, each Timbre also has its own receive channel (Combination F2-1 MIDI CH); only Timbres on the Global channel sound from the M1's own keyboard."}
   - {setup: main-studio, device: akai-timbre-wolf, in: 5, out: 5, status: confirmed, confirmed: 2026-09-23, role: "MIDI Ch (Voice 1 channel)",
      note: "Per manual, voices 2-4 answer on the next three channels, so 5-8 are all reserved for it (voice 1 = 5). In Poly/Unison mode only 5 is used, but 6-8 stay reserved."}
-  - {setup: main-studio, device: sonicware-liven-texture-lab, in: 9, out: 9, status: confirmed, confirmed: 2026-09-23,
-     note: "RX.CH = 9 and TX.CH = 9 in the MIDI settings (manual: ALL / CH.01-16 / NONE)."}
   - {setup: main-studio, device: behringer-rd-9, in: 10, out: 10, thru_pass_enabled: false, status: confirmed, confirmed: 2026-09-23,
      note: "Owner: RD-9 sends on 10 and is the master clock (SYNC = INTERNAL). MIDI IN channel: 10 (or 'Out', which follows the out channel). SOFT THRU off -- per the manual it turns MIDI OUT into a second THRU."}
-  - {setup: main-studio, device: roland-tr-505, in: 11, out: 11, status: confirmed, confirmed: 2026-09-23,
-     note: "Verified in the OCR'd owner's manual 2026-09-23: in the MIDI function, set OMNI OFF (Down key) and the receive channel with Up/Down (1-16). The TRANSMIT channel is per drum voice (factory: 10 for every voice) -- set each voice to 11, otherwise it transmits on the RD-9's channel 10. Drum voice key numbers (25-99) are set there too."}
   - {setup: main-studio, device: roland-mc-303, in: omni, status: confirmed, confirmed: 2026-09-23, role: "normal mode: incoming notes go to the Part chosen with PART SELECT",
      note: "CORRECTION 2026-09-23 (from the OCR'd owner's manual): the MC-303 has no single settable MIDI channel, so the home channel 12 assigned earlier cannot be set. In normal mode it plays incoming MIDI on ANY channel into the Part selected with PART SELECT (effectively omni). In Sound Module mode each Part has a fixed receive channel (see MIDI Implementation). It TRANSMITS Parts 1-7 on channels 1-7 and the Rhythm Part on channel 10 (fixed). Practical rule: give it its own MIDI line, and don't merge its MIDI OUT into the RD-9/Digitakt chain. Channel 12 is free again. Accepted by the owner 2026-09-23."}
   - {setup: main-studio, device: elektron-analog-four, in: 13, out: 13, status: confirmed, confirmed: 2026-09-23, role: "MIDI CONFIG > CHANNELS > AUTO CHANNEL",
      note: "Fed from the Digitakt THRU (raw RD-9 stream, plus the FCB1010 since 2026-10-10). SYNC: CLOCK + TRANSPORT RECEIVE on, SEND off. Since 2026-10-10 (owner accepted, see controller_maps.yaml): PRG CH RECEIVE on; CHANNELS: PROGRAM CHANGE IN CHANNEL = 15 (the FCB1010's pattern-select channel, shared with the Digitakt). No synth-track channel may be 10."}
   - {setup: main-studio, device: elektron-digitakt-mk1, in: 14, out: 14, status: confirmed, confirmed: 2026-09-23, role: "MIDI CONFIG > CHANNELS > AUTO CHANNEL",
-     note: "Middle of the chain: CLOCK + TRANSPORT RECEIVE on AND SEND on. PORT CONFIG: INPUT FROM = MIDI, OUTPUT TO = MIDI, OUT PORT FUNCTIONALITY = MIDI. Audio track channels: none on 10 (OFF if unused). MIDI tracks send on the home channel of whatever they play (1 K2, 2 Typhon, 3 M1, 4 B1, 12 Proteus, ...). Since 2026-10-10 (owner accepted, see controller_maps.yaml): SYNC > PRG CH RECEIVE on; CHANNELS > PROGRAM CHG IN CH = 15 (FCB1010 pattern select, shared with the A4). Leave PRG CH SEND off: its OUT feeds the Thru5 synths, not the A4."}
+     note: "Middle of the chain: CLOCK + TRANSPORT RECEIVE on AND SEND on. PORT CONFIG: INPUT FROM = MIDI, OUTPUT TO = MIDI, OUT PORT FUNCTIONALITY = MIDI. Audio track channels: none on 10 (OFF if unused). MIDI tracks send on the home channel of whatever they play (2 Typhon, 3 M1, 4 B1, 12 Proteus, ...). Since 2026-10-10 (owner accepted, see controller_maps.yaml): SYNC > PRG CH RECEIVE on; CHANNELS > PROGRAM CHG IN CH = 15 (FCB1010 pattern select, shared with the A4). Leave PRG CH SEND off: its OUT feeds the Thru5 synths, not the A4."}
   - {setup: main-studio, device: akai-rhythm-wolf, status: confirmed, confirmed: 2026-09-23, role: "fixed: drum voices on ch 10, bass synth on ch 1",
-     note: "No settable channel. Akai's official MIDI implementation page (Akai Japan, dated 2014-12-24; archived copy at https://web.archive.org/web/20170729082239/http://www.akai-pro.jp:80/rhythm-wolf/data/midi.php, saved as sources/akai-rhythm-wolf-midi-implementation.pdf) lists fixed channels: KICK 36, SNARE 38, PERC 40, HH OPEN 42, HH CLOSE 44 on ch 10; BASS SYNTH note 36 on ch 1; velocities 0/42/84/127. So it CANNOT take home channel 15 (released). Its drums collide with the RD-9 (10) and its bass with the K2 (1): give it its own MIDI line, never the RD-9/Digitakt/Thru5 chain."}
+     note: "No settable channel. Akai's official MIDI implementation page (Akai Japan, dated 2014-12-24; archived copy at https://web.archive.org/web/20170729082239/http://www.akai-pro.jp:80/rhythm-wolf/data/midi.php, saved as sources/akai-rhythm-wolf-midi-implementation.pdf) lists fixed channels: KICK 36, SNARE 38, PERC 40, HH OPEN 42, HH CLOSE 44 on ch 10; BASS SYNTH note 36 on ch 1; velocities 0/42/84/127. So it CANNOT take home channel 15 (released). Its drums collide with the RD-9 (10) and its bass is on 1 (free since the K2 was sold, 2026-12-27): give it its own MIDI line, never the RD-9/Digitakt/Thru5 chain."}
   - {setup: main-studio, device: emu-proteus-mps, in: 12, out: 12, status: confirmed, confirmed: 2026-10-10,
      note: "Chosen 2026-10-10 by the assistant at the owner's request when the Proteus took the Korg M1's slot (12 was the spare); accepted by the owner the same day. Set the channel number at the top left of the main screen (basic channel; manual 'MIDI Channel Selection') and Master > MIDI MODE = Poly, so it answers only on 12 (Omni would also play the RD-9's ch 10 drums if those ever reach it). The M1 keeps 3. Point the Digitakt MIDI track that played the M1 at 12."}
   - {setup: main-studio, device: behringer-fcb1010, out: 15, status: confirmed, confirmed: 2026-10-10, role: "EurekaPROM PP configuration, Pr (Presets) mode: the program-change channel",

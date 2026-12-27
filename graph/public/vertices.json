@@ -2830,7 +2830,7 @@
   "name": "code_graph_page",
   "role": "python",
   "type": "function",
-  "value": 218,
+  "value": 219,
   "visibility": "public"
  },
  {
@@ -2838,7 +2838,7 @@
   "name": "context_graph_page",
   "role": "python",
   "type": "function",
-  "value": 360,
+  "value": 361,
   "visibility": "public"
  },
  {
@@ -2870,7 +2870,7 @@
   "name": "main",
   "role": "python",
   "type": "function",
-  "value": 477,
+  "value": 478,
   "visibility": "public"
  },
  {
@@ -3494,7 +3494,7 @@
   "name": "fit",
   "role": "python",
   "type": "function",
-  "value": 304,
+  "value": 320,
   "visibility": "public"
  },
  {
@@ -3526,7 +3526,7 @@
   "name": "main",
   "role": "python",
   "type": "function",
-  "value": 311,
+  "value": 327,
   "visibility": "public"
  },
  {
@@ -3534,7 +3534,7 @@
   "name": "midi_plan",
   "role": "python",
   "type": "function",
-  "value": 208,
+  "value": 209,
   "visibility": "public"
  },
  {
@@ -3566,7 +3566,7 @@
   "name": "plan_variant",
   "role": "python",
   "type": "function",
-  "value": 239,
+  "value": 243,
   "visibility": "public"
  },
  {
@@ -3574,7 +3574,7 @@
   "name": "power_plan",
   "role": "python",
   "type": "function",
-  "value": 221,
+  "value": 222,
   "visibility": "public"
  },
  {
@@ -3934,7 +3934,7 @@
   "name": "_dist2d_point_box",
   "role": "python",
   "type": "function",
-  "value": 39,
+  "value": 40,
   "visibility": "public"
  },
  {
@@ -3942,7 +3942,7 @@
   "name": "_f",
   "role": "python",
   "type": "function",
-  "value": 45,
+  "value": 46,
   "visibility": "public"
  },
  {
@@ -3950,7 +3950,7 @@
   "name": "_flood",
   "role": "python",
   "type": "function",
-  "value": 178,
+  "value": 183,
   "visibility": "public"
  },
  {
@@ -3958,7 +3958,7 @@
   "name": "_move",
   "role": "python",
   "type": "function",
-  "value": 254,
+  "value": 259,
   "visibility": "public"
  },
  {
@@ -3966,7 +3966,15 @@
   "name": "_overlap",
   "role": "python",
   "type": "function",
-  "value": 34,
+  "value": 35,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/validate_layout.py:_surf",
+  "name": "_surf",
+  "role": "python",
+  "type": "function",
+  "value": 270,
   "visibility": "public"
  },
  {
@@ -3974,7 +3982,7 @@
   "name": "chair_floor",
   "role": "python",
   "type": "function",
-  "value": 207,
+  "value": 212,
   "visibility": "public"
  },
  {
@@ -3982,7 +3990,7 @@
   "name": "main",
   "role": "python",
   "type": "function",
-  "value": 309,
+  "value": 323,
   "visibility": "public"
  },
  {
@@ -3990,7 +3998,7 @@
   "name": "run",
   "role": "python",
   "type": "function",
-  "value": 239,
+  "value": 244,
   "visibility": "public"
  },
  {
@@ -3998,7 +4006,7 @@
   "name": "selftest",
   "role": "python",
   "type": "function",
-  "value": 287,
+  "value": 301,
   "visibility": "public"
  },
  {
@@ -4006,7 +4014,7 @@
   "name": "validate",
   "role": "python",
   "type": "function",
-  "value": 49,
+  "value": 50,
   "visibility": "public"
  },
  {
@@ -4014,7 +4022,7 @@
   "name": "walkway",
   "role": "python",
   "type": "function",
-  "value": 216,
+  "value": 221,
   "visibility": "public"
  },
  {
@@ -4278,7 +4286,7 @@
   "name": "elevation",
   "role": "python",
   "type": "function",
-  "value": 143,
+  "value": 151,
   "visibility": "public"
  },
  {
@@ -4576,19 +4584,6 @@
   "in_use": true,
   "manufacturer": "Behringer",
   "name": "Behringer Hell Babe",
-  "status": "owned",
-  "type": "item",
-  "visibility": "public"
- },
- {
-  "category": "synth",
-  "id": "item:behringer-k2",
-  "in_use": true,
-  "manufacturer": "Behringer",
-  "midi_confirmed": "2026-09-23",
-  "midi_in_ch": "1",
-  "midi_status": "confirmed",
-  "name": "Behringer K2",
   "status": "owned",
   "type": "item",
   "visibility": "public"
@@ -5109,20 +5104,6 @@
   "visibility": "public"
  },
  {
-  "category": "drum-machine",
-  "id": "item:roland-tr-505",
-  "in_use": true,
-  "manufacturer": "Roland",
-  "midi_confirmed": "2026-09-23",
-  "midi_in_ch": "11",
-  "midi_out_ch": "11",
-  "midi_status": "confirmed",
-  "name": "Roland TR-505",
-  "status": "owned",
-  "type": "item",
-  "visibility": "public"
- },
- {
   "category": "guitar",
   "id": "item:schecter-ultra-iii",
   "in_use": true,
@@ -5148,20 +5129,6 @@
   "in_use": true,
   "manufacturer": "Sonicake",
   "name": "Sonicake ToneGroup 10-band EQ",
-  "status": "owned",
-  "type": "item",
-  "visibility": "public"
- },
- {
-  "category": "synth",
-  "id": "item:sonicware-liven-texture-lab",
-  "in_use": true,
-  "manufacturer": "Sonicware",
-  "midi_confirmed": "2026-09-23",
-  "midi_in_ch": "9",
-  "midi_out_ch": "9",
-  "midi_status": "confirmed",
-  "name": "Sonicware Liven Texture Lab",
   "status": "owned",
   "type": "item",
   "visibility": "public"
@@ -5420,14 +5387,6 @@
   "name": "Hell-Babe HB01 Manual",
   "type": "manual",
   "version": "undated",
-  "visibility": "public"
- },
- {
-  "doc_type": "quick-start",
-  "id": "manual:behringer-k2-quick-start",
-  "name": "K-2 Quick Start Guide",
-  "type": "manual",
-  "version": "dated 2019-05-24",
   "visibility": "public"
  },
  {
@@ -5711,22 +5670,6 @@
   "visibility": "public"
  },
  {
-  "doc_type": "user-manual",
-  "id": "manual:roland-tr-505-manual",
-  "name": "TR-505 Owner's Manual",
-  "type": "manual",
-  "version": "original TR-505 owner's manual (scan)",
-  "visibility": "public"
- },
- {
-  "doc_type": "user-manual",
-  "id": "manual:sonicware-liven-texture-lab-manual",
-  "name": "Liven Texture Lab User's Manual",
-  "type": "manual",
-  "version": "LVN-050-UM-01-EN",
-  "visibility": "public"
- },
- {
   "doc_type": "product-page",
   "id": "manual:synthrotek-apc-assembly",
   "name": "Synthrotek Atari Punk Console - Modular assembly instructions",
@@ -5965,12 +5908,6 @@
  {
   "id": "mfr:Sonicake",
   "name": "Sonicake",
-  "type": "manufacturer",
-  "visibility": "public"
- },
- {
-  "id": "mfr:Sonicware",
-  "name": "Sonicware",
   "type": "manufacturer",
   "visibility": "public"
  },

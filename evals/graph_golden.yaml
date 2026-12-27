@@ -16,8 +16,8 @@ questions:
     item: behringer-rd-9
     media: [midi, clock]
     setup: main-studio
-    expected: {arturia-keystep: 1, jakes-clock-and-musical-divider: 1, korg-sq-64: 1, behringer-fcb1010: 1, elektron-digitakt-mk1: 2, midi-thru5: 3, elektron-analog-four: 3, behringer-k2: 4, donner-b1: 4, dreadbox-typhon: 4, emu-proteus-mps: 4, behringer-umc1820: 4}
-    basis: "connections.yaml (2026-10-10): RD-9 SYNC OUT -> SQ-64, KeyStep, Jake's clock and MIDI OUT -> FCB1010 (1 hop); FCB1010 -> Digitakt (2); Digitakt OUT -> Thru5 and THRU -> Analog Four (3); Thru5 -> Proteus MPS (in the M1's slot), Typhon, K2, B1, UMC1820 MIDI IN (4). Within main-studio only: without the setup filter the walk followed the Proteus's umc404hd-rig cable to the UMC404HD (hop 5), a bug found 2026-10-10."
+    expected: {arturia-keystep: 1, jakes-clock-and-musical-divider: 1, korg-sq-64: 1, behringer-fcb1010: 1, elektron-digitakt-mk1: 2, midi-thru5: 3, elektron-analog-four: 3, donner-b1: 4, dreadbox-typhon: 4, emu-proteus-mps: 4, behringer-umc1820: 4}
+    basis: "connections.yaml (2026-10-10): RD-9 SYNC OUT -> SQ-64, KeyStep, Jake's clock and MIDI OUT -> FCB1010 (1 hop); FCB1010 -> Digitakt (2); Digitakt OUT -> Thru5 and THRU -> Analog Four (3); Thru5 -> Proteus MPS (in the M1's slot), Typhon, B1, UMC1820 MIDI IN (4). The K2 left this list when it was sold (2026-12-27). Within main-studio only: without the setup filter the walk followed the Proteus's umc404hd-rig cable to the UMC404HD (hop 5), a bug found 2026-10-10."
 
   - id: q3
     question: "What does the Digitakt feed?"

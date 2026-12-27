@@ -2,9 +2,9 @@
  "generated_by": "tools/build_terms.py",
  "terms_sha256": "d4a7e798eb5577167500b8b8b50422b9abdee17e6d0a2ea02286b79f3fc4d907",
  "corpus": {
-  "manuals": 67,
-  "sections": 1987,
-  "manufacturers": 28,
+  "manuals": 64,
+  "sections": 1667,
+  "manufacturers": 27,
   "manual_manufacturer": {
    "after-later-dice-marbles-manual": "Mutable Instruments",
    "after-later-dice-page": "After Later Audio",
@@ -28,7 +28,6 @@
    "behringer-four-play-quick-start": "Behringer",
    "behringer-gdi21-manual": "Behringer",
    "behringer-hell-babe-manual": "Behringer",
-   "behringer-k2-quick-start": "Behringer",
    "behringer-rd-9-manual": "Behringer",
    "behringer-space-fx-quick-start": "Behringer",
    "behringer-ultra-tremolo-manual": "Behringer",
@@ -64,8 +63,6 @@
    "roland-kc-100-manual": "Roland",
    "roland-kc-150": "Roland",
    "roland-mc-303-manual": "Roland",
-   "roland-tr-505-manual": "Roland",
-   "sonicware-liven-texture-lab-manual": "Sonicware",
    "synthrotek-apc-assembly": "Synthrotek",
    "synthrotek-apc-page": "Synthrotek",
    "tiptop-forbidden-planet-manual": "Tiptop Audio",
@@ -238,7 +235,6 @@
      "antumbra-atom-elements-manual": 1,
      "behringer-961-quick-start": 3,
      "behringer-fcb1010-manual": 2,
-     "behringer-k2-quick-start": 2,
      "behringer-rd-9-manual": 1,
      "behringer-umc404hd-quick-start": 3,
      "cre8audio-niftycase-manual": 3,
@@ -273,7 +269,6 @@
      "akai-timbre-wolf-manual": 5,
      "arturia-keystep-manual": 3,
      "behringer-fcb1010-manual": 6,
-     "behringer-k2-quick-start": 1,
      "behringer-rd-9-manual": 2,
      "cre8audio-niftycase-manual": 2,
      "donner-b1-manual": 6,
@@ -286,14 +281,12 @@
      "korg-microkorg-manual": 5,
      "korg-sq-64-manual": 23,
      "midi-thru5-manual": 7,
-     "roland-mc-303-manual": 24,
-     "roland-tr-505-manual": 3
+     "roland-mc-303-manual": 24
     },
     "MIDI data": {
      "akai-apc20-quick-start": 1,
      "arturia-keystep-manual": 4,
      "behringer-fcb1010-manual": 3,
-     "behringer-k2-quick-start": 1,
      "behringer-rd-9-manual": 2,
      "donner-b1-manual": 1,
      "electro-harmonix-modrex-manual": 2,
@@ -303,8 +296,7 @@
      "korg-m1-manual": 11,
      "korg-microkorg-manual": 19,
      "midi-thru5-manual": 4,
-     "roland-mc-303-manual": 2,
-     "sonicware-liven-texture-lab-manual": 3
+     "roland-mc-303-manual": 2
     }
    }
   },
@@ -330,7 +322,6 @@
      "akai-timbre-wolf-manual": 1,
      "arturia-keystep-manual": 6,
      "behringer-fcb1010-manual": 16,
-     "behringer-k2-quick-start": 3,
      "cre8audio-niftycase-manual": 1,
      "donner-b1-manual": 1,
      "dreadbox-typhon-manual": 1,
@@ -339,23 +330,19 @@
      "emu-proteus-mps-manual": 2,
      "korg-m1-manual": 1,
      "korg-microkorg-manual": 49,
-     "roland-mc-303-manual": 24,
-     "roland-tr-505-manual": 2,
-     "sonicware-liven-texture-lab-manual": 3
+     "roland-mc-303-manual": 24
     },
     "note off": {
      "akai-timbre-wolf-manual": 1,
      "arturia-keystep-manual": 3,
      "behringer-fcb1010-manual": 11,
-     "behringer-k2-quick-start": 2,
      "cre8audio-niftycase-manual": 1,
      "elektron-analog-four-mkii-manual": 1,
      "elektron-digitakt-mk1-manual": 11,
      "emu-proteus-mps-manual": 4,
      "korg-m1-manual": 1,
      "korg-microkorg-manual": 21,
-     "roland-mc-303-manual": 10,
-     "sonicware-liven-texture-lab-manual": 1
+     "roland-mc-303-manual": 10
     }
    }
   },
@@ -380,8 +367,7 @@
      "korg-m1-manual": 12,
      "korg-microkorg-manual": 48,
      "korg-sq-64-manual": 1,
-     "roland-mc-303-manual": 9,
-     "sonicware-liven-texture-lab-manual": 4
+     "roland-mc-303-manual": 9
     },
     "CC": {
      "akai-mpk-mini-mk3-quick-start": 3,
@@ -396,9 +382,7 @@
      "korg-m1-manual": 3,
      "korg-microkorg-manual": 62,
      "korg-sq-64-manual": 2,
-     "roland-mc-303-manual": 8,
-     "roland-tr-505-manual": 2,
-     "sonicware-liven-texture-lab-manual": 1
+     "roland-mc-303-manual": 8
     }
    }
   },
@@ -445,8 +429,7 @@
      "korg-m1-manual": 18,
      "korg-microkorg-manual": 13,
      "korg-sq-64-manual": 7,
-     "roland-mc-303-manual": 20,
-     "sonicware-liven-texture-lab-manual": 7
+     "roland-mc-303-manual": 20
     }
    }
   },
@@ -466,7 +449,6 @@
      "akai-timbre-wolf-manual": 1,
      "arturia-keystep-manual": 4,
      "behringer-cm1a-quick-start": 1,
-     "behringer-k2-quick-start": 1,
      "cre8audio-niftycase-manual": 2,
      "dreadbox-typhon-manual": 1,
      "elektron-analog-four-mkii-manual": 4,
@@ -531,9 +513,7 @@
      "korg-m1-manual": 7,
      "korg-microkorg-manual": 76,
      "korg-sq-64-manual": 7,
-     "roland-mc-303-manual": 8,
-     "roland-tr-505-manual": 14,
-     "sonicware-liven-texture-lab-manual": 23
+     "roland-mc-303-manual": 8
     }
    }
   },
@@ -565,8 +545,7 @@
      "korg-m1-manual": 2,
      "korg-microkorg-manual": 18,
      "midi-thru5-manual": 1,
-     "roland-mc-303-manual": 10,
-     "sonicware-liven-texture-lab-manual": 5
+     "roland-mc-303-manual": 10
     }
    }
   },
@@ -613,7 +592,6 @@
      "antumbra-atom-elements-manual": 4,
      "arturia-keystep-manual": 35,
      "behringer-fcb1010-manual": 1,
-     "behringer-k2-quick-start": 1,
      "behringer-rd-9-manual": 23,
      "cosmotronic-delta-v-manual": 1,
      "cre8audio-niftycase-manual": 1,
@@ -630,8 +608,6 @@
      "korg-sq-64-manual": 3,
      "midi-thru5-manual": 1,
      "roland-mc-303-manual": 24,
-     "roland-tr-505-manual": 4,
-     "sonicware-liven-texture-lab-manual": 37,
      "tiptop-forbidden-planet-manual": 2,
      "ugrids-grids-manual": 25,
      "yamaha-hs4-manual": 1
@@ -661,7 +637,6 @@
      "arturia-keystep-manual": 6,
      "behringer-1003-quick-start": 2,
      "behringer-cm1a-quick-start": 1,
-     "behringer-k2-quick-start": 1,
      "behringer-rd-9-manual": 1,
      "cre8audio-cellz-page": 1,
      "cre8audio-niftycase-manual": 2,
@@ -682,7 +657,6 @@
      "arturia-keystep-manual": 41,
      "behringer-cm1a-quick-start": 18,
      "behringer-four-play-quick-start": 12,
-     "behringer-k2-quick-start": 3,
      "behringer-rd-9-manual": 1,
      "cre8audio-cellz-page": 1,
      "cre8audio-mr-philter-tuning": 1,
@@ -763,7 +737,6 @@
      "behringer-961-quick-start": 11,
      "behringer-cm1a-quick-start": 1,
      "behringer-fcb1010-manual": 2,
-     "behringer-k2-quick-start": 15,
      "behringer-rd-9-manual": 44,
      "cosmotronic-delta-v-manual": 9,
      "cre8audio-cellz-page": 1,
@@ -782,7 +755,6 @@
      "korg-sq-64-manual": 2,
      "mosaic-quantizer-manual": 5,
      "roland-mc-303-manual": 1,
-     "roland-tr-505-manual": 1,
      "tiptop-forbidden-planet-manual": 1,
      "ugrids-grids-manual": 7,
      "zlob-skew-fade-lfo-page": 2
@@ -830,7 +802,6 @@
      "arturia-keystep-manual": 1,
      "behringer-cm1a-quick-start": 3,
      "behringer-fcb1010-manual": 15,
-     "behringer-k2-quick-start": 8,
      "behringer-rd-9-manual": 14,
      "behringer-umc404hd-quick-start": 2,
      "cre8audio-niftycase-manual": 4,
@@ -843,9 +814,7 @@
      "korg-microkorg-manual": 33,
      "korg-sq-64-manual": 7,
      "midi-thru5-manual": 8,
-     "roland-mc-303-manual": 15,
-     "roland-tr-505-manual": 2,
-     "sonicware-liven-texture-lab-manual": 6
+     "roland-mc-303-manual": 15
     }
    }
   },
@@ -865,7 +834,6 @@
      "akai-rhythm-wolf-manual": 11,
      "akai-timbre-wolf-manual": 7,
      "behringer-fcb1010-manual": 20,
-     "behringer-k2-quick-start": 4,
      "behringer-rd-9-manual": 9,
      "donner-b1-manual": 8,
      "electro-harmonix-modrex-manual": 1,
@@ -876,9 +844,7 @@
      "korg-microkorg-manual": 26,
      "korg-sq-64-manual": 2,
      "midi-thru5-manual": 2,
-     "roland-mc-303-manual": 18,
-     "roland-tr-505-manual": 2,
-     "sonicware-liven-texture-lab-manual": 8
+     "roland-mc-303-manual": 18
     }
    }
   },
@@ -901,7 +867,6 @@
      "arturia-keystep-manual": 3,
      "behringer-cm1a-quick-start": 2,
      "behringer-fcb1010-manual": 1,
-     "behringer-k2-quick-start": 4,
      "behringer-rd-9-manual": 3,
      "cre8audio-niftycase-manual": 2,
      "elektron-analog-four-mkii-manual": 3,
@@ -915,7 +880,6 @@
     "thru": {
      "akai-rhythm-wolf-manual": 11,
      "behringer-fcb1010-manual": 5,
-     "behringer-k2-quick-start": 1,
      "behringer-rd-9-manual": 6,
      "cre8audio-niftycase-manual": 3,
      "elektron-analog-four-mkii-manual": 2,
@@ -924,8 +888,7 @@
      "korg-m1-manual": 1,
      "korg-microkorg-manual": 5,
      "midi-thru5-manual": 2,
-     "roland-kc-100-manual": 3,
-     "roland-tr-505-manual": 3
+     "roland-kc-100-manual": 3
     }
    }
   },
@@ -963,8 +926,7 @@
      "behringer-rd-9-manual": 1,
      "donner-b1-manual": 10,
      "korg-sq-64-manual": 2,
-     "roland-mc-303-manual": 5,
-     "sonicware-liven-texture-lab-manual": 4
+     "roland-mc-303-manual": 5
     },
     "clock out": {
      "behringer-rd-9-manual": 1
@@ -996,18 +958,15 @@
      "behringer-rd-9-manual": 4,
      "donner-b1-manual": 15,
      "elektron-digitakt-mk1-manual": 1,
-     "korg-sq-64-manual": 7,
-     "sonicware-liven-texture-lab-manual": 8
+     "korg-sq-64-manual": 7
     },
     "clock in": {
      "arturia-keystep-manual": 2,
-     "behringer-k2-quick-start": 1,
      "behringer-rd-9-manual": 2
     },
     "clock input": {
      "after-later-dice-marbles-manual": 4,
      "arturia-keystep-manual": 1,
-     "behringer-k2-quick-start": 1,
      "behringer-rd-9-manual": 2,
      "ugrids-grids-manual": 3
     }
@@ -1048,7 +1007,6 @@
      "after-later-resonate-rings-manual": 2,
      "antumbra-atom-elements-manual": 1,
      "arturia-keystep-manual": 3,
-     "behringer-k2-quick-start": 2,
      "cre8audio-niftycase-manual": 2,
      "elektron-analog-four-mkii-manual": 5,
      "korg-sq-64-manual": 4,
@@ -1056,7 +1014,6 @@
     },
     "CV out": {
      "arturia-keystep-manual": 1,
-     "behringer-k2-quick-start": 3,
      "cosmotronic-delta-v-manual": 1,
      "elektron-analog-four-mkii-manual": 1,
      "mosaic-quantizer-manual": 2
@@ -1083,7 +1040,6 @@
      "after-later-resonate-rings-manual": 9,
      "antumbra-atom-elements-manual": 14,
      "behringer-four-play-quick-start": 4,
-     "behringer-k2-quick-start": 2,
      "cosmotronic-delta-v-manual": 1,
      "dnipro-qtone-manual": 7,
      "elektron-analog-four-mkii-manual": 3,
@@ -1096,7 +1052,6 @@
     },
     "CV in": {
      "behringer-four-play-quick-start": 4,
-     "behringer-k2-quick-start": 4,
      "cosmotronic-delta-v-manual": 2,
      "elektron-analog-four-mkii-manual": 3,
      "erica-pico-mod-manual": 1,
@@ -1148,7 +1103,6 @@
      "akai-rhythm-wolf-manual": 3,
      "akai-timbre-wolf-manual": 3,
      "behringer-961-quick-start": 10,
-     "behringer-k2-quick-start": 2,
      "korg-sq-64-manual": 1
     }
    }
@@ -1219,7 +1173,6 @@
      "akai-rhythm-wolf-manual": 1,
      "akai-timbre-wolf-manual": 1,
      "arturia-keystep-manual": 1,
-     "behringer-k2-quick-start": 6,
      "behringer-rd-9-manual": 4,
      "behringer-umc1820-quick-start": 1,
      "behringer-umc404hd-quick-start": 5,
@@ -1235,13 +1188,10 @@
      "roland-kc-100-manual": 5,
      "roland-kc-150": 11,
      "roland-mc-303-manual": 5,
-     "roland-tr-505-manual": 3,
-     "sonicware-liven-texture-lab-manual": 8,
      "yamaha-hs4-manual": 12
     },
     "phones": {
      "akai-timbre-wolf-manual": 5,
-     "behringer-k2-quick-start": 1,
      "behringer-rd-9-manual": 4,
      "behringer-umc404hd-quick-start": 7,
      "donner-b1-manual": 1,
@@ -1251,8 +1201,7 @@
      "midi-thru5-manual": 1,
      "roland-kc-100-manual": 5,
      "roland-kc-150": 5,
-     "roland-mc-303-manual": 1,
-     "roland-tr-505-manual": 1
+     "roland-mc-303-manual": 1
     },
     "headphone output": {
      "behringer-umc1820-quick-start": 2,
@@ -1281,7 +1230,6 @@
      "korg-microkorg-manual": 1,
      "roland-kc-100-manual": 7,
      "roland-kc-150": 10,
-     "sonicware-liven-texture-lab-manual": 2,
      "yamaha-hs4-manual": 1
     },
     "line output": {
@@ -1336,12 +1284,9 @@
      "korg-microkorg-manual": 76
     },
     "line in": {
-     "emu-proteus-mps-manual": 3,
-     "sonicware-liven-texture-lab-manual": 10
+     "emu-proteus-mps-manual": 3
     },
-    "line input": {
-     "sonicware-liven-texture-lab-manual": 4
-    }
+    "line input": {}
    }
   },
   {
@@ -1363,7 +1308,6 @@
      "akai-timbre-wolf-manual": 8,
      "arturia-keystep-manual": 24,
      "behringer-cm1a-quick-start": 5,
-     "behringer-k2-quick-start": 7,
      "behringer-rd-9-manual": 40,
      "behringer-umc1820-quick-start": 1,
      "behringer-umc404hd-quick-start": 6,
@@ -1412,7 +1356,6 @@
      "akai-rhythm-wolf-manual": 2,
      "akai-timbre-wolf-manual": 2,
      "arturia-keystep-manual": 3,
-     "behringer-k2-quick-start": 2,
      "behringer-rd-9-manual": 7,
      "behringer-umc1820-quick-start": 4,
      "behringer-umc404hd-quick-start": 11,
@@ -1450,7 +1393,6 @@
      "behringer-four-play-quick-start": 3,
      "behringer-gdi21-manual": 4,
      "behringer-hell-babe-manual": 6,
-     "behringer-k2-quick-start": 7,
      "behringer-rd-9-manual": 1,
      "behringer-ultra-tremolo-manual": 4,
      "cre8audio-niftycase-manual": 8,
@@ -1458,8 +1400,7 @@
      "korg-m1-manual": 2,
      "korg-sq-64-manual": 7,
      "moth-hunter-razcalito-page": 1,
-     "roland-mc-303-manual": 1,
-     "roland-tr-505-manual": 3
+     "roland-mc-303-manual": 1
     }
    }
   },
@@ -1500,7 +1441,6 @@
     "5-pin DIN": {
      "behringer-cm1a-quick-start": 1,
      "behringer-fcb1010-manual": 1,
-     "behringer-k2-quick-start": 3,
      "behringer-rd-9-manual": 2,
      "behringer-umc1820-quick-start": 1,
      "behringer-umc404hd-quick-start": 1,
@@ -1528,7 +1468,6 @@
      "after-later-resonate-rings-manual": 2,
      "antumbra-atom-elements-manual": 5,
      "arturia-keystep-manual": 1,
-     "behringer-k2-quick-start": 8,
      "behringer-rd-9-manual": 4,
      "cre8audio-captain-big-o-page": 5,
      "cre8audio-mr-philter-page": 1,
@@ -1570,7 +1509,6 @@
     "VCO": {
      "after-later-pixie-plaits-manual": 2,
      "arturia-keystep-manual": 1,
-     "behringer-k2-quick-start": 50,
      "cre8audio-captain-big-o-page": 1,
      "cre8audio-niftycase-manual": 2,
      "dreadbox-typhon-manual": 15,
@@ -1621,7 +1559,6 @@
      "antumbra-atom-elements-manual": 14,
      "arturia-keystep-manual": 4,
      "behringer-hell-babe-manual": 3,
-     "behringer-k2-quick-start": 29,
      "behringer-rd-9-manual": 110,
      "cre8audio-mr-philter-page": 6,
      "cre8audio-mr-philter-tuning": 10,
@@ -1637,7 +1574,6 @@
      "korg-microkorg-manual": 171,
      "roland-kc-150": 2,
      "roland-mc-303-manual": 24,
-     "sonicware-liven-texture-lab-manual": 14,
      "tiptop-forbidden-planet-manual": 11
     }
    }
@@ -1656,7 +1592,6 @@
    "labels": {
     "VCF": {
      "arturia-keystep-manual": 1,
-     "behringer-k2-quick-start": 6,
      "behringer-rd-9-manual": 1,
      "donner-b1-manual": 3,
      "dreadbox-typhon-manual": 9,
@@ -1685,7 +1620,6 @@
      "after-later-resonate-rings-manual": 2,
      "akai-rhythm-wolf-manual": 1,
      "akai-timbre-wolf-manual": 2,
-     "behringer-k2-quick-start": 13,
      "behringer-rd-9-manual": 3,
      "cre8audio-mr-philter-page": 1,
      "donner-b1-manual": 2,
@@ -1699,7 +1633,6 @@
      "tiptop-forbidden-planet-manual": 3
     },
     "lowpass": {
-     "behringer-k2-quick-start": 3,
      "elektron-analog-four-mkii-manual": 11,
      "elektron-digitakt-mk1-manual": 5,
      "emu-proteus-mps-manual": 4,
@@ -1711,8 +1644,7 @@
      "elektron-analog-four-mkii-manual": 3,
      "elektron-digitakt-mk1-manual": 4,
      "korg-microkorg-manual": 26,
-     "roland-mc-303-manual": 6,
-     "sonicware-liven-texture-lab-manual": 1
+     "roland-mc-303-manual": 6
     }
    }
   },
@@ -1733,7 +1665,6 @@
    "labels": {
     "high-pass": {
      "after-later-pixie-plaits-manual": 2,
-     "behringer-k2-quick-start": 14,
      "behringer-rd-9-manual": 2,
      "dreadbox-typhon-manual": 6,
      "electro-harmonix-modrex-manual": 2,
@@ -1743,7 +1674,6 @@
      "tiptop-forbidden-planet-manual": 1
     },
     "highpass": {
-     "behringer-k2-quick-start": 2,
      "elektron-analog-four-mkii-manual": 11,
      "elektron-digitakt-mk1-manual": 5,
      "tiptop-forbidden-planet-manual": 1
@@ -1755,8 +1685,7 @@
      "electro-harmonix-modrex-manual": 7,
      "elektron-analog-four-mkii-manual": 3,
      "elektron-digitakt-mk1-manual": 4,
-     "korg-microkorg-manual": 15,
-     "sonicware-liven-texture-lab-manual": 1
+     "korg-microkorg-manual": 15
     }
    }
   },
@@ -1776,7 +1705,6 @@
      "after-later-pixie-plaits-manual": 6,
      "after-later-resonate-rings-manual": 1,
      "antumbra-atom-elements-manual": 6,
-     "behringer-k2-quick-start": 2,
      "electro-harmonix-modrex-manual": 2,
      "korg-microkorg-manual": 28,
      "tiptop-forbidden-planet-manual": 5
@@ -1800,7 +1728,6 @@
      "akai-timbre-wolf-manual": 2,
      "arturia-keystep-manual": 2,
      "behringer-fcb1010-manual": 6,
-     "behringer-k2-quick-start": 2,
      "behringer-rd-9-manual": 1,
      "cre8audio-mr-philter-page": 1,
      "elektron-analog-four-mkii-manual": 5,
@@ -1813,7 +1740,6 @@
      "roland-kc-100-manual": 4,
      "roland-kc-150": 4,
      "roland-mc-303-manual": 1,
-     "roland-tr-505-manual": 4,
      "yamaha-hs4-manual": 2
     }
    }
@@ -1835,7 +1761,6 @@
      "antumbra-atom-elements-manual": 2,
      "arturia-keystep-manual": 2,
      "behringer-four-play-quick-start": 4,
-     "behringer-k2-quick-start": 13,
      "cosmotronic-delta-v-manual": 10,
      "cre8audio-captain-big-o-page": 2,
      "cre8audio-mr-philter-page": 7,
@@ -1862,7 +1787,6 @@
      "after-later-dice-marbles-manual": 1,
      "antumbra-atom-elements-manual": 1,
      "arturia-keystep-manual": 4,
-     "behringer-k2-quick-start": 2,
      "dreadbox-typhon-manual": 9,
      "elektron-analog-four-mkii-manual": 1,
      "emu-proteus-mps-manual": 21,
@@ -1893,7 +1817,6 @@
      "antumbra-atom-elements-manual": 10,
      "arturia-keystep-manual": 1,
      "behringer-1003-quick-start": 14,
-     "behringer-k2-quick-start": 17,
      "behringer-rd-9-manual": 5,
      "cosmotronic-delta-v-manual": 10,
      "cre8audio-mr-philter-page": 1,
@@ -1915,26 +1838,21 @@
      "ugrids-grids-manual": 1
     },
     "EG": {
-     "behringer-k2-quick-start": 10,
      "dreadbox-typhon-manual": 17,
      "erica-pico-mod-manual": 1,
      "korg-m1-manual": 83,
      "korg-microkorg-manual": 125,
      "korg-sq-64-manual": 1,
-     "roland-mc-303-manual": 1,
-     "roland-tr-505-manual": 3,
-     "sonicware-liven-texture-lab-manual": 1
+     "roland-mc-303-manual": 1
     },
     "envelope generator": {
      "after-later-pixie-plaits-manual": 2,
      "behringer-1003-quick-start": 1,
-     "behringer-k2-quick-start": 20,
      "cre8audio-mr-philter-page": 2,
      "dreadbox-typhon-manual": 1,
      "emu-proteus-mps-manual": 10,
      "erica-pico-mod-manual": 1,
      "korg-microkorg-manual": 3,
-     "sonicware-liven-texture-lab-manual": 2,
      "tiptop-forbidden-planet-manual": 1
     }
    }
@@ -1977,7 +1895,6 @@
    "labels": {
     "LFO": {
      "antumbra-atom-elements-manual": 1,
-     "behringer-k2-quick-start": 2,
      "behringer-rd-9-manual": 1,
      "behringer-ultra-tremolo-manual": 1,
      "cosmotronic-delta-v-manual": 5,
@@ -1994,12 +1911,10 @@
      "korg-microkorg-manual": 98,
      "mosaic-quantizer-manual": 1,
      "roland-mc-303-manual": 94,
-     "sonicware-liven-texture-lab-manual": 6,
      "tiptop-forbidden-planet-manual": 3,
      "zlob-skew-fade-lfo-page": 4
     },
     "low frequency oscillator": {
-     "behringer-k2-quick-start": 1,
      "dreadbox-typhon-manual": 1,
      "elektron-digitakt-mk1-manual": 4,
      "emu-proteus-mps-manual": 8,
@@ -2025,7 +1940,6 @@
      "after-later-pixie-plaits-manual": 3,
      "akai-rhythm-wolf-manual": 3,
      "akai-timbre-wolf-manual": 3,
-     "behringer-k2-quick-start": 35,
      "behringer-rd-9-manual": 13,
      "cre8audio-mr-philter-tuning": 3,
      "donner-b1-manual": 5,
@@ -2038,7 +1952,6 @@
      "korg-m1-manual": 49,
      "korg-microkorg-manual": 108,
      "roland-mc-303-manual": 27,
-     "sonicware-liven-texture-lab-manual": 5,
      "tiptop-forbidden-planet-manual": 6
     }
    }
@@ -2064,7 +1977,6 @@
      "akai-rhythm-wolf-manual": 1,
      "akai-timbre-wolf-manual": 1,
      "antumbra-atom-elements-manual": 4,
-     "behringer-k2-quick-start": 2,
      "behringer-rd-9-manual": 8,
      "cre8audio-mr-philter-page": 2,
      "donner-b1-manual": 1,
@@ -2076,11 +1988,9 @@
      "intellijel-quadratt-1u-manual": 6,
      "korg-microkorg-manual": 34,
      "roland-mc-303-manual": 18,
-     "sonicware-liven-texture-lab-manual": 4,
      "tiptop-forbidden-planet-manual": 6
     },
     "emphasis": {
-     "behringer-k2-quick-start": 3,
      "behringer-rd-9-manual": 3,
      "donner-b1-manual": 1,
      "electro-harmonix-modrex-manual": 1,
@@ -2131,7 +2041,6 @@
      "after-later-pixie-plaits-manual": 17,
      "after-later-resonate-rings-manual": 3,
      "antumbra-atom-elements-manual": 3,
-     "behringer-k2-quick-start": 16,
      "behringer-rd-9-manual": 1,
      "behringer-ultra-tremolo-manual": 1,
      "cre8audio-captain-big-o-page": 3,
@@ -2144,7 +2053,6 @@
      "korg-m1-manual": 29,
      "korg-microkorg-manual": 62,
      "roland-mc-303-manual": 6,
-     "sonicware-liven-texture-lab-manual": 6,
      "synthrotek-apc-page": 1,
      "zlob-skew-fade-lfo-page": 4
     },
@@ -2175,7 +2083,6 @@
      "korg-microkorg-manual": 82,
      "midi-thru5-manual": 1,
      "roland-mc-303-manual": 7,
-     "sonicware-liven-texture-lab-manual": 22,
      "synthrotek-apc-page": 2,
      "tiptop-forbidden-planet-manual": 3,
      "ugrids-page": 1,
@@ -2200,14 +2107,12 @@
     "sawtooth": {
      "after-later-pixie-plaits-manual": 2,
      "akai-rhythm-wolf-manual": 1,
-     "behringer-k2-quick-start": 13,
      "electro-harmonix-modrex-manual": 7,
      "elektron-analog-four-mkii-manual": 9,
      "elektron-digitakt-mk1-manual": 2,
      "emu-proteus-mps-manual": 8,
      "korg-microkorg-manual": 10,
-     "roland-mc-303-manual": 1,
-     "sonicware-liven-texture-lab-manual": 2
+     "roland-mc-303-manual": 1
     },
     "saw": {
      "after-later-pixie-plaits-manual": 3,
@@ -2219,8 +2124,6 @@
      "korg-m1-manual": 2,
      "korg-microkorg-manual": 17,
      "roland-mc-303-manual": 5,
-     "roland-tr-505-manual": 1,
-     "sonicware-liven-texture-lab-manual": 2,
      "tiptop-forbidden-planet-manual": 1,
      "zlob-skew-fade-lfo-page": 1
     }
@@ -2244,7 +2147,6 @@
      "akai-rhythm-wolf-manual": 1,
      "antumbra-atom-elements-manual": 2,
      "arturia-keystep-manual": 1,
-     "behringer-k2-quick-start": 9,
      "behringer-ultra-tremolo-manual": 1,
      "cre8audio-captain-big-o-page": 1,
      "cre8audio-mr-philter-tuning": 1,
@@ -2260,7 +2162,6 @@
      "korg-m1-manual": 4,
      "korg-microkorg-manual": 17,
      "roland-mc-303-manual": 5,
-     "sonicware-liven-texture-lab-manual": 1,
      "synthrotek-apc-page": 2,
      "ugrids-grids-manual": 1,
      "zlob-skew-fade-lfo-page": 4
@@ -2282,7 +2183,6 @@
     "triangle": {
      "after-later-pixie-plaits-manual": 3,
      "behringer-fcb1010-manual": 1,
-     "behringer-k2-quick-start": 4,
      "behringer-ultra-tremolo-manual": 1,
      "cre8audio-captain-big-o-page": 1,
      "dreadbox-typhon-manual": 3,
@@ -2296,7 +2196,6 @@
      "roland-kc-100-manual": 3,
      "roland-kc-150": 3,
      "roland-mc-303-manual": 7,
-     "sonicware-liven-texture-lab-manual": 1,
      "yamaha-hs4-manual": 2,
      "zlob-skew-fade-lfo-page": 2
     }
@@ -2327,8 +2226,6 @@
      "korg-m1-manual": 1,
      "korg-microkorg-manual": 10,
      "roland-mc-303-manual": 6,
-     "roland-tr-505-manual": 3,
-     "sonicware-liven-texture-lab-manual": 2,
      "tiptop-forbidden-planet-manual": 2,
      "zlob-skew-fade-lfo-page": 2
     }
@@ -2347,7 +2244,6 @@
    "grouping": false,
    "labels": {
     "pulse width": {
-     "behringer-k2-quick-start": 4,
      "elektron-analog-four-mkii-manual": 5,
      "korg-microkorg-manual": 7,
      "synthrotek-apc-page": 1,
@@ -2372,8 +2268,7 @@
      "elektron-analog-four-mkii-manual": 10,
      "emu-proteus-mps-manual": 9,
      "korg-m1-manual": 14,
-     "korg-microkorg-manual": 7,
-     "sonicware-liven-texture-lab-manual": 1
+     "korg-microkorg-manual": 7
     }
    }
   },
@@ -2409,7 +2304,6 @@
      "akai-rhythm-wolf-manual": 2,
      "arturia-keystep-manual": 1,
      "behringer-1003-quick-start": 3,
-     "behringer-k2-quick-start": 10,
      "behringer-rd-9-manual": 16,
      "cosmotronic-delta-v-manual": 5,
      "dreadbox-typhon-manual": 3,
@@ -2420,8 +2314,7 @@
      "intellijel-quadratt-1u-manual": 1,
      "korg-m1-manual": 19,
      "korg-microkorg-manual": 28,
-     "roland-mc-303-manual": 20,
-     "sonicware-liven-texture-lab-manual": 8
+     "roland-mc-303-manual": 20
     }
    }
   },
@@ -2444,7 +2337,6 @@
      "akai-timbre-wolf-manual": 1,
      "antumbra-atom-elements-manual": 1,
      "behringer-1003-quick-start": 5,
-     "behringer-k2-quick-start": 5,
      "behringer-rd-9-manual": 16,
      "cosmotronic-delta-v-manual": 5,
      "donner-b1-manual": 2,
@@ -2481,7 +2373,6 @@
      "arturia-keystep-manual": 30,
      "behringer-1003-quick-start": 3,
      "behringer-gdi21-manual": 1,
-     "behringer-k2-quick-start": 3,
      "behringer-rd-9-manual": 14,
      "cosmotronic-delta-v-manual": 1,
      "dreadbox-typhon-manual": 4,
@@ -2515,7 +2406,6 @@
      "arturia-keystep-manual": 15,
      "behringer-1003-quick-start": 1,
      "behringer-digital-delay-manual": 1,
-     "behringer-k2-quick-start": 8,
      "behringer-rd-9-manual": 4,
      "cre8audio-niftycase-manual": 1,
      "donner-b1-manual": 2,
@@ -2532,7 +2422,6 @@
      "midi-thru5-manual": 3,
      "mosaic-quantizer-manual": 1,
      "roland-mc-303-manual": 27,
-     "sonicware-liven-texture-lab-manual": 7,
      "zlob-skew-fade-lfo-page": 1
     }
    }
@@ -2553,16 +2442,13 @@
    "labels": {
     "glide": {
      "akai-timbre-wolf-manual": 2,
-     "behringer-k2-quick-start": 1,
      "dnipro-qtone-manual": 1,
      "dreadbox-typhon-manual": 4,
      "elektron-analog-four-mkii-manual": 1,
      "mosaic-quantizer-manual": 1,
-     "roland-mc-303-manual": 2,
-     "sonicware-liven-texture-lab-manual": 5
+     "roland-mc-303-manual": 2
     },
     "portamento": {
-     "behringer-k2-quick-start": 3,
      "dnipro-qtone-manual": 1,
      "dreadbox-typhon-manual": 1,
      "elektron-analog-four-mkii-manual": 7,
@@ -2598,9 +2484,7 @@
      "korg-m1-manual": 63,
      "korg-microkorg-manual": 33,
      "korg-sq-64-manual": 1,
-     "roland-mc-303-manual": 61,
-     "roland-tr-505-manual": 2,
-     "sonicware-liven-texture-lab-manual": 4
+     "roland-mc-303-manual": 61
     }
    }
   },
@@ -2633,8 +2517,6 @@
      "korg-microkorg-manual": 72,
      "korg-sq-64-manual": 11,
      "roland-mc-303-manual": 59,
-     "roland-tr-505-manual": 28,
-     "sonicware-liven-texture-lab-manual": 13,
      "ugrids-grids-manual": 3
     }
    }
@@ -2667,7 +2549,6 @@
      "elektron-analog-four-mkii-manual": 21,
      "elektron-digitakt-mk1-manual": 24,
      "roland-mc-303-manual": 7,
-     "sonicware-liven-texture-lab-manual": 23,
      "ugrids-grids-manual": 2
     }
    }
@@ -2698,15 +2579,12 @@
      "korg-microkorg-manual": 3,
      "korg-sq-64-manual": 8,
      "roland-mc-303-manual": 5,
-     "roland-tr-505-manual": 1,
-     "sonicware-liven-texture-lab-manual": 3,
      "ugrids-grids-manual": 8
     },
     "shuffle": {
      "arturia-keystep-manual": 2,
      "behringer-rd-9-manual": 2,
-     "roland-mc-303-manual": 29,
-     "roland-tr-505-manual": 12
+     "roland-mc-303-manual": 29
     }
    }
   },
@@ -2737,8 +2615,7 @@
     "gate time": {
      "arturia-keystep-manual": 7,
      "korg-microkorg-manual": 8,
-     "roland-mc-303-manual": 28,
-     "sonicware-liven-texture-lab-manual": 1
+     "roland-mc-303-manual": 28
     }
    }
   },
@@ -2797,7 +2674,6 @@
      "after-later-resonate-rings-manual": 1,
      "behringer-digital-delay-manual": 6,
      "behringer-fcb1010-manual": 13,
-     "behringer-k2-quick-start": 2,
      "donner-b1-manual": 2,
      "dreadbox-typhon-manual": 7,
      "elektron-analog-four-mkii-manual": 1,
@@ -2805,8 +2681,7 @@
      "emu-proteus-mps-manual": 29,
      "korg-m1-manual": 2,
      "korg-microkorg-manual": 20,
-     "roland-mc-303-manual": 11,
-     "sonicware-liven-texture-lab-manual": 1
+     "roland-mc-303-manual": 11
     }
    }
   },
@@ -2835,8 +2710,7 @@
      "erica-pico-mod-manual": 1,
      "korg-m1-manual": 28,
      "korg-microkorg-manual": 12,
-     "roland-mc-303-manual": 9,
-     "sonicware-liven-texture-lab-manual": 3
+     "roland-mc-303-manual": 9
     }
    }
   },
@@ -2882,8 +2756,7 @@
      "emu-proteus-mps-manual": 123,
      "korg-m1-manual": 65,
      "korg-microkorg-manual": 74,
-     "roland-mc-303-manual": 72,
-     "sonicware-liven-texture-lab-manual": 2
+     "roland-mc-303-manual": 72
     }
    }
   },
@@ -2909,8 +2782,7 @@
      "elektron-digitakt-mk1-manual": 45,
      "emu-proteus-mps-manual": 69,
      "korg-m1-manual": 7,
-     "roland-mc-303-manual": 83,
-     "sonicware-liven-texture-lab-manual": 18
+     "roland-mc-303-manual": 83
     }
    }
   },
@@ -3074,7 +2946,6 @@
      "akai-timbre-wolf-manual": 17,
      "arturia-keystep-manual": 70,
      "behringer-fcb1010-manual": 8,
-     "behringer-k2-quick-start": 1,
      "behringer-rd-9-manual": 49,
      "cosmotronic-delta-v-manual": 1,
      "cre8audio-cellz-page": 1,
@@ -3091,8 +2962,6 @@
      "korg-sq-64-manual": 13,
      "roland-kc-100-manual": 3,
      "roland-mc-303-manual": 69,
-     "roland-tr-505-manual": 4,
-     "sonicware-liven-texture-lab-manual": 9,
      "synthrotek-apc-page": 1,
      "ugrids-grids-manual": 7
     }
@@ -3120,8 +2989,7 @@
      "korg-microkorg-manual": 114,
      "korg-sq-64-manual": 2,
      "mosaic-quantizer-manual": 2,
-     "roland-mc-303-manual": 9,
-     "sonicware-liven-texture-lab-manual": 4
+     "roland-mc-303-manual": 9
     },
     "arp": {
      "arturia-keystep-manual": 87,
@@ -3129,8 +2997,7 @@
      "donner-b1-manual": 4,
      "elektron-analog-four-mkii-manual": 9,
      "korg-sq-64-manual": 1,
-     "mosaic-quantizer-manual": 2,
-     "sonicware-liven-texture-lab-manual": 2
+     "mosaic-quantizer-manual": 2
     }
    }
   },
@@ -3167,8 +3034,6 @@
      "mosaic-quantizer-manual": 1,
      "moth-hunter-razcalito-page": 1,
      "roland-mc-303-manual": 611,
-     "roland-tr-505-manual": 200,
-     "sonicware-liven-texture-lab-manual": 104,
      "ugrids-grids-manual": 26
     }
    }
@@ -3196,7 +3061,6 @@
      "behringer-cm1a-quick-start": 1,
      "behringer-fcb1010-manual": 18,
      "behringer-four-play-quick-start": 1,
-     "behringer-k2-quick-start": 6,
      "behringer-rd-9-manual": 354,
      "behringer-space-fx-quick-start": 1,
      "behringer-umc404hd-quick-start": 4,
@@ -3215,8 +3079,6 @@
      "mosaic-quantizer-manual": 5,
      "roland-kc-100-manual": 1,
      "roland-mc-303-manual": 83,
-     "roland-tr-505-manual": 101,
-     "sonicware-liven-texture-lab-manual": 117,
      "synthrotek-apc-page": 1,
      "tiptop-forbidden-planet-manual": 1,
      "ugrids-grids-manual": 5,
@@ -3247,7 +3109,6 @@
      "behringer-1003-quick-start": 2,
      "behringer-961-quick-start": 24,
      "behringer-cm1a-quick-start": 17,
-     "behringer-k2-quick-start": 5,
      "behringer-rd-9-manual": 4,
      "dnipro-qtone-manual": 5,
      "donner-b1-manual": 1,
@@ -3281,9 +3142,7 @@
      "emu-proteus-mps-manual": 23,
      "korg-m1-manual": 139,
      "korg-microkorg-manual": 9,
-     "roland-mc-303-manual": 177,
-     "roland-tr-505-manual": 10,
-     "sonicware-liven-texture-lab-manual": 1
+     "roland-mc-303-manual": 177
     }
    }
   },
@@ -3304,7 +3163,6 @@
      "after-later-pixie-plaits-manual": 2,
      "after-later-resonate-rings-manual": 1,
      "antumbra-atom-elements-manual": 1,
-     "behringer-k2-quick-start": 5,
      "behringer-rd-9-manual": 26,
      "cre8audio-niftycase-manual": 1,
      "dreadbox-typhon-manual": 2,
@@ -3313,9 +3171,7 @@
      "elektron-digitakt-mk1-manual": 23,
      "intellijel-stereo-mixer-1u-manual": 14,
      "korg-sq-64-manual": 15,
-     "midi-thru5-manual": 3,
-     "roland-tr-505-manual": 6,
-     "sonicware-liven-texture-lab-manual": 11
+     "midi-thru5-manual": 3
     }
    }
   },
@@ -3353,7 +3209,6 @@
      "donner-b1-manual": 40,
      "elektron-analog-four-mkii-manual": 15,
      "roland-mc-303-manual": 18,
-     "roland-tr-505-manual": 44,
      "ugrids-grids-manual": 4
     }
    }
@@ -3412,9 +3267,7 @@
      "dreadbox-typhon-manual": 4,
      "korg-m1-manual": 20,
      "korg-sq-64-manual": 2,
-     "roland-mc-303-manual": 5,
-     "roland-tr-505-manual": 7,
-     "sonicware-liven-texture-lab-manual": 1
+     "roland-mc-303-manual": 5
     }
    }
   },
@@ -3438,8 +3291,7 @@
      "dreadbox-typhon-manual": 1,
      "elektron-analog-four-mkii-manual": 5,
      "elektron-digitakt-mk1-manual": 10,
-     "korg-sq-64-manual": 7,
-     "sonicware-liven-texture-lab-manual": 1
+     "korg-sq-64-manual": 7
     }
    }
   },
@@ -3501,8 +3353,7 @@
    "labels": {
     "parameter lock": {
      "elektron-analog-four-mkii-manual": 36,
-     "elektron-digitakt-mk1-manual": 50,
-     "sonicware-liven-texture-lab-manual": 8
+     "elektron-digitakt-mk1-manual": 50
     }
    }
   },
@@ -3581,15 +3432,13 @@
    "labels": {
     "retrig": {
      "elektron-analog-four-mkii-manual": 1,
-     "elektron-digitakt-mk1-manual": 24,
-     "sonicware-liven-texture-lab-manual": 1
+     "elektron-digitakt-mk1-manual": 24
     },
     "retrigger": {
      "akai-mpk-mini-mk3-quick-start": 1,
      "akai-timbre-wolf-manual": 2,
      "cosmotronic-delta-v-manual": 4,
-     "korg-microkorg-manual": 2,
-     "sonicware-liven-texture-lab-manual": 3
+     "korg-microkorg-manual": 2
     }
    }
   },
@@ -3653,8 +3502,7 @@
      "emu-proteus-mps-manual": 2,
      "korg-m1-manual": 7,
      "korg-sq-64-manual": 3,
-     "roland-mc-303-manual": 53,
-     "sonicware-liven-texture-lab-manual": 4
+     "roland-mc-303-manual": 53
     }
    }
   },
@@ -3680,7 +3528,6 @@
      "korg-m1-manual": 3,
      "korg-sq-64-manual": 1,
      "roland-mc-303-manual": 4,
-     "roland-tr-505-manual": 10,
      "ugrids-grids-manual": 4
     }
    }
@@ -3734,8 +3581,7 @@
      "korg-m1-manual": 36,
      "korg-microkorg-manual": 23,
      "midi-thru5-manual": 3,
-     "roland-mc-303-manual": 66,
-     "sonicware-liven-texture-lab-manual": 7
+     "roland-mc-303-manual": 66
     }
    }
   },
@@ -3765,9 +3611,7 @@
      "korg-m1-manual": 6,
      "korg-microkorg-manual": 2,
      "korg-sq-64-manual": 2,
-     "roland-mc-303-manual": 30,
-     "roland-tr-505-manual": 12,
-     "sonicware-liven-texture-lab-manual": 2
+     "roland-mc-303-manual": 30
     }
    }
   },
@@ -3791,8 +3635,6 @@
      "emu-proteus-mps-manual": 1,
      "korg-m1-manual": 34,
      "roland-mc-303-manual": 3,
-     "roland-tr-505-manual": 1,
-     "sonicware-liven-texture-lab-manual": 2,
      "synthrotek-apc-assembly": 3,
      "synthrotek-apc-page": 1,
      "zlob-skew-fade-lfo-page": 2
@@ -3818,7 +3660,6 @@
      "akai-mpk-mini-mk3-quick-start": 1,
      "antumbra-atom-elements-manual": 2,
      "behringer-gdi21-manual": 1,
-     "behringer-k2-quick-start": 5,
      "behringer-umc1820-quick-start": 1,
      "behringer-umc404hd-quick-start": 1,
      "dnipro-qtone-manual": 1,
@@ -3828,9 +3669,7 @@
      "emu-proteus-mps-manual": 17,
      "intellijel-quadratt-1u-manual": 1,
      "korg-microkorg-manual": 4,
-     "roland-mc-303-manual": 10,
-     "roland-tr-505-manual": 2,
-     "sonicware-liven-texture-lab-manual": 49
+     "roland-mc-303-manual": 10
     }
    }
   },
@@ -3856,7 +3695,6 @@
      "antumbra-atom-elements-manual": 4,
      "arturia-keystep-manual": 64,
      "behringer-fcb1010-manual": 8,
-     "behringer-k2-quick-start": 10,
      "behringer-rd-9-manual": 1,
      "behringer-umc404hd-quick-start": 1,
      "cre8audio-niftycase-manual": 13,
@@ -3873,9 +3711,7 @@
      "mosaic-quantizer-manual": 2,
      "roland-kc-100-manual": 4,
      "roland-kc-150": 5,
-     "roland-mc-303-manual": 179,
-     "roland-tr-505-manual": 4,
-     "sonicware-liven-texture-lab-manual": 24
+     "roland-mc-303-manual": 179
     }
    }
   },
@@ -3927,7 +3763,6 @@
    "labels": {
     "expression pedal": {
      "behringer-fcb1010-manual": 25,
-     "behringer-k2-quick-start": 2,
      "electro-harmonix-modrex-manual": 11,
      "elektron-analog-four-mkii-manual": 7,
      "roland-mc-303-manual": 1
@@ -3953,7 +3788,6 @@
      "behringer-digital-delay-manual": 4,
      "behringer-fcb1010-manual": 58,
      "behringer-gdi21-manual": 1,
-     "behringer-k2-quick-start": 2,
      "behringer-ultra-tremolo-manual": 1,
      "electro-harmonix-modrex-manual": 8,
      "emu-proteus-mps-manual": 39,
@@ -4289,7 +4123,6 @@
     "mosaic-quantizer-manual": 4,
     "moth-hunter-razcalito-page": 1,
     "roland-mc-303-manual": 3,
-    "roland-tr-505-manual": 1,
     "ugrids-grids-manual": 3
    }
   },
@@ -4305,7 +4138,6 @@
     "after-later-resonate-rings-manual": 3,
     "antumbra-atom-elements-manual": 1,
     "arturia-keystep-manual": 2,
-    "behringer-k2-quick-start": 2,
     "cosmotronic-delta-v-manual": 2,
     "cre8audio-niftycase-manual": 4,
     "dreadbox-typhon-manual": 1,
@@ -4338,7 +4170,6 @@
     "behringer-fcb1010-manual": 7,
     "behringer-gdi21-manual": 3,
     "behringer-hell-babe-manual": 3,
-    "behringer-k2-quick-start": 6,
     "behringer-rd-9-manual": 40,
     "behringer-ultra-tremolo-manual": 2,
     "cosmotronic-delta-v-manual": 1,
@@ -4362,8 +4193,6 @@
     "roland-kc-100-manual": 2,
     "roland-kc-150": 14,
     "roland-mc-303-manual": 223,
-    "roland-tr-505-manual": 22,
-    "sonicware-liven-texture-lab-manual": 40,
     "tiptop-forbidden-planet-manual": 5,
     "ugrids-grids-manual": 2,
     "yamaha-hs4-manual": 12
@@ -4380,7 +4209,6 @@
     "akai-mpk-mini-mk3-quick-start": 13,
     "akai-rhythm-wolf-manual": 13,
     "akai-timbre-wolf-manual": 1,
-    "behringer-k2-quick-start": 1,
     "behringer-rd-9-manual": 1,
     "behringer-umc404hd-quick-start": 3,
     "cre8audio-cellz-page": 2,
@@ -4388,8 +4216,6 @@
     "emu-proteus-mps-manual": 10,
     "korg-sq-64-manual": 50,
     "roland-mc-303-manual": 176,
-    "roland-tr-505-manual": 1,
-    "sonicware-liven-texture-lab-manual": 3,
     "yamaha-hs4-manual": 2
    }
   },
@@ -4415,8 +4241,6 @@
     "korg-sq-64-manual": 3,
     "midi-thru5-manual": 1,
     "roland-mc-303-manual": 7,
-    "roland-tr-505-manual": 8,
-    "sonicware-liven-texture-lab-manual": 2,
     "yamaha-hs4-manual": 1
    }
   }

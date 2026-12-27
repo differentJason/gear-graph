@@ -100,27 +100,27 @@ The question: *can every instrument stay set up and wired all the time, within r
 lifting or stretching, and how big a room does that take?* Everything here is computed from data: each item's size
 and weight (`physical.yaml`, every figure quoted from a maker's manual or page, or marked as a planning size), the
 seated body and the rules (`layout_rules.yaml`), and which shelf each item sits on (`layout.yaml`). The furniture
-lengths and the room size follow from what sits on them.
+lengths and the room size follow from what sits on them, except for desks that already exist, whose size is fixed and
+whose rows must fit.
 
 | | |
 |---|---|
 | Layout | **{L['name']}** |
 | Room it needs | **{room['width']:.0f} x {room['depth']:.0f} cm** ({ft(room['width'])} x {ft(room['depth'])}, {room['area_m2']} m²) |
 | Against a 10 x 11 ft room | {'fits' if room['fits_10x11ft'] else 'does not fit'}: {slack_w:+.1f} cm across, {slack_d:+.1f} cm deep. {'That is no slack at all: ' if abs(slack_w) < 5 or abs(slack_d) < 5 else ''}the {len(allow)} planning sizes below decide it |
-| Rule violations | **{len(errs)}** (10 planted defects are caught by the self-test) |
+| Rule violations | **{len(errs)}** (11 planted defects are caught by the self-test) |
 | Door | {door_txt} |
 
 {fig(viz_layout.floor_plan(L), "Seen from above, front wall at the top. Hover any item for its size, height and weight. Numbers match the table.")}
 
 ## How it works for the body
 
-- **Home** faces the front wall. The drum machines and the Analog Four are straight ahead at desk height, the
-  computer keyboard and KeyStep on a tray below them, and the display between the monitors, which stand in an
-  equilateral triangle with their tweeters at ear height (the Yamaha HS4 manual's rule).
+- **Home** faces the front wall. {L['description']}
+- **Monitors** stand in an equilateral triangle with the listener, their tweeters at ear height (the Yamaha HS4 manual's rule).
 - **Swivel only:** {sum(1 for p in L['items'] if p['priority'] == 1 and p['operated'] != 'feet')} items are reachable from the home position without moving the chair.
   **Roll:** {sum(1 for p in L['items'] if p['priority'] == 2)} more after rolling to them, checked against the floor the chair can actually reach (shaded).
 - **Feet:** the FCB1010 and the pedals you stomp are under the desk within {rules['feet_band']['reach']} cm of the chair. Always-on pedals (preamp, DI, EQ) are in the back row.
-- **Heavy things** (10 kg or more: the two big keyboards and the amps) sit between {rules['heavy']['min_z']} and {rules['heavy']['max_z']} cm,
+- **Heavy things** (10 kg or more: the big keyboard and the amps) sit between {rules['heavy']['min_z']} and {rules['heavy']['max_z']} cm,
   so nothing is lifted from the floor or above the waist. The amps stand on raised platforms so their knobs are reachable.
 - **Nothing played by hand** is below the knees ({body['knee_z']} cm) or above the eyes ({body['eye_z']} cm). Keyboards sit near the elbow.
 - **The chair** has a clear {rules['turn_circle']['diameter']} cm turning circle at home, and a {rules['walkway']['width']} cm path leads to the door.
@@ -138,9 +138,9 @@ lengths and the room size follow from what sits on them.
 "Reach" is the distance from the shoulder to the nearest point of the item's top, from wherever the chair gets
 closest. The limit is {body['reach']} cm.
 
-## Furniture to build
+## Furniture
 
-All of it can be built (or adapted from desks and keyboard stands). Lengths are computed from what sits on each piece.
+{'The main desk and side desk already exist; their lengths are fixed. ' if any(s.get('fixed_length') for s in L['surfaces'].values()) else ''}Everything else can be bought or built, with lengths computed from what sits on each piece.
 "Knee space" means the chair's knees go under it.
 
 | Piece | Kind | Length x depth (cm) | Tiers | Knee space |
@@ -154,7 +154,7 @@ pads or small stands on the desk riser (tweeters at {body['ear_z']} cm).
 
 **Patchbay.** {pb['source_channels']} audio outputs go to the top row ({pb['bays_needed']} x 48-point TRS patchbays,
 {pb['spare_columns']} spare columns). Columns 1-8 are half-normalled to the UMC1820 inputs in the owner's default order,
-so a normal session needs no patch cables. Columns 9-12 go to the UMC404HD (a proposal). Everything else is one patch
+so a normal session needs no patch cables (a normal marked *proposal* is not confirmed yet). {'Columns 9-12 go to the UMC404HD (a proposal). ' if any('UMC404HD' in (c['bottom'] or '') for c in pb['columns']) else ''}Everything else is one patch
 cable away.
 
 | Col | Top (source) | Bottom (input) | Normal |
@@ -199,14 +199,15 @@ The rules are only as good as these. They are defaults until measured, seated in
 ## How it is checked
 
 `tools/validate_layout.py` checks every item against every rule: placed exactly once, fits its shelf, no
-collisions, reach, the hand band, heavy items, foot reach, the turning circle, a walkway to the door and cable
-lengths. Its self-test plants ten defects (an item left out, a 13.5 kg keyboard on a high shelf, the door gap
+collisions, no overfull desk, reach, the hand band, heavy items, foot reach, the turning circle, a walkway to the door and cable
+lengths. Its self-test plants eleven defects (an item left out, a 10.3 kg keyboard mounted too high, the door gap
 closed, ...) and fails unless each one is caught. `tools/check_physical.py` re-reads every quoted size from the
 manual it came from.
 
 ## Caveats
 
-- A U-shaped cockpit was tried first and needed about 3.4 x 4.2 m while still failing reach and walkway rules. The
+- Two other arrangements were planned first. A ring around the walls (kept as an alternative in `layout.yaml`) needs
+  furniture made to measure. A U-shaped cockpit needed about 3.4 x 4.2 m while still failing reach and walkway rules. The
   corners of a U are dead space, and its interior corridor wastes floor.
 - The room itself (where the door, windows and outlets really are) is not modelled yet. The door position above is
   what this layout *needs*.
@@ -692,7 +693,7 @@ jam-location setup is not recorded yet.
 
 {fig(viz_graph.routing_diagram(gr, {"audio", "usb"}, "Audio and computer", "ra", layering="alap"), "Default inputs on the audio interface: 1 drum machine, 2 open, 3/4 Analog Four, 5/6 Eurorack, 7/8 Digitakt. Other gear is swapped in as needed.")}
 
-{fig(viz_graph.routing_diagram(gr, {"midi", "clock"}, "MIDI and clock", "rb"), "The drum machine is the master clock. Any device on the MIDI Thru box can be swapped; the Behringer K2 and the Donner B1 share one output.")}
+{fig(viz_graph.routing_diagram(gr, {"midi", "clock"}, "MIDI and clock", "rb"), "The drum machine is the master clock. Any device on the MIDI Thru box can be swapped.")}
 
 | From | Port | To | Port | Medium | Status |
 |---|---|---|---|---|---|
@@ -704,7 +705,7 @@ The same wiring, viewed from one device: every box is captioned with its hop dis
 links only, the same rule the graph's `reach` query uses (see "Questions the graph answers" below). This is q2 as a
 picture instead of a table.
 
-{fig(viz_graph.routing_diagram(gr, {"midi", "clock"}, "MIDI and clock, distance from the RD-9", "rc", root="behringer-rd-9"), "The RD-9 is outlined as the root. One hop: MIDI Thru5, Arturia KeyStep, Jake's Clock and Musical Divider, Korg SQ-64. Two hops, through the Thru5: Analog Four, Korg M1, Digitakt, Dreadbox Typhon, Behringer K2, Donner B1.")}
+{fig(viz_graph.routing_diagram(gr, {"midi", "clock"}, "MIDI and clock, distance from the RD-9", "rc", root="behringer-rd-9"), "The RD-9 is outlined as the root. One hop: FCB1010, Arturia KeyStep, Jake's Clock and Musical Divider, Korg SQ-64. Two hops: Digitakt. Three: MIDI Thru5 and Analog Four. Four, through the Thru5: Proteus MPS, Dreadbox Typhon, Donner B1 and the interface's MIDI input.")}
 
 ## Where each module is mounted
 

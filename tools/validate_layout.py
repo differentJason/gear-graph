@@ -8,6 +8,7 @@ layout can only pass by actually fitting the body and the gear, not by being dra
 Rules (layout_rules.yaml has the numbers and their sources):
   placed       every in-scope item is on exactly one surface; ids exist; nothing placed twice
   depth        an item is no deeper than its tier
+  overflow     a row of items is no longer than the desk it sits on (furniture with a fixed `length`)
   rack         a rack holds no more rack units than it has
   collision    no two items, furniture parts or monitors occupy the same space
   reach        priority 1: reachable from the station by swivelling; 2: after rolling the chair as close as it gets;
@@ -67,6 +68,10 @@ def validate(L, specs, body, rules, inv):
         t = surfaces[p["surface"]]["tiers"][p["tier"]]
         if p["v1"] - p["v0"] > t["depth"] + EPS:
             _f(msgs, "error", "depth", p["id"], f"{p['v1'] - p['v0']:.1f} cm deep on a {t['depth']} cm tier of {p['surface']}")
+    for sid, s in surfaces.items():
+        for ti, need in s["tier_lengths"].items():
+            if need > s["length"] + EPS:
+                _f(msgs, "error", "overflow", sid, f"{sid} tier {ti} needs {need:.1f} cm but is {s['length']:.1f} cm long")
     for iid, s in specs.items():
         if s.get("holds") and iid in ids:
             used = sum(specs[h].get("rack_units", 0) for h in s["holds"]) + sum((s.get("shelf_units") or {}).values())
@@ -259,38 +264,47 @@ def _move(lay, item, surface):
     return lay
 
 
+TARGET = "l-desk"      # the variant the planted defects go into (the default layout)
+
+
+def _surf(lay, sid):
+    return lay["variants"][TARGET]["surfaces"][sid]
+
+
 MUTATIONS = [
     ("an item placed twice", "placed",
-     lambda s, l, r: (s, (l["variants"]["ring"]["surfaces"]["left-bench"]["items"].append(["behringer-rd-9", 0, 2]), l)[1], r)),
+     lambda s, l, r: (s, (_surf(l, "left-shelf")["items"].append(["behringer-rd-9", 0, 2]), l)[1], r)),
     ("an item left out", "placed",
-     lambda s, l, r: (s, (l["variants"]["ring"]["surfaces"]["left-bench"].__setitem__(
-         "items", [x for x in l["variants"]["ring"]["surfaces"]["left-bench"]["items"] if x[0] != "donner-b1"]), l)[1], r)),
-    ("a 10.3 kg keyboard (Proteus MPS) moved to a 110 cm shelf", "heavy",   # was the 13.5 kg M1 on tier 1 until it was set aside 2026-12-04
-     lambda s, l, r: (s, (l["variants"]["ring"]["surfaces"]["left-keys"]["tiers"].__setitem__(0, {"z": 110, "depth": 34}), l)[1], r)),
+     lambda s, l, r: (s, (_surf(l, "main-desk").__setitem__(
+         "items", [x for x in _surf(l, "main-desk")["items"] if x[0] != "donner-b1"]), l)[1], r)),
+    ("a 10.3 kg keyboard (Proteus MPS) mounted at 110 cm", "heavy",
+     lambda s, l, r: (s, (_surf(l, "wall-keys")["tiers"].__setitem__(0, {"z": 110, "depth": 34}), l)[1], r)),
     ("two surfaces overlapping", "collision",
-     lambda s, l, r: (s, (l["variants"]["ring"]["surfaces"]["right-side"].__setitem__("inner", 20), l)[1], r)),
-    ("the default rig pushed out of reach", "reach",
-     lambda s, l, r: (s, (l["variants"]["ring"]["surfaces"]["right-side"].__setitem__("inner", 110), l)[1], r)),
+     lambda s, l, r: (s, (_surf(l, "side-desk").__setitem__("inner", 20), l)[1], r)),
+    ("the side desk pushed out of reach", "reach",
+     lambda s, l, r: (s, (_surf(l, "side-desk").__setitem__("inner", 110), l)[1], r)),
     ("an item deeper than its tier", "depth",
      lambda s, l, r: ((s["akai-timbre-wolf"].__setitem__("d", 60), s)[1], l, r)),
+    ("one synth too many on the main desk", "overflow",
+     lambda s, l, r: (s, (_surf(l, "main-desk")["items"].append(["akai-apc20", 0, 2]), l)[1], r)),
     ("a cable longer than any stock length", "cables",
      lambda s, l, r: (s, l, (r["cables"].__setitem__("stock_m", [0.3]), r)[1])),
     ("an amp platform pulled into the turning circle", "turn_circle",
-     lambda s, l, r: (s, (l["variants"]["ring"]["surfaces"]["amps-left"].__setitem__("inner", 40), l)[1], r)),
-    ("a desk top raised above the eyes", "hand_band",
-     lambda s, l, r: (s, (l["variants"]["ring"]["surfaces"]["left-bench"]["tiers"].__setitem__(1, {"z": 120, "depth": 30}), l)[1], r)),
+     lambda s, l, r: (s, (_surf(l, "amps-right").__setitem__("inner", 40), l)[1], r)),
+    ("a shelf raised above the eyes", "hand_band",
+     lambda s, l, r: (s, (_surf(l, "left-shelf")["tiers"].__setitem__(1, {"z": 120, "depth": 24}), l)[1], r)),
     ("the door gap closed by sliding an amp into it", "walkway",
-     lambda s, l, r: (s, (l["variants"]["ring"]["surfaces"]["amps-right"].__setitem__("start", 60), l)[1], r)),
+     lambda s, l, r: (s, (_surf(l, "amps-right").__setitem__("start", 60), l)[1], r)),
 ]
 
 
 def selftest():
-    base = run(["ring"])["ring"]
+    base = run([TARGET])[TARGET]
     base_rules = {c["rule"] for c in base["checks"] if c["level"] == "error"}
     failed = 0
     for name, rule, fn in MUTATIONS:
         try:
-            got = run(["ring"], fn)["ring"]
+            got = run([TARGET], fn)[TARGET]
             hit = any(c["rule"] == rule and c["level"] == "error" for c in got["checks"])
         except Exception as e:                             # a crash is not a catch
             hit, got = False, {"checks": [{"rule": "crash", "message": repr(e)}]}

@@ -135,7 +135,7 @@ def layout(ids, links):
 
 RACK_CATS = {"eurorack-module", "eurorack-case"}   # what lives INSIDE the Eurorack device
 WORD = {"audio": "Audio", "midi": "MIDI", "clock": "Clock", "cv": "CV", "gate": "Gate", "usb": "USB"}
-# general-purpose rack jacks: gear-kb says the A4, SQ-64, KeyStep and K2 send CV/gate into "various module inputs"
+# general-purpose rack jacks: gear-kb says the A4, SQ-64 and KeyStep send CV/gate into "various module inputs"
 GENERIC_RACK = ([P(f"CV In {i}", "in", "cv") for i in range(1, 5)] + [P(f"Gate In {i}", "in", "gate") for i in range(1, 5)]
                 + [P("Audio In 1", "in", "audio"), P("Audio In 2", "in", "audio"), P("MIDI In", "in", "midi")]
                 + [P("CV Out 1", "out", "cv"), P("CV Out 2", "out", "cv"), P("Gate Out 1", "out", "gate")])

@@ -21,7 +21,7 @@
 # Manuals sometimes print the axis labels in the wrong order. Where a label contradicts the device's obvious shape,
 # `note` says how it was read.
 
-updated: 2026-10-25
+updated: 2026-12-27
 connection_status: assumed     # audio_outs and midi_in below: proposed by the assistant from panel layouts, not owner-confirmed
 
 items:
@@ -32,7 +32,7 @@ items:
     quote: "45.81 x 292 x 130 mm", quote_kg: "Weight 1.2 kg", note: "First column of a shared five-model table; the UMC404HD is the first model."}
   mac-mini-m4: {form: computer, operated: none, w: 12.7, d: 12.7, h: 5.0, status: web, url: "https://www.apple.com/mac-mini/specs/",
     quote: "5.0 inches (12.7 cm) ... 2.0 inches (5.0 cm)", quote_unit: in, note: "Apple's page now lists newer models in the same chassis as the M4. Weight not taken."}
-  linux-workstation: {form: computer, operated: none, w: 20, d: 45, h: 45, status: allowance, note: "Model unknown. A mid-tower allowance; measure it, or say if it is a laptop."}
+  linux-workstation: {form: computer, operated: none, w: 32.4, d: 21.8, h: 22, status: allowance, note: "A 14-inch laptop, lid open. Typical size for the class; measure it."}
   yamaha-hs4: {form: speaker, operated: none, w: 15.0, d: 21.3, h: 24.0, kg: 3.7, status: manual,
     quote: "150×240×213 mm", quote_kg: "3.7 kg", note: "One speaker (the left/powered side, the larger and heavier of the pair). The manual's order is W×H×D."}
 
@@ -53,8 +53,6 @@ items:
     quote: "Dimensions: W 215 × D 176 × H 63 mm", quote_kg: "Weight: approximately 1.45 kg", audio_outs: 2, midi_in: true}
   donner-b1: {form: desktop, operated: hands, w: 32.3, d: 13.0, h: 5.4, kg: 0.66, status: manual,
     quote: "54*323*130mm", quote_kg: "0.66kg", audio_outs: 1, midi_in: true}
-  behringer-k2: {form: desktop, operated: hands, w: 42.4, d: 13.6, h: 9.5, kg: 1.8, status: manual,
-    quote: "95 x 424 x 136 mm", quote_kg: "1.8 kg", audio_outs: 1, midi_in: true}
   dreadbox-typhon: {form: desktop, operated: hands, w: 23.0, d: 13.0, h: 6.0, kg: 1.0, status: manual,
     quote: "Dimensions: 23 x 13 x 6 cm", quote_kg: "Weight: 1kg", audio_outs: 2, midi_in: true}
   korg-m1: {form: keyboard, operated: hands, w: 105.8, d: 35.6, h: 11.0, kg: 13.5, status: manual,
@@ -70,17 +68,12 @@ items:
     quote: "378(W) x 244(D) x 91(H)mm", quote_kg: "3.0Kg", audio_outs: 2, midi_in: true}
   akai-timbre-wolf: {form: desktop, operated: hands, w: 42.7, d: 34.8, h: 7.9, kg: 3.9, status: manual,
     quote: "427 mm x 348 mm x 79 mm", quote_kg: "3.9 kg", audio_outs: 1, midi_in: true}
-  sonicware-liven-texture-lab: {form: desktop, operated: hands, w: 29.7, d: 17.6, h: 4.8, kg: 0.79, status: web,
-    url: "https://www.thomann.de/ie/sonicware_liven_texture_lab.htm", quote: "297 × 176 × 48 mm", quote_kg: "790 g", audio_outs: 2, midi_in: true,
-    note: "Retailer listings (several agree); the manual has no spec table."}
   korg-sq-64: {form: desktop, operated: hands, w: 34.1, d: 11.9, h: 3.9, kg: 1.0, status: manual,
     quote: "Dimensions (W x D x H): 341 × 119 × 39 mm", quote_kg: "Weight: 1.0 kg", audio_outs: 0, midi_in: true}
 
   # --- drum machines ---
   behringer-rd-9: {form: desktop, operated: hands, w: 47.7, d: 26.4, h: 7.8, kg: 3.0, status: manual,
     quote: "78 x 477 x 264 mm", quote_kg: "Weight 3.0 kg", audio_outs: 1, midi_in: false, note: "Master clock: it sends MIDI, nothing feeds it."}
-  roland-tr-505: {form: desktop, operated: hands, w: 30.5, d: 17.5, h: 7.5, kg: 0.82, status: manual,
-    quote: "305(W) X 175(D) X 75(H) mm", quote_kg: "820 g", audio_outs: 2, midi_in: true}
   akai-rhythm-wolf: {form: desktop, operated: hands, w: 31.5, d: 22.1, h: 5.1, kg: 2.1, status: manual,
     quote: "12.4\" x 8.7\" x 2.0\"", quote_kg: "2.1 kg", audio_outs: 1, midi_in: true}
 

@@ -10,7 +10,7 @@
 #
 # Units: centimetres, kilograms. Heights are from the floor.
 
-updated: 2026-10-25
+updated: 2026-12-27
 
 body:
   seat_z:     {value: 45,  status: default, what: "Seat height, adjustable chair set so the thighs are level."}

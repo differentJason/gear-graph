@@ -1,6 +1,6 @@
 {
  "generated_by": "tools/build_code_graph.py",
- "inputs_sha256": "878aecc8dc621d068d7de77b95012745e065e4fed6280e4f8be9c9cd3f6eb96f",
+ "inputs_sha256": "65772068a1d971664716c52a663c0faf6b75bb7435f3aa5072df82bd301bed6f",
  "inputs": [
   "TERMS.yaml",
   "docs/about/architecture.md",
@@ -86,7 +86,7 @@
    "dataset": 25,
    "app": 3,
    "code_file": 32,
-   "function": 378,
+   "function": 379,
    "api_route": 7,
    "ui_action": 34,
    "doc_section": 66
@@ -95,9 +95,9 @@
    "PART_OF": 25,
    "USES": 4,
    "CONTAINS": 98,
-   "DEFINES": 378,
+   "DEFINES": 379,
    "READS": 116,
-   "CALLS": 1053,
+   "CALLS": 1055,
    "REQUESTS": 9,
    "HANDLED_BY": 60,
    "WRITES": 14,
@@ -105,7 +105,7 @@
    "DOCUMENTS": 115,
    "BUILT_BY": 2,
    "PUBLISHES": 12,
-   "USES_TERM": 115
+   "USES_TERM": 117
   }
  },
  "coverage": {
@@ -2537,14 +2537,14 @@
    "type": "function",
    "name": "code_graph_page",
    "language": "python",
-   "line": 218
+   "line": 219
   },
   {
    "id": "fn:tools/build_public.py:context_graph_page",
    "type": "function",
    "name": "context_graph_page",
    "language": "python",
-   "line": 360
+   "line": 361
   },
   {
    "id": "fn:tools/build_public.py:fig",
@@ -2572,7 +2572,7 @@
    "type": "function",
    "name": "main",
    "language": "python",
-   "line": 477
+   "line": 478
   },
   {
    "id": "fn:tools/build_public.py:page",
@@ -3118,7 +3118,7 @@
    "type": "function",
    "name": "fit",
    "language": "python",
-   "line": 304
+   "line": 320
   },
   {
    "id": "fn:tools/plan_layout.py:inputs_digest",
@@ -3146,14 +3146,14 @@
    "type": "function",
    "name": "main",
    "language": "python",
-   "line": 311
+   "line": 327
   },
   {
    "id": "fn:tools/plan_layout.py:midi_plan",
    "type": "function",
    "name": "midi_plan",
    "language": "python",
-   "line": 208
+   "line": 209
   },
   {
    "id": "fn:tools/plan_layout.py:monitors",
@@ -3181,14 +3181,14 @@
    "type": "function",
    "name": "plan_variant",
    "language": "python",
-   "line": 239
+   "line": 243
   },
   {
    "id": "fn:tools/plan_layout.py:power_plan",
    "type": "function",
    "name": "power_plan",
    "language": "python",
-   "line": 221
+   "line": 222
   },
   {
    "id": "fn:tools/plan_layout.py:rear_point",
@@ -3503,77 +3503,84 @@
    "type": "function",
    "name": "_dist2d_point_box",
    "language": "python",
-   "line": 39
+   "line": 40
   },
   {
    "id": "fn:tools/validate_layout.py:_f",
    "type": "function",
    "name": "_f",
    "language": "python",
-   "line": 45
+   "line": 46
   },
   {
    "id": "fn:tools/validate_layout.py:_flood",
    "type": "function",
    "name": "_flood",
    "language": "python",
-   "line": 178
+   "line": 183
   },
   {
    "id": "fn:tools/validate_layout.py:_move",
    "type": "function",
    "name": "_move",
    "language": "python",
-   "line": 254
+   "line": 259
   },
   {
    "id": "fn:tools/validate_layout.py:_overlap",
    "type": "function",
    "name": "_overlap",
    "language": "python",
-   "line": 34
+   "line": 35
+  },
+  {
+   "id": "fn:tools/validate_layout.py:_surf",
+   "type": "function",
+   "name": "_surf",
+   "language": "python",
+   "line": 270
   },
   {
    "id": "fn:tools/validate_layout.py:chair_floor",
    "type": "function",
    "name": "chair_floor",
    "language": "python",
-   "line": 207
+   "line": 212
   },
   {
    "id": "fn:tools/validate_layout.py:main",
    "type": "function",
    "name": "main",
    "language": "python",
-   "line": 309
+   "line": 323
   },
   {
    "id": "fn:tools/validate_layout.py:run",
    "type": "function",
    "name": "run",
    "language": "python",
-   "line": 239
+   "line": 244
   },
   {
    "id": "fn:tools/validate_layout.py:selftest",
    "type": "function",
    "name": "selftest",
    "language": "python",
-   "line": 287
+   "line": 301
   },
   {
    "id": "fn:tools/validate_layout.py:validate",
    "type": "function",
    "name": "validate",
    "language": "python",
-   "line": 49
+   "line": 50
   },
   {
    "id": "fn:tools/validate_layout.py:walkway",
    "type": "function",
    "name": "walkway",
    "language": "python",
-   "line": 216
+   "line": 221
   },
   {
    "id": "fn:tools/validate_midi.py:main",
@@ -3804,7 +3811,7 @@
    "type": "function",
    "name": "elevation",
    "language": "python",
-   "line": 143
+   "line": 151
   },
   {
    "id": "fn:tools/viz_layout.py:floor_plan",
@@ -8112,6 +8119,11 @@
   },
   {
    "src": "fn:tools/validate_layout.py:validate",
+   "dst": "fn:tools/validate_layout.py:_f",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/validate_layout.py:validate",
    "dst": "fn:tools/validate_layout.py:_flood",
    "rel": "CALLS"
   },
@@ -8963,6 +8975,11 @@
   {
    "src": "fn:tools/viz_layout.py:floor_plan",
    "dst": "fn:tools/viz.py:_svg",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/viz_layout.py:floor_plan",
+   "dst": "fn:tools/viz.py:_t",
    "rel": "CALLS"
   },
   {
@@ -11333,6 +11350,11 @@
   {
    "src": "file:tools/validate_layout.py",
    "dst": "fn:tools/validate_layout.py:_overlap",
+   "rel": "DEFINES"
+  },
+  {
+   "src": "file:tools/validate_layout.py",
+   "dst": "fn:tools/validate_layout.py:_surf",
    "rel": "DEFINES"
   },
   {
@@ -14092,10 +14114,24 @@
   },
   {
    "src": "file:tools/plan_layout.py",
+   "dst": "term:clock-pulse",
+   "rel": "USES_TERM",
+   "count": 1,
+   "label": "clock"
+  },
+  {
+   "src": "file:tools/plan_layout.py",
    "dst": "term:midi-in",
    "rel": "USES_TERM",
    "count": 1,
    "label": "MIDI IN"
+  },
+  {
+   "src": "file:tools/plan_layout.py",
+   "dst": "term:usb-port",
+   "rel": "USES_TERM",
+   "count": 2,
+   "label": "USB"
   },
   {
    "src": "file:tools/validate_connections.py",

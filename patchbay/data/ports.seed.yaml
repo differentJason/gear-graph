@@ -184,17 +184,6 @@ behringer-four-play-vca:
     evidence: behringer-four-play-vca.pdf (pdftotext)
     medium: audio
     source: manual
-behringer-k2:
-  MIDI IN:
-    dir: in
-    evidence: behringer-k2-quick-start/12-midi-in-section.md (bold jack label; manual text is not copied)
-    medium: midi
-    source: manual
-  SIGNAL IN:
-    dir: in
-    evidence: behringer-k2-quick-start/17-patchbay-3-5-mm-ts-connections.md (bold jack label; manual text is not copied)
-    medium: audio
-    source: manual
 behringer-rd-9:
   BASS INDIVIDUAL OUTPUT:
     dir: out
@@ -334,6 +323,11 @@ behringer-space-fx:
     source: manual
 behringer-umc1820:
   Input 1:
+    dir: in
+    evidence: connections.yaml (owner-stated)
+    medium: audio
+    source: connections
+  Input 2:
     dir: in
     evidence: connections.yaml (owner-stated)
     medium: audio

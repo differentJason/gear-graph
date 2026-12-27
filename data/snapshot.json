@@ -155,25 +155,11 @@
    "sections": 10
   },
   {
-   "id": "sonicware-liven-texture-lab-manual",
-   "title": "Liven Texture Lab User's Manual",
-   "doc_type": "user-manual",
-   "device": "sonicware-liven-texture-lab",
-   "sections": 182
-  },
-  {
    "id": "dreadbox-typhon-manual",
    "title": "Typhon User's Manual",
    "doc_type": "user-manual",
    "device": "dreadbox-typhon",
    "sections": 13
-  },
-  {
-   "id": "behringer-k2-quick-start",
-   "title": "K-2 Quick Start Guide",
-   "doc_type": "quick-start",
-   "device": "behringer-k2",
-   "sections": 43
   },
   {
    "id": "behringer-cm1a-quick-start",
@@ -386,13 +372,6 @@
    "sections": 343
   },
   {
-   "id": "roland-tr-505-manual",
-   "title": "TR-505 Owner's Manual",
-   "doc_type": "user-manual",
-   "device": "roland-tr-505",
-   "sections": 95
-  },
-  {
    "id": "roland-kc-100-manual",
    "title": "KC-100 Owner's Manual",
    "doc_type": "user-manual",
@@ -470,5 +449,5 @@
    "sections": 57
   }
  ],
- "inventory_items": 82
+ "inventory_items": 79
 }

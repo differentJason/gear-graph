@@ -27,7 +27,7 @@ def reach_class(p):
 
 def short_name(p):
     n = p.get("name") or p["id"]
-    for pre in ("Behringer ", "Elektron ", "Roland ", "Akai ", "Korg ", "E-mu ", "Sonicware ", "Arturia ", "Donner ", "Dreadbox ",
+    for pre in ("Behringer ", "Elektron ", "Roland ", "Akai ", "Korg ", "E-mu ", "Arturia ", "Donner ", "Dreadbox ",
                 "Yamaha ", "Electro-Harmonix ", "EarthQuaker ", "Cre8audio "):
         if n.startswith(pre):
             n = n[len(pre):]
@@ -80,6 +80,7 @@ def floor_plan(L, scale=2.0):
                 if i is not None:
                     run = [i, i]
     # furniture
+    outer = []
     for sid, s in L["surfaces"].items():
         f = s["footprint"]
         if s["kind"] in ("floor",):
@@ -88,6 +89,12 @@ def floor_plan(L, scale=2.0):
             cls = "furn"
         body.append(f'<rect x="{X(f["x0"]):.1f}" y="{Y(f["y1"]):.1f}" width="{(f["x1"] - f["x0"]) * scale:.1f}" height="{(f["y1"] - f["y0"]) * scale:.1f}" class="{cls}">'
                     f'<title>{escape(sid)}: {s["kind"]}, {s["length"]:.0f} x {s["depth"]:.0f} cm, tiers at {", ".join(str(t["z"]) for t in s["tiers"])} cm</title></rect>')
+        if s.get("fixed_length"):                      # real desks: outlined, with their size in inches along the free edge
+            bx, by = X(f["x0"]), Y(f["y1"])
+            bw, bh = (f["x1"] - f["x0"]) * scale, (f["y1"] - f["y0"]) * scale
+            body.append(f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bw:.1f}" height="{bh:.1f}" class="desk"/>')
+            size = f"{s['length'] / 2.54:.0f} x {s['depth'] / 2.54:.3g} in"
+            outer.append(_t(bx + bw / 2, by - 5, size, "tm", "middle"))
     # items (higher items drawn last so a riser shows over the floor under the desk)
     for p in sorted(L["items"], key=lambda p: p["z0"]):
         cls = reach_class(p) + (" allow" if p["status"] == "allowance" else "")
@@ -101,6 +108,7 @@ def floor_plan(L, scale=2.0):
             body.append(_t(x + bw / 2, y + bh / 2 + 3.5, label, txt_cls, "middle"))
         elif bw >= 14 and bh >= 12:
             body.append(_t(x + bw / 2, y + bh / 2 + 3.5, nums[p["id"]], txt_cls, "middle"))
+    body += outer
     # monitors + listening triangle
     head = (X(0), Y(0))
     for m in L["monitors"]:
@@ -194,6 +202,7 @@ CSS = """
 [data-md-color-scheme="slate"] .viz-svg { --r1: #c9def3; --r2: #7fb2e5; --r3: #3a85d4; --r0: #5a5f68; --rf: #b07c9c; --lbl-light: #111111; --lbl-dark: #ffffff; }
 .viz-svg .room { fill: none; stroke: var(--md-default-fg-color); stroke-width: 3; }
 .viz-svg .furn { fill: var(--md-default-fg-color--lightest); stroke: var(--md-default-fg-color--light); stroke-width: 1; }
+.viz-svg .desk { fill: none; stroke: var(--md-default-fg-color); stroke-width: 2; }
 .viz-svg .furn.floor { fill: none; stroke-dasharray: 2 3; }
 .viz-svg .chairfloor { fill: #56B4E9; opacity: .13; }
 .viz-svg .it { stroke: var(--md-default-bg-color); stroke-width: 1; }

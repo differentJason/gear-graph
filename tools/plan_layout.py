@@ -95,7 +95,7 @@ def pack_surface(sid, s, specs, rules):
     for ti, row in rows.items():
         w = sum(width(i, p) for i, p in row) + gap * max(len(row) - 1, 0)
         lengths[ti] = w + 2 * margin if row else 0
-    length = max([30.0] + list(lengths.values()))
+    length = s.get("length") or max([30.0] + list(lengths.values()))      # a fixed length is real furniture: rule `overflow` checks the fit
     side, inner = s["side"], s["inner"]
     start = s["start"]
     if start == "center":
@@ -122,7 +122,7 @@ def pack_surface(sid, s, specs, rules):
         z0 = max(z0, 0)
         vols.append(box(side, inner, start, length, 0, length, t["offset"], t["offset"] + t["depth"], z0, t["z"]))
     return {"id": sid, "side": side, "inner": inner, "start": round(start, 2), "length": round(length, 1), "depth": total_depth,
-            "kind": s["kind"], "knee_space": bool(s.get("knee_space")), "station": s.get("station", "home"), "tiers": tiers, "footprint": foot, "volumes": vols,
+            "kind": s["kind"], "fixed_length": bool(s.get("length")), "knee_space": bool(s.get("knee_space")), "station": s.get("station", "home"), "tiers": tiers, "footprint": foot, "volumes": vols,
             "tier_lengths": {str(k): round(v, 1) for k, v in lengths.items()}}, placed
 
 
@@ -164,20 +164,21 @@ def rear_point(it, surfaces):
     return cx + dx * halfd, cy + dy * halfd, (it["z0"] + it["z1"]) / 2
 
 
-def patchbay_sheet(specs, placed_ids, conns):
+def patchbay_sheet(specs, placed_ids, conns, setup="main-studio", with_404=True, via_mixer=()):
     """Columns 1-8 normalled to the UMC1820 inputs as the owner's default (connections.yaml), 9-12 to the UMC404HD
-    (a proposal), then every other source on its own top-row jack."""
+    (a proposal, when it shares the rack), then every other source on its own top-row jack. Gear in `via_mixer` reaches the
+    patchbay through the keys mixer, so it has no jack of its own."""
     module_case = {p["module"]: p["case"] for p in conns.get("placements", [])}
     default = {}                                       # input number -> (source id, channel label)
     for ln in conns["links"]:
-        if ln.get("setup") == "main-studio" and ln["medium"] == "audio" and ln["to"] == "behringer-umc1820":
+        if ln.get("setup") == setup and ln["medium"] == "audio" and ln["to"] == "behringer-umc1820":
             nums = [int(n) for n in ln.get("to_port", "").replace("Input", "").split("/") if n.strip().isdigit()]
             labels = ["L", "R"] if len(nums) == 2 else ["out"]
             for n, lab in zip(nums, labels):
-                default[n] = (module_case.get(ln["from"], ln["from"]), lab, ln["from"])
+                default[n] = (module_case.get(ln["from"], ln["from"]), lab, ln["status"])
     sources = []
     for iid in placed_ids:
-        n = specs[iid].get("audio_outs", 0) or 0
+        n = 0 if iid in via_mixer else specs[iid].get("audio_outs", 0) or 0
         labels = ["L", "R"] if n == 2 else ["out"] if n == 1 else []
         sources += [(iid, lab) for lab in labels]
     if any(v[0] == "custom-reel-case" for v in default.values()):
@@ -187,10 +188,10 @@ def patchbay_sheet(specs, placed_ids, conns):
     for n in range(1, 9):
         src = default.get(n)
         key = (src[0], src[1]) if src else None
-        cols.append({"col": n, "top": key, "bottom": f"UMC1820 in {n}", "normal": "owner default" if src else "open (owner: input 2 is open)"})
+        cols.append({"col": n, "top": key, "bottom": f"UMC1820 in {n}", "normal": ("owner default" if src[2] == "confirmed" else "proposal") if src else "open (owner: input 2 is open)"})
         if key:
             used.add(key)
-    for n in range(1, 5):
+    for n in range(1, 5) if with_404 else ():
         key = proposal_404[n] if proposal_404[n] in sources else None
         cols.append({"col": 8 + n, "top": key, "bottom": f"UMC404HD in {n}", "normal": "proposal" if key else "open"})
         if key:
@@ -218,13 +219,16 @@ def midi_plan(specs, placed_ids, conns):
             "note": "Each extra 1-in/5-out box fed from a Thru5 output adds 4 outputs. A multi-port USB MIDI interface is the other option."}
 
 
-def power_plan(specs, placed, surfaces):
+def power_plan(specs, placed, held):
     by_surface = {}
     for p in placed:
         sp = specs[p["id"]]
-        if sp["form"] in ("instrument",) or p["id"] in ("patchbay-1", "patchbay-2", "qwerty", "headphone-hook", "desktop-rack"):
+        if sp["form"] in ("instrument",) or p["id"] in ("patchbay-1", "patchbay-2", "qwerty", "headphone-hook", "desktop-rack", "desk-rack-4u"):
             continue
         by_surface.setdefault(p["surface"], []).append(p["id"])
+    for h, parent in held.items():                     # rack-mounted gear needs power too; patchbays do not
+        if not h.startswith("patchbay"):
+            by_surface.setdefault(next(p["surface"] for p in placed if p["id"] == parent), []).append(h)
     out = []
     for sid, ids in by_surface.items():
         pedals = [i for i in ids if specs[i]["form"] == "pedal" and specs[i]["operated"] == "feet" and i != "behringer-fcb1010"]
@@ -244,10 +248,11 @@ def plan_variant(vid, v, specs, inv, conns, body, rules):
         placed += items
     # gear held inside another item (patchbays in the rack, the UMC1820 in the rack) share its position
     held = {}
-    for iid, sp in specs.items():
-        for h in sp.get("holds", []):
-            held[h] = iid
     by_id = {p["id"]: p for p in placed}
+    for iid, sp in specs.items():
+        if iid in by_id:                               # two racks can hold the same unit in different variants
+            for h in sp.get("holds", []):
+                held[h] = iid
     for h, parent in held.items():
         if parent in by_id and h not in by_id:
             by_id[h] = dict(by_id[parent], id=h, held_by=parent)
@@ -267,16 +272,27 @@ def plan_variant(vid, v, specs, inv, conns, body, rules):
                    "mount": "floor stand" if base == 0 else f"riser/pads {z0 - base:.0f} cm on the desk"})
     # every recorded cable whose two ends are both in the room, plus one audio cable per source into the patchbay
     module_case = {p["module"]: p["case"] for p in conns.get("placements", [])}
+    setup = v.get("setup", "main-studio")
+    via_mixer = {ln["from"] for ln in conns["links"] if ln.get("setup") == setup and ln["medium"] == "audio"
+                 and ln["to"] == "line-mixer-4ch" and ln["from"] in by_id} if "setup" in v else set()
     links = []
     for ln in conns["links"]:
-        if ln.get("setup") not in ("main-studio", "umc404hd-rig") or ln["medium"] == "audio":
+        # MIDI and clock are recorded once, in main-studio. A variant that names its setup takes USB from that setup, and only
+        # the interface's own USB cable from the UMC404HD rig (its MIDI cables replace the Thru5 ones, they are not extra).
+        if "setup" in v:
+            keep = (ln.get("setup") == "main-studio" and ln["medium"] != "usb") or ln.get("setup") == setup \
+                or (ln.get("setup") == "umc404hd-rig" and ln["medium"] == "usb")
+        else:
+            keep = ln.get("setup") in ("main-studio", "umc404hd-rig")
+        if not keep or ln["medium"] == "audio":
             continue
         a, b = module_case.get(ln["from"], ln["from"]), module_case.get(ln["to"], ln["to"])
         if a in by_id and b in by_id and a != b:
-            links.append({"from": a, "to": b, "medium": ln["medium"], "recorded": True})
+            links.append({"from": a, "to": b, "medium": ln["medium"], "recorded": ln["status"] == "confirmed"})
     for iid in list(by_id):
         if (specs.get(iid, {}).get("audio_outs") or 0) > 0 and iid in by_id:
-            links.append({"from": iid, "to": "patchbay-1", "medium": "audio", "recorded": False, "channels": specs[iid]["audio_outs"]})
+            links.append({"from": iid, "to": "line-mixer-4ch" if iid in via_mixer else "patchbay-1", "medium": "audio", "recorded": iid in via_mixer,
+                          "channels": specs[iid]["audio_outs"]})
     links.append({"from": "custom-reel-case", "to": "patchbay-1", "medium": "audio", "recorded": False, "channels": 2})
     runs = cable_runs(by_id, surfaces, links, rules)
     placed_ids = [p["id"] for p in placed]
@@ -295,8 +311,8 @@ def plan_variant(vid, v, specs, inv, conns, body, rules):
                           "status": sp["status"], "planned": sp["planned"]})
     layout = {"id": vid, "name": v["name"], "stations": v.get("stations", {"home": [0, 0]}), "description": v.get("description", ""), "surfaces": surfaces, "items": items_out,
               "held": held, "monitors": mons, "room": room, "cables": runs,
-              "patchbay": patchbay_sheet(specs, placed_ids, conns), "midi": midi_plan(specs, placed_ids, conns),
-              "power": power_plan(specs, placed, surfaces)}
+              "patchbay": patchbay_sheet(specs, placed_ids, conns, setup, held.get("behringer-umc404hd") is not None, via_mixer), "midi": midi_plan(specs, placed_ids, conns),
+              "power": power_plan(specs, placed, held)}
     layout["checks"] = validate_layout.validate(layout, specs, body, rules, inv)
     return layout
 

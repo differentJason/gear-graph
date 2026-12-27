@@ -2,7 +2,7 @@
 title: Runbook
 doc_type: project-doc
 content_status: hand-authored
-updated: 2026-09-23
+updated: 2026-12-27
 ---
 
 # Runbook
@@ -64,7 +64,8 @@ change. Commit the refreshed `graph/public/*.json` with the change that caused i
 .venv/bin/python tools/check_physical.py             # re-parse every quoted size; find each quote in its manual; list what to measure
 .venv/bin/python tools/plan_layout.py                # pack layout.yaml onto furniture, compute the room (writes data/layout.json)
 .venv/bin/python tools/validate_layout.py            # every rule, every variant; exits 1 on any error
-.venv/bin/python tools/validate_layout.py --selftest # ten planted defects must each be caught
+.venv/bin/python tools/validate_layout.py --selftest # eleven planted defects must each be caught
+.venv/bin/python tools/layout_sheet.py out.html        # printable setup sheet of the default layout: plan, 3-D view, heights, cables, order
 ```
 
 After changing `layout.yaml`, `physical.yaml`, `layout_rules.yaml`, `inventory.yaml` or `connections.yaml`, re-run

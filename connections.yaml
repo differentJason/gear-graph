@@ -25,7 +25,7 @@
 #                   # Only FIXED facts are recorded (case, supply, row). Patch cables between modules change every session and are not recorded.
 
 schema_version: 1
-updated: 2026-12-04
+updated: 2026-12-27
 
 setups:
   - {id: main-studio, name: Main studio, interface: behringer-umc1820, status: confirmed, confirmed: 2026-09-20,
@@ -63,6 +63,8 @@ links:
      note: "Overbridge: the Digitakt streams its 8 tracks, main L/R and input L/R to Logic over USB (12 inputs, seen by macOS as the 'Digitakt' audio device on 2026-11-10). Replaces its Input 7/8 cable in main-studio."}
   - {setup: main-studio-overbridge, from: behringer-rd-9, from_port: "MONO", to: behringer-umc1820, to_port: "Input 1", medium: audio,
      status: confirmed, confirmed: 2026-11-10}
+  - {setup: main-studio-overbridge, from: donner-b1, to: behringer-umc1820, to_port: "Input 2", medium: audio, status: unconfirmed,
+     note: "Proposed by the l-desk layout (2026-12-27): the B1 on the open input, so a normal session needs no re-patching. Confirm once plugged in."}
   - {setup: main-studio-overbridge, from: elektron-analog-four, from_port: "MAIN OUT L/R", to: behringer-umc1820, to_port: "Input 3/4", medium: audio,
      status: confirmed, confirmed: 2026-11-10}
   - {setup: main-studio-overbridge, from: intellijel-audio-stereo-line-out-jacks-1u, from_port: "L/R (balanced TRS)", to: behringer-umc1820, to_port: "Input 7/8", medium: audio,
@@ -95,7 +97,7 @@ links:
      status: unconfirmed, note: "Pairing comes from the makers' listings (the two are sold as a pair); the owner has not described the cable between them."}
 
   # --- MIDI: RD-9 MIDI OUT -> MIDI Thru5 -> five outputs. Confirmed by the owner 2026-09-20 ("yes, exactly that"). Ports not named.
-  #     The owner can change out any of the five outputs, and the K2 and B1 share one slot. ---
+  #     The owner can change out any of the five outputs, and the B1 shared one slot with the Behringer K2 until the K2 was sold (2026-12-27). ---
   # MIDI chain revised by the owner 2026-09-23: RD-9 -> Digitakt -> Thru5, Analog Four moved to the Digitakt's THRU,
   # freed Thru5 output feeds the UMC1820's MIDI IN (to Logic over the existing USB link). Replaces the 2026-09-20
   # RD-9 -> Thru5 fan-out, in which the Digitakt and Analog Four were on Thru5 outputs.
@@ -117,10 +119,10 @@ links:
   - {setup: main-studio, from: midi-thru5, to: emu-proteus-mps, to_port: "MIDI IN", medium: midi, status: confirmed, confirmed: 2026-10-10, swappable: true,
      note: "Takes the Korg M1's Thru5 output (and, by the swap rule, the M1's interface input). The Proteus's own MIDI IN/OUT are recorded on the UMC404HD in the umc404hd-rig setup; it is one cable set or the other."}
   - {setup: main-studio, from: midi-thru5, to: dreadbox-typhon, medium: midi, status: confirmed, confirmed: 2026-09-20, swappable: true}
-  - {setup: main-studio, from: midi-thru5, to: behringer-k2, medium: midi, status: confirmed, confirmed: 2026-09-20, swappable: true,
-     note: "Shares one Thru5 output with the Donner B1: one or the other."}
   - {setup: main-studio, from: midi-thru5, to: donner-b1, medium: midi, status: confirmed, confirmed: 2026-09-20, swappable: true,
-     note: "Shares one Thru5 output with the Behringer K2: one or the other."}
+     note: "Has its Thru5 output to itself since the Behringer K2, which shared it, was sold (2026-12-27)."}
+  - {setup: main-studio, from: midi-thru5, to: korg-microkorg, to_port: "MIDI IN", medium: midi, status: unconfirmed, swappable: true,
+     note: "Proposed by the l-desk layout (2026-12-27): the free fifth Thru5 output, so the microKORG stays wired. One cable set or the other: its MIDI is recorded on the U2MIDI Pro in workstation-midi. Confirm once plugged in."}
   - {setup: main-studio, from: midi-thru5, to: behringer-umc1820, to_port: "MIDI IN", medium: midi, status: confirmed, confirmed: 2026-09-23,
      note: "Owner 2026-09-23: reaches Logic Pro on the Mac Mini over the UMC1820's existing USB link. One Thru5 output is still free."}
 
@@ -137,10 +139,10 @@ open_statements:
   - {setup: main-studio, confirmed: 2026-09-23, statement: "The Mac receives MIDI through the UMC1820 MIDI IN (fed by a Thru5 output, i.e. the Digitakt's MIDI OUT stream). Nothing sends MIDI from the Mac to the gear. Replaces the 2026-09-20 statement 'Nothing sends MIDI back to the Mac.'"}
   - {setup: main-studio, confirmed: 2026-09-20, statement: "Default UMC1820 inputs: 1 RD-9, 2 open, 3/4 Analog Four, 5/6 Eurorack, 7/8 Digitakt. Everything runs straight into the interface; main outs are used on everything, with TS or TRS cables as needed."}
   - {setup: main-studio, confirmed: 2026-10-10, statement: "The E-mu Proteus MPS is swapped in for the Korg M1 for now (owner). The M1 is out of the chain until it is swapped back."}
-  - {setup: main-studio, confirmed: 2026-09-20, statement: "Gear not in that default list (for example the Korg M1, Dreadbox Typhon, Behringer K2, Donner B1) is swapped in and out as needed. Where its audio goes when in use is not yet stated."}
+  - {setup: main-studio, confirmed: 2026-09-20, statement: "Gear not in that default list (for example the Korg M1, Dreadbox Typhon, Donner B1) is swapped in and out as needed. Where its audio goes when in use is not yet stated."}
   - {setup: main-studio, confirmed: 2026-09-23, statement: "Swap rule: gear swapped in takes the UMC1820 input(s) of the gear it replaces. MIDI does not follow the slot: each instrument keeps its own home channel (midi_channels.yaml), and the trigger source is re-pointed instead."}
   - {setup: main-studio, confirmed: 2026-09-20, statement: "The Analog Four's CV OUTPUTS A-D are sometimes used as CV tracks into the Eurorack. Which module inputs is not yet stated."}
-  - {setup: main-studio, confirmed: 2026-09-20, statement: "CV / gate / trig sources into the Eurorack: Analog Four MKII, Korg SQ-64, Arturia KeyStep (original), and the Behringer K2 (any of its outs). Each goes into 'various module inputs'; which module inputs is not yet stated."}
+  - {setup: main-studio, confirmed: 2026-09-20, statement: "CV / gate / trig sources into the Eurorack: Analog Four MKII, Korg SQ-64, and Arturia KeyStep (original). (The Behringer K2 was a fourth until it was sold, 2026-12-27.) Each goes into 'various module inputs'; which module inputs is not yet stated."}
 
 cases:
   - {setup: main-studio, id: cre8audio-niftycase, rows: [{format: 3U, hp: 84}], supply: cre8audio-niftycase, mounted: [],

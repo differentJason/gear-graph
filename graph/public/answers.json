@@ -1,6 +1,6 @@
 {
  "generated_by": "tools/query_graph.py",
- "graph_sha256": "757bbbeb6341356e3fb792d90087c577f0ceafb7ce397cb5118bf757e911ad32",
+ "graph_sha256": "4c8c84f67228bba73a4277b0f301b1a5c3421784c9aef1256e333f4f714b5ebb",
  "answers": [
   {
    "id": "q1",
@@ -18,7 +18,7 @@
    "id": "q2",
    "question": "Which devices receive clock or MIDI from the RD-9, directly or through other devices?",
    "answer": [
-    "12 devices",
+    "11 devices",
     "directly: Arturia KeyStep, Behringer FCB1010, Jake's Custom Shop Clock and Musical Divider, Korg SQ-64",
     "through one other device: Elektron Digitakt Mk1"
    ],
@@ -67,12 +67,12 @@
    "id": "q6",
    "question": "Which items have no recorded connection, by category?",
    "answer": [
-    "35 items have no confirmed connection, placement or supply link",
+    "33 items have no confirmed connection, placement or supply link",
     "amp: 3",
     "bass: 1",
     "controller: 2",
     "di-preamp: 2",
-    "drum-machine: 2",
+    "drum-machine: 1",
     "eurorack-module: 6",
     "groovebox: 1",
     "guitar: 1",
@@ -86,7 +86,7 @@
     "pedal-utility: 1",
     "pedal-wah: 1",
     "software: 2",
-    "synth: 2"
+    "synth: 1"
    ],
    "checks": {
     "cross": "pass"
@@ -110,11 +110,11 @@
    "question": "Which concepts do different manufacturers name differently in their manuals?",
    "answer": [
     "27 concepts are named differently by different manufacturers",
-    "envelope: 'EG' (Dreadbox, Korg); 'envelope' (After Later Audio, Akai Professional, Antumbra, Arturia, Behringer, Cosmotronic, Donner, E-mu Systems, EarthQuaker Devices, Elektron, Intellijel, Moth Hunter Mods, Roland, Tiptop Audio, maker not recorded); 'envelope = envelope generator (tie)' (Cre8audio); 'envelope generator' (Sonicware)",
-    "high-pass: 'HPF' (Behringer, Electro-Harmonix, Korg, Sonicware); 'high-pass' (After Later Audio, Dreadbox, Roland); 'high-pass = highpass (tie)' (Tiptop Audio); 'highpass' (Elektron)",
-    "control-change: 'CC' (Akai Professional, Antumbra, Arturia, Cre8audio, Dreadbox, Elektron, Korg, Roland); 'control change' (Behringer, Electro-Harmonix, Sonicware)",
-    "waveform: 'wave' (Akai Professional, Cre8audio, Donner, Dreadbox, E-mu Systems, EarthQuaker Devices, Electro-Harmonix, Intellijel, Roland, Sonicware, Synthrotek, Tiptop Audio); 'wave = waveform (tie)' (Jake's Custom Shop, Korg); 'waveform' (After Later Audio, Antumbra, Behringer, Elektron, maker not recorded)",
-    "audio-in: 'audio in' (Behringer, Korg); 'audio input' (After Later Audio, Antumbra, Cosmotronic, Cre8audio, Dreadbox, Elektron, Erica Synths, Intellijel, Tiptop Audio, Yamaha); 'line in' (E-mu Systems, Sonicware)"
+    "envelope: 'EG' (Dreadbox, Korg); 'envelope' (After Later Audio, Akai Professional, Antumbra, Arturia, Behringer, Cosmotronic, Donner, E-mu Systems, EarthQuaker Devices, Elektron, Intellijel, Moth Hunter Mods, Roland, Tiptop Audio, maker not recorded); 'envelope = envelope generator (tie)' (Cre8audio)",
+    "high-pass: 'HPF' (Behringer, Electro-Harmonix, Korg); 'high-pass' (After Later Audio, Dreadbox, Roland); 'high-pass = highpass (tie)' (Tiptop Audio); 'highpass' (Elektron)",
+    "control-change: 'CC' (Akai Professional, Antumbra, Arturia, Cre8audio, Dreadbox, Elektron, Korg); 'control change' (Behringer, Electro-Harmonix, Roland)",
+    "waveform: 'wave' (Akai Professional, Behringer, Cre8audio, Donner, Dreadbox, E-mu Systems, EarthQuaker Devices, Electro-Harmonix, Intellijel, Roland, Synthrotek, Tiptop Audio); 'wave = waveform (tie)' (Jake's Custom Shop, Korg); 'waveform' (After Later Audio, Antumbra, Elektron, maker not recorded)",
+    "audio-in: 'audio in' (Behringer, Korg); 'audio input' (After Later Audio, Antumbra, Cosmotronic, Cre8audio, Dreadbox, Elektron, Erica Synths, Intellijel, Tiptop Audio, Yamaha); 'line in' (E-mu Systems)"
    ],
    "checks": {
     "cross": "pass"
@@ -128,7 +128,6 @@
     "After Later Audio Pixie: envelope",
     "Akai Rhythm Wolf: envelope",
     "Akai Timbre Wolf: envelope",
-    "Behringer K2: envelope, lfo",
     "Behringer RD-9 Rhythm Designer: envelope, lfo",
     "Cre8audio Mr. PhilTer: envelope",
     "Donner Essential B1: envelope",
@@ -140,7 +139,6 @@
     "Korg M1 (1993): envelope, lfo",
     "Korg microKORG: adsr, envelope, lfo",
     "Roland MC-303: envelope, lfo",
-    "Sonicware Liven Texture Lab: envelope, lfo",
     "Tiptop Audio Forbidden Planet filter: envelope, lfo",
     "counted through the hierarchy (narrower kinds): adsr"
    ],
@@ -176,10 +174,10 @@
    "id": "q12",
    "question": "Which knowledge-base datasets does the Patchbay read, and how many knowledge-graph vertices does each one define or describe?",
    "answer": [
-    "connections.yaml: 47 knowledge-graph vertices",
-    "inventory.yaml: 82 knowledge-graph vertices",
-    "midi_channels.yaml: 14 knowledge-graph vertices",
-    "tools/image_manifest.yaml: 82 knowledge-graph vertices"
+    "connections.yaml: 46 knowledge-graph vertices",
+    "inventory.yaml: 79 knowledge-graph vertices",
+    "midi_channels.yaml: 11 knowledge-graph vertices",
+    "tools/image_manifest.yaml: 79 knowledge-graph vertices"
    ],
    "checks": {
     "cross": "pass"
@@ -190,10 +188,10 @@
    "id": "q13",
    "question": "Where is clock and sync covered: how many manuals, which sections of each app's docs, and which code?",
    "answer": [
-    "33 manuals",
+    "30 manuals",
     "Documentation site docs: Choices the owner made that changed the outcome",
     "Patchbay docs: Eurorack, Patching cables, Session file format, Using it",
-    "code: patchbay/tools/extract_ports.py, patchbay/web/app.js, tools/build_public.py, tools/viz_graph.py"
+    "code: patchbay/tools/extract_ports.py, patchbay/web/app.js, tools/build_public.py, tools/plan_layout.py, tools/viz_graph.py"
    ],
    "checks": {
     "cross": "pass"
@@ -204,11 +202,11 @@
    "id": "q14",
    "question": "Which words do the manufacturers use for clock and sync, and which words do our apps use?",
    "answer": [
-    "'clock': After Later Audio, Akai Professional, Antumbra, Arturia, Behringer, Cosmotronic, Cre8audio, Donner, Dreadbox, E-mu Systems, Electro-Harmonix, Elektron, Intellijel, Jake's Custom Shop, Korg, Roland, Sonicware, Tiptop Audio, Yamaha",
+    "'clock': After Later Audio, Akai Professional, Antumbra, Arturia, Behringer, Cosmotronic, Cre8audio, Donner, Dreadbox, E-mu Systems, Electro-Harmonix, Elektron, Intellijel, Jake's Custom Shop, Korg, Roland, Tiptop Audio, Yamaha",
     "'clock pulse': Arturia, Electro-Harmonix, Korg",
     "'din sync': Arturia, Elektron",
-    "'midi clock': Akai Professional, Arturia, Behringer, Cre8audio, Dreadbox, E-mu Systems, Electro-Harmonix, Elektron, Korg, Roland, Sonicware",
-    "'sync': After Later Audio, Akai Professional, Arturia, Behringer, Cre8audio, Donner, Dreadbox, Electro-Harmonix, Elektron, Korg, Roland, Sonicware",
+    "'midi clock': Akai Professional, Arturia, Behringer, Cre8audio, Dreadbox, E-mu Systems, Electro-Harmonix, Elektron, Korg, Roland",
+    "'sync': After Later Audio, Akai Professional, Arturia, Behringer, Cre8audio, Donner, Dreadbox, Electro-Harmonix, Elektron, Korg, Roland",
     "the apps say 'clock' (Documentation site, Knowledge-base build tools, Patchbay)",
     "the apps say 'din sync' (Patchbay)",
     "the apps say 'sync' (Patchbay)"

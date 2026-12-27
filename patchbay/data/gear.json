@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-04T19:14:33",
- "kb_commit": "9f6292b-dirty",
+ "generated": "2026-12-27T12:37:08",
+ "kb_commit": "0cd3cb5-dirty",
  "media": [
   "audio",
   "midi",
@@ -59,7 +59,7 @@
    "group": "Interface, monitoring & computer",
    "in_use": true,
    "role": "",
-   "note": "Runs Bitwig Studio Producer.",
+   "note": "A 14-inch laptop. Runs Bitwig Studio Producer.",
    "icon": "icons/linux-workstation.svg",
    "icon_kind": "drawn",
    "specs": {},
@@ -258,6 +258,13 @@
    "ports": [
     {
      "name": "Input 1",
+     "dir": "in",
+     "evidence": "connections.yaml (owner-stated)",
+     "medium": "audio",
+     "source": "connections"
+    },
+    {
+     "name": "Input 2",
      "dir": "in",
      "evidence": "connections.yaml (owner-stated)",
      "medium": "audio",
@@ -1063,7 +1070,7 @@
    "midi": {
     "in": 4,
     "out": 4,
-    "note": "Hold STEP 4 at power-on (sets in and out together, per manual). Own channel, so swapping K2 -> B1 means pointing the Digitakt track at 4. Clock: hold D#2 at power-on for DIN, or leave Automatic."
+    "note": "Hold STEP 4 at power-on (sets in and out together, per manual). Own channel, so the Digitakt track that plays it points at 4. Clock: hold D#2 at power-on for DIN, or leave Automatic."
    },
    "ports": [
     {
@@ -1153,7 +1160,7 @@
     "in": 14,
     "out": 14,
     "role": "MIDI CONFIG > CHANNELS > AUTO CHANNEL",
-    "note": "Middle of the chain: CLOCK + TRANSPORT RECEIVE on AND SEND on. PORT CONFIG: INPUT FROM = MIDI, OUTPUT TO = MIDI, OUT PORT FUNCTIONALITY = MIDI. Audio track channels: none on 10 (OFF if unused). MIDI tracks send on the home channel of whatever they play (1 K2, 2 Typhon, 3 M1, 4 B1, 12 Proteus, ...). Since 2026-10-10 (owner accepted, see controller_maps.yaml): SYNC > PRG CH RECEIVE on; CHANNELS > PROGRAM CHG IN CH = 15 (FCB1010 pattern select, shared with the A4). Leave PRG CH SEND off: its OUT feeds the Thru5 synths, not the A4."
+    "note": "Middle of the chain: CLOCK + TRANSPORT RECEIVE on AND SEND on. PORT CONFIG: INPUT FROM = MIDI, OUTPUT TO = MIDI, OUT PORT FUNCTIONALITY = MIDI. Audio track channels: none on 10 (OFF if unused). MIDI tracks send on the home channel of whatever they play (2 Typhon, 3 M1, 4 B1, 12 Proteus, ...). Since 2026-10-10 (owner accepted, see controller_maps.yaml): SYNC > PRG CH RECEIVE on; CHANNELS > PROGRAM CHG IN CH = 15 (FCB1010 pattern select, shared with the A4). Leave PRG CH SEND off: its OUT feeds the Thru5 synths, not the A4."
    },
    "ports": [
     {
@@ -1748,53 +1755,6 @@
    ]
   },
   {
-   "id": "sonicware-liven-texture-lab",
-   "name": "Sonicware Liven Texture Lab",
-   "manufacturer": "Sonicware",
-   "model": "Liven Texture Lab",
-   "category": "synth",
-   "group": "Synths & drum machines",
-   "in_use": true,
-   "role": "",
-   "note": "",
-   "icon": "icons/sonicware-liven-texture-lab.svg",
-   "icon_kind": "drawn",
-   "specs": {},
-   "placement": null,
-   "hp": null,
-   "format": "3U",
-   "panel": null,
-   "supply_load": null,
-   "midi": {
-    "in": 9,
-    "out": 9,
-    "note": "RX.CH = 9 and TX.CH = 9 in the MIDI settings (manual: ALL / CH.01-16 / NONE)."
-   },
-   "ports": [
-    {
-     "name": "Audio Out",
-     "dir": "out",
-     "medium": "audio",
-     "source": "default",
-     "evidence": "default for category 'synth' (not found in the manual)"
-    },
-    {
-     "name": "MIDI In",
-     "dir": "in",
-     "medium": "midi",
-     "source": "default",
-     "evidence": "default for category 'synth' (not found in the manual)"
-    },
-    {
-     "name": "MIDI Out",
-     "dir": "out",
-     "medium": "midi",
-     "source": "default",
-     "evidence": "default for category 'synth' (not found in the manual)"
-    }
-   ]
-  },
-  {
    "id": "emu-proteus-mps",
    "name": "E-mu Proteus MPS",
    "manufacturer": "E-mu Systems",
@@ -1943,59 +1903,6 @@
      "name": "MIDI In",
      "dir": "in",
      "medium": "midi",
-     "source": "default",
-     "evidence": "default for category 'synth' (not found in the manual)"
-    },
-    {
-     "name": "MIDI Out",
-     "dir": "out",
-     "medium": "midi",
-     "source": "default",
-     "evidence": "default for category 'synth' (not found in the manual)"
-    }
-   ]
-  },
-  {
-   "id": "behringer-k2",
-   "name": "Behringer K2",
-   "manufacturer": "Behringer",
-   "model": "K2",
-   "category": "synth",
-   "group": "Synths & drum machines",
-   "in_use": true,
-   "role": "",
-   "note": "Added 2026-09-20 from the owner's routing answers; name as given, not verified. Swaps with the Donner B1 in the MIDI chain.",
-   "icon": "icons/behringer-k2.svg",
-   "icon_kind": "drawn",
-   "specs": {},
-   "placement": null,
-   "hp": null,
-   "format": "3U",
-   "panel": null,
-   "supply_load": null,
-   "midi": {
-    "in": 1,
-    "note": "Rear-panel MIDI channel switches. MIDI IN/THRU only, no MIDI OUT, so no out channel. Played by a Digitakt MIDI track set to 1."
-   },
-   "ports": [
-    {
-     "name": "MIDI IN",
-     "dir": "in",
-     "evidence": "behringer-k2-quick-start/12-midi-in-section.md (bold jack label; manual text is not copied)",
-     "medium": "midi",
-     "source": "manual"
-    },
-    {
-     "name": "SIGNAL IN",
-     "dir": "in",
-     "evidence": "behringer-k2-quick-start/17-patchbay-3-5-mm-ts-connections.md (bold jack label; manual text is not copied)",
-     "medium": "audio",
-     "source": "manual"
-    },
-    {
-     "name": "Audio Out",
-     "dir": "out",
-     "medium": "audio",
      "source": "default",
      "evidence": "default for category 'synth' (not found in the manual)"
     },
@@ -2338,67 +2245,6 @@
    ]
   },
   {
-   "id": "roland-tr-505",
-   "name": "Roland TR-505",
-   "manufacturer": "Roland",
-   "model": "TR-505",
-   "category": "drum-machine",
-   "group": "Synths & drum machines",
-   "in_use": true,
-   "role": "",
-   "note": "",
-   "icon": "icons/roland-tr-505.svg",
-   "icon_kind": "drawn",
-   "specs": {},
-   "placement": null,
-   "hp": null,
-   "format": "3U",
-   "panel": null,
-   "supply_load": null,
-   "midi": {
-    "in": 11,
-    "out": 11,
-    "note": "Verified in the OCR'd owner's manual 2026-09-23: in the MIDI function, set OMNI OFF (Down key) and the receive channel with Up/Down (1-16). The TRANSMIT channel is per drum voice (factory: 10 for every voice) -- set each voice to 11, otherwise it transmits on the RD-9's channel 10. Drum voice key numbers (25-99) are set there too."
-   },
-   "ports": [
-    {
-     "name": "Main Out",
-     "dir": "out",
-     "medium": "audio",
-     "source": "default",
-     "evidence": "default for category 'drum-machine' (not found in the manual)"
-    },
-    {
-     "name": "MIDI In",
-     "dir": "in",
-     "medium": "midi",
-     "source": "default",
-     "evidence": "default for category 'drum-machine' (not found in the manual)"
-    },
-    {
-     "name": "MIDI Out",
-     "dir": "out",
-     "medium": "midi",
-     "source": "default",
-     "evidence": "default for category 'drum-machine' (not found in the manual)"
-    },
-    {
-     "name": "Sync In",
-     "dir": "in",
-     "medium": "clock",
-     "source": "default",
-     "evidence": "default for category 'drum-machine' (not found in the manual)"
-    },
-    {
-     "name": "Sync Out",
-     "dir": "out",
-     "medium": "clock",
-     "source": "default",
-     "evidence": "default for category 'drum-machine' (not found in the manual)"
-    }
-   ]
-  },
-  {
    "id": "akai-rhythm-wolf",
    "name": "Akai Rhythm Wolf",
    "manufacturer": "Akai Professional",
@@ -2418,7 +2264,7 @@
    "supply_load": null,
    "midi": {
     "role": "fixed: drum voices on ch 10, bass synth on ch 1",
-    "note": "No settable channel. Akai's official MIDI implementation page (Akai Japan, dated 2014-12-24; archived copy at https://web.archive.org/web/20170729082239/http://www.akai-pro.jp:80/rhythm-wolf/data/midi.php, saved as sources/akai-rhythm-wolf-midi-implementation.pdf) lists fixed channels: KICK 36, SNARE 38, PERC 40, HH OPEN 42, HH CLOSE 44 on ch 10; BASS SYNTH note 36 on ch 1; velocities 0/42/84/127. So it CANNOT take home channel 15 (released). Its drums collide with the RD-9 (10) and its bass with the K2 (1): give it its own MIDI line, never the RD-9/Digitakt/Thru5 chain."
+    "note": "No settable channel. Akai's official MIDI implementation page (Akai Japan, dated 2014-12-24; archived copy at https://web.archive.org/web/20170729082239/http://www.akai-pro.jp:80/rhythm-wolf/data/midi.php, saved as sources/akai-rhythm-wolf-midi-implementation.pdf) lists fixed channels: KICK 36, SNARE 38, PERC 40, HH OPEN 42, HH CLOSE 44 on ch 10; BASS SYNTH note 36 on ch 1; velocities 0/42/84/127. So it CANNOT take home channel 15 (released). Its drums collide with the RD-9 (10) and its bass is on 1 (free since the K2 was sold, 2026-12-27): give it its own MIDI line, never the RD-9/Digitakt/Thru5 chain."
    },
    "ports": [
     {
@@ -6623,13 +6469,6 @@
      "settings": {}
     },
     {
-     "uid": "n-behringer-k2",
-     "device": "behringer-k2",
-     "x": 1260,
-     "y": 40,
-     "settings": {}
-    },
-    {
      "uid": "n-behringer-rd-9",
      "device": "behringer-rd-9",
      "x": 60,
@@ -6640,21 +6479,21 @@
      "uid": "n-behringer-umc1820",
      "device": "behringer-umc1820",
      "x": 1260,
-     "y": 270,
+     "y": 40,
      "settings": {}
     },
     {
      "uid": "n-donner-b1",
      "device": "donner-b1",
      "x": 1260,
-     "y": 500,
+     "y": 270,
      "settings": {}
     },
     {
      "uid": "n-dreadbox-typhon",
      "device": "dreadbox-typhon",
      "x": 1260,
-     "y": 730,
+     "y": 500,
      "settings": {}
     },
     {
@@ -6674,6 +6513,13 @@
     {
      "uid": "n-emu-proteus-mps",
      "device": "emu-proteus-mps",
+     "x": 1260,
+     "y": 730,
+     "settings": {}
+    },
+    {
+     "uid": "n-korg-microkorg",
+     "device": "korg-microkorg",
      "x": 1260,
      "y": 960,
      "settings": {}
@@ -6943,12 +6789,12 @@
       "port": "MIDI Out 3"
      },
      "to": {
-      "uid": "n-behringer-k2",
+      "uid": "n-donner-b1",
       "port": "MIDI IN"
      },
      "medium": "midi",
      "settings": {
-      "notes": "Shares one Thru5 output with the Donner B1: one or the other."
+      "notes": "Has its Thru5 output to itself since the Behringer K2, which shared it, was sold (2026-12-27)."
      }
     },
     {
@@ -6957,12 +6803,12 @@
       "port": "MIDI Out 4"
      },
      "to": {
-      "uid": "n-donner-b1",
+      "uid": "n-korg-microkorg",
       "port": "MIDI IN"
      },
      "medium": "midi",
      "settings": {
-      "notes": "Shares one Thru5 output with the Behringer K2: one or the other."
+      "notes": "UNCONFIRMED in gear-kb. Proposed by the l-desk layout (2026-12-27): the free fifth Thru5 output, so the microKORG stays wired. One cable set or the other: its MIDI is recorded on the U2MIDI Pro in workstation-midi. Confirm once plugged in."
      }
     },
     {
@@ -7145,24 +6991,13 @@
   {
    "from": "midi-thru5",
    "from_port": "MIDI Out 3",
-   "to": "behringer-k2",
-   "to_port": "MIDI IN",
-   "medium": "midi",
-   "bidirectional": false,
-   "confirmed": true,
-   "swappable": true,
-   "note": "Shares one Thru5 output with the Donner B1: one or the other."
-  },
-  {
-   "from": "midi-thru5",
-   "from_port": "MIDI Out 4",
    "to": "donner-b1",
    "to_port": "MIDI IN",
    "medium": "midi",
    "bidirectional": false,
    "confirmed": true,
    "swappable": true,
-   "note": "Shares one Thru5 output with the Behringer K2: one or the other."
+   "note": "Has its Thru5 output to itself since the Behringer K2, which shared it, was sold (2026-12-27)."
   },
   {
    "from": "midi-thru5",
@@ -7332,9 +7167,9 @@
   "The Mac receives MIDI through the UMC1820 MIDI IN (fed by a Thru5 output, i.e. the Digitakt's MIDI OUT stream). Nothing sends MIDI from the Mac to the gear. Replaces the 2026-09-20 statement 'Nothing sends MIDI back to the Mac.'",
   "Default UMC1820 inputs: 1 RD-9, 2 open, 3/4 Analog Four, 5/6 Eurorack, 7/8 Digitakt. Everything runs straight into the interface; main outs are used on everything, with TS or TRS cables as needed.",
   "The E-mu Proteus MPS is swapped in for the Korg M1 for now (owner). The M1 is out of the chain until it is swapped back.",
-  "Gear not in that default list (for example the Korg M1, Dreadbox Typhon, Behringer K2, Donner B1) is swapped in and out as needed. Where its audio goes when in use is not yet stated.",
+  "Gear not in that default list (for example the Korg M1, Dreadbox Typhon, Donner B1) is swapped in and out as needed. Where its audio goes when in use is not yet stated.",
   "Swap rule: gear swapped in takes the UMC1820 input(s) of the gear it replaces. MIDI does not follow the slot: each instrument keeps its own home channel (midi_channels.yaml), and the trigger source is re-pointed instead.",
   "The Analog Four's CV OUTPUTS A-D are sometimes used as CV tracks into the Eurorack. Which module inputs is not yet stated.",
-  "CV / gate / trig sources into the Eurorack: Analog Four MKII, Korg SQ-64, Arturia KeyStep (original), and the Behringer K2 (any of its outs). Each goes into 'various module inputs'; which module inputs is not yet stated."
+  "CV / gate / trig sources into the Eurorack: Analog Four MKII, Korg SQ-64, and Arturia KeyStep (original). (The Behringer K2 was a fourth until it was sold, 2026-12-27.) Each goes into 'various module inputs'; which module inputs is not yet stated."
  ]
 }

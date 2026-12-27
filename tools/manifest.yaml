@@ -415,22 +415,6 @@ manuals:
     split_level: 2
     applies_to: "Korg SQ-64, English section of the multilingual (EN/FR/DE/ES/JP) owner's manual."
 
-  - id: sonicware-liven-texture-lab-manual
-    device: sonicware-liven-texture-lab
-    manufacturer: Sonicware
-    model: Liven Texture Lab
-    title: Liven Texture Lab User's Manual
-    doc_type: user-manual
-    doc_version: "LVN-050-UM-01-EN"
-    language: en
-    pdf: sources/sonicware-liven-texture-lab.pdf
-    source_url: https://www.sonicware.co.jp/DL/LIVEN_TextureLab/DOC/TextureLab_manual_en.pdf
-    retrieved: 2026-09-23
-    pages: [1, 81]
-    split: headings
-    heading_pattern: '^#{1,6}\s+[A-Z]'
-    applies_to: "Sonicware Liven Texture Lab."
-
   - id: dreadbox-typhon-manual
     device: dreadbox-typhon
     manufacturer: Dreadbox
@@ -446,33 +430,6 @@ manuals:
     split: outline
     split_level: 2
     applies_to: "Dreadbox Typhon."
-
-  - id: behringer-k2-quick-start
-    device: behringer-k2
-    manufacturer: Behringer
-    model: K-2
-    title: K-2 Quick Start Guide
-    doc_type: quick-start
-    doc_version: "dated 2019-05-24"
-    language: en
-    pdf: sources/behringer-k2.pdf
-    source_url: https://www.analoguehaven.com/behringer/k-2/quickstart.pdf
-    source_note: "Dealer-hosted mirror (Analogue Haven), not first-party -- the official mediadl.musictribe.com host is dead. Content dated 2019, predating the 2023 K-2 MK II release, confirming this is the original K-2, not the MK II. Behringer publishes only a Quick Start for this product; no full manual exists."
-    retrieved: 2026-09-23
-    page_spec:                    # English-only pages of a heavily language-interleaved booklet (EN/ES/FR/DE/PT repeat per step);
-                                   # excludes p2 (legal boilerplate mixing EN captions with ES "Atención" headers) and p23 (mixed-language registration/warranty tail)
-      - {page: 1}
-      - {page: 6}
-      - {page: 7}
-      - {page: 8}
-      - {page: 9}
-      - {page: 16}
-      - {page: 21}
-      - {page: 22}
-    split: headings
-    heading_pattern: '^#{1,6}\s+'
-    applies_to: "Behringer K-2 (the original, not the 2023 K-2 MK II)."
-
 
   - id: behringer-cm1a-quick-start
     device: behringer-cm1a-midi-to-cv
@@ -1016,25 +973,6 @@ manuals:
     split: headings
     figure_text: all              # OCR'd scan: keep table lines (see convert_manual.figure_text)
     applies_to: "Roland MC-303 Groovebox. Scanned original manual; text is OCR, so expect recognition errors. Word coverage is about 80-94%: the losses are in the index, contents and dense lists/tables (tone, pattern and parameter lists), not the instruction text."
-    heading_pattern: '^#{1,6}\s+(?=[^\n]*[A-Za-z]{5,})'   # OCR: skip junk headings with no real word
-  - id: roland-tr-505-manual
-    device: roland-tr-505
-    manufacturer: Roland
-    model: TR-505
-    title: TR-505 Owner's Manual
-    doc_type: user-manual
-    doc_version: original TR-505 owner's manual (scan)
-    language: en
-    pdf: sources/roland-tr-505.ocr.pdf
-    source_url: https://static.roland.com/assets/media/pdf/TR-505_OM.pdf
-    source_note: Official scan (sources/roland-tr-505.pdf, sha256 831520f694ee520c..., identical to the file at source_url, verified 2026-09-23); OCR'd locally with ocrmypdf 2026-09-23. OCR text, not the maker's text layer.
-    retrieved: '2026-09-23'
-    pages:
-    - 1
-    - 72
-    split: headings
-    figure_text: all              # OCR'd scan: keep table lines (see convert_manual.figure_text)
-    applies_to: "Roland TR-505 Rhythm Composer. Scanned original manual; text is OCR, so expect recognition errors. Word coverage is about 80-94%: the losses are in the index, contents and dense lists/tables (tone, pattern and parameter lists), not the instruction text."
     heading_pattern: '^#{1,6}\s+(?=[^\n]*[A-Za-z]{5,})'   # OCR: skip junk headings with no real word
   - id: roland-kc-100-manual
     device: roland-kc-100
