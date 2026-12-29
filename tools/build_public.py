@@ -82,7 +82,7 @@ def layout_page():
         build.append(f"| {sid} | {sf['kind']} | {sf['length']:.0f} x {sf['depth']:.0f} | {tiers} | {'yes' if sf['knee_space'] else 'no'} |")
     pb = L["patchbay"]
     src = lambda t: "-" if not t else f"{viz_layout.short_name(next((p for p in L['items'] if p['id'] == t[0]), {'id': t[0], 'name': t[0]}))} {t[1]}"
-    pb_rows = "\n".join(f"| {c['col']} | {src(c['top'])} | {c['bottom'] or '-'} | {c['normal']} |" for c in pb["columns"])
+    pb_rows = "\n".join(f"| {c['col']} | {c.get("top_label") or src(c['top'])} | {c['bottom'] or '-'} | {c['normal']} |" for c in pb["columns"])
     from collections import Counter as C
     stock = C(c["stock_m"] for c in L["cables"])
     cable_rows = "\n".join(f"| {m} m | {n} |" for m, n in sorted(stock.items()))

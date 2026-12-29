@@ -1,6 +1,6 @@
 {
  "generated_by": "tools/query_graph.py",
- "graph_sha256": "4c8c84f67228bba73a4277b0f301b1a5c3421784c9aef1256e333f4f714b5ebb",
+ "graph_sha256": "46ddc9a00cde374acfa7edc3ff17768c0ef92e05ee82ceb199927cbd83b82aaa",
  "answers": [
   {
    "id": "q1",
@@ -67,7 +67,7 @@
    "id": "q6",
    "question": "Which items have no recorded connection, by category?",
    "answer": [
-    "33 items have no confirmed connection, placement or supply link",
+    "34 items have no confirmed connection, placement or supply link",
     "amp: 3",
     "bass: 1",
     "controller: 2",
@@ -78,6 +78,7 @@
     "guitar: 1",
     "headphones: 1",
     "monitors: 1",
+    "patchbay: 1",
     "pedal-distortion: 2",
     "pedal-eq: 1",
     "pedal-modulation: 2",
@@ -174,8 +175,8 @@
    "id": "q12",
    "question": "Which knowledge-base datasets does the Patchbay read, and how many knowledge-graph vertices does each one define or describe?",
    "answer": [
-    "connections.yaml: 46 knowledge-graph vertices",
-    "inventory.yaml: 79 knowledge-graph vertices",
+    "connections.yaml: 51 knowledge-graph vertices",
+    "inventory.yaml: 80 knowledge-graph vertices",
     "midi_channels.yaml: 11 knowledge-graph vertices",
     "tools/image_manifest.yaml: 79 knowledge-graph vertices"
    ],

@@ -25,7 +25,7 @@
 #                   # Only FIXED facts are recorded (case, supply, row). Patch cables between modules change every session and are not recorded.
 
 schema_version: 1
-updated: 2026-12-27
+updated: 2026-12-29
 
 setups:
   - {id: main-studio, name: Main studio, interface: behringer-umc1820, status: confirmed, confirmed: 2026-09-20,
@@ -36,6 +36,8 @@ setups:
      note: "Alternate routing of the main studio, stated by the owner 2026-11-10 for a Logic Pro template: the Digitakt's audio goes to the Mac over USB (Overbridge, all tracks), which frees UMC1820 Inputs 7/8. Only the audio/USB links the owner stated are recorded here; whether the MIDI, clock and Eurorack cables are the same as main-studio has not been stated."}
   - {id: workstation-midi, name: Workstation MIDI bench (U2MIDI Pro), interface: cme-u2midi-pro, status: confirmed, confirmed: 2026-12-04,
      note: "Started 2026-12-04 when the owner attached the new microKORG via the U2MIDI Pro for a SysEx backup. Where the microKORG's audio goes has not been stated."}
+  - {id: live-rig, name: "Live rig (Digitakt + Analog Four)", interface: elektron-analog-four, status: unconfirmed,
+     note: "Proposed 2026-12-29, not tried yet. There is no audio interface: the Analog Four is the last box before the PA."}
 
 links:
   # --- computer ---
@@ -77,6 +79,31 @@ links:
      status: confirmed, confirmed: 2026-12-04, note: "Owner, 2026-12-04: 'it goes into the M1's mixer channel' (it replaces the M1 for now). Ports and the channel number are still not stated."}
   - {setup: main-studio-overbridge, from: line-mixer-4ch, to: behringer-umc1820, to_port: "Input 5/6", medium: audio,
      status: confirmed, confirmed: 2026-11-10, note: "Logic tracks 5/6 'Keys L/R'. Mixer output port not stated."}
+
+  # --- pedal loops on the PX3000 patchbay (plan of 2026-12-29, not wired yet). The bay itself is described in layout.yaml
+  #     (patchbay_columns); only what is joined without a patch cable is a link here. The loop outputs are patched by hand. ---
+  - {setup: main-studio-overbridge, from: behringer-umc1820, from_port: "line output", to: proco-rat, to_port: "input", medium: audio, status: unconfirmed,
+     note: "DIRT loop, column 9 half-normal. Which line output is not chosen yet."}
+  - {setup: main-studio-overbridge, from: proco-rat, from_port: "output", to: sonicake-tonegroup-10-band-eq, to_port: "input", medium: audio, status: unconfirmed,
+     note: "DIRT loop."}
+  - {setup: main-studio-overbridge, from: behringer-umc1820, from_port: "line output", to: deadbeat-echolation-station, to_port: "input", medium: audio, status: unconfirmed,
+     note: "ECHO loop, column 10 half-normal."}
+  - {setup: main-studio-overbridge, from: deadbeat-echolation-station, from_port: "output", to: sonicake-levitate, to_port: "input", medium: audio, status: unconfirmed,
+     note: "ECHO loop, mono: the owner says both pedals are mono (2026-12-29)."}
+  - {setup: main-studio-overbridge, from: behringer-umc1820, from_port: "line output", to: electro-harmonix-modrex, to_port: "MONO/L Input, R Input", medium: audio, status: unconfirmed,
+     note: "MOD loop, columns 11-12 half-normal, stereo."}
+
+  # --- live rig (proposed 2026-12-29): two boxes and an echo loop, no computer, mixer or patchbay ---
+  - {setup: live-rig, from: elektron-analog-four, from_port: "TRACK 4", to: deadbeat-echolation-station, to_port: "input", medium: audio, status: unconfirmed,
+     note: "A mono (TS) cable. The track also stays in the main mix, so the pedals are set fully wet."}
+  - {setup: live-rig, from: deadbeat-echolation-station, from_port: "output", to: sonicake-levitate, to_port: "input", medium: audio, status: unconfirmed,
+     note: "The Levitate is optional."}
+  - {setup: live-rig, from: sonicake-levitate, from_port: "output", to: elektron-digitakt-mk1, to_port: "INPUT L", medium: audio, status: unconfirmed,
+     note: "Level and effect sends on the EXTERNAL MIXER page; sampling MON must be NO."}
+  - {setup: live-rig, from: elektron-digitakt-mk1, from_port: "OUTPUT L/R", to: elektron-analog-four, to_port: "AUDIO INPUT L/R", medium: audio, status: unconfirmed,
+     note: "Level, pan and effect sends on the FX track EXT IN page. The Analog Four MAIN OUT L/R then feeds the PA."}
+  - {setup: live-rig, from: elektron-digitakt-mk1, from_port: "MIDI OUT/SYNC A", to: elektron-analog-four, to_port: "MIDI IN", medium: midi, status: unconfirmed,
+     note: "The Digitakt is the clock."}
 
   # --- UMC404HD rig (2026-09-30): the owner, "I have it attached midi in and out thru the UMC404HD which is attached via USB currently" ---
   - {setup: umc404hd-rig, from: behringer-umc404hd, to: linux-workstation, medium: usb, bidirectional: true,

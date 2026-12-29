@@ -32,7 +32,7 @@
 # planned: things this layout needs that are not in the inventory yet (furniture-mounted gear, the patchbay).
 #          They are drawn and checked like everything else and listed on the shopping/build list.
 
-updated: 2026-12-27
+updated: 2026-12-29
 default_variant: l-desk
 
 planned:
@@ -42,8 +42,8 @@ planned:
   desk-rack-4u:  {name: "Desktop rack, 4U", form: rack, operated: hands, w: 53, d: 25, h: 18, status: allowance,
                   holds: [behringer-umc1820, patchbay-1], rack_units: 4,
                   note: "Generic 4U desktop rack (19 in) for the l-desk layout. Holds the UMC1820 and one patchbay, with 2U to spare. Check the outside width: 85 cm is free between the speakers, and the Typhon stands beside it."}
-  patchbay-1:    {name: "TRS patchbay A (48 point)", form: rack, operated: hands, w: 48.26, d: 10, h: 4.445, status: planned, rack_units: 1, in: desktop-rack,
-                  note: "24 columns x 2 rows of 1/4 in TRS, half-normalled. Columns 1-12 are normalled to the interface inputs."}
+  patchbay-1:    {name: "Behringer PX3000 patchbay (48 point)", form: rack, operated: hands, w: 48.26, d: 10, h: 4.445, status: planned, rack_units: 1, in: desktop-rack,
+                  note: "24 columns x 2 rows of 1/4 in TRS, each column switchable between normal, half-normal and thru. Ordered 2026-12-27 (inventory: behringer-px3000). Body size is the 1U rack standard and a guessed depth."}
   patchbay-2:    {name: "TRS patchbay B (48 point)", form: rack, operated: hands, w: 48.26, d: 10, h: 4.445, status: planned, rack_units: 1, in: desktop-rack,
                   note: "The remaining sources (top row) and spare inputs."}
   display:       {name: "Display (shared by both computers)", form: computer, operated: none, w: 82, d: 22, h: 45, status: allowance,
@@ -61,6 +61,27 @@ variants:
       behind them between the speakers, the Eurorack on the side desk, and the Proteus MPS on a wall mount just past it.
       Everything else is on one shelf unit to the left; the amps are along the back wall.
     setup: main-studio-overbridge
+    # Columns 1-8 come from this setup's links into the UMC1820 (connections.yaml). These are the rest of the bay (plan of
+    # 2026-12-29; nothing is wired yet). top = what comes out, bottom = what goes in: [item id, channel or port].
+    # mode: half-normal = top feeds bottom until something is plugged into the bottom front jack; thru = the two are separate.
+    # The line outs are any four of the UMC1820's eight, not its main outs.
+    patchbay_columns:
+      - {col: 9,  top: [behringer-umc1820, line out A], bottom: [proco-rat, in], bottom_label: DIRT in, mode: half-normal}
+      - {col: 10, top: [behringer-umc1820, line out B], bottom: [deadbeat-echolation-station, in], bottom_label: ECHO in, mode: half-normal}
+      - {col: 11, top: [behringer-umc1820, line out C], bottom: [electro-harmonix-modrex, in L], bottom_label: MOD in L, mode: half-normal}
+      - {col: 12, top: [behringer-umc1820, line out D], bottom: [electro-harmonix-modrex, in R], bottom_label: MOD in R, mode: half-normal}
+      - {col: 13, top: [sonicake-tonegroup-10-band-eq, out], top_label: DIRT out, bottom: [elektron-digitakt-mk1, in L], mode: thru}
+      - {col: 14, top: [sonicake-levitate, out], top_label: ECHO out, bottom: [elektron-digitakt-mk1, in R], mode: thru}
+      - {col: 15, top: [electro-harmonix-modrex, L], top_label: MOD out L, bottom: [elektron-analog-four, in L], mode: thru}
+      - {col: 16, top: [electro-harmonix-modrex, R], top_label: MOD out R, bottom: [elektron-analog-four, in R], mode: thru}
+      - {col: 17, top: [elektron-analog-four, track 3], mode: thru}
+      - {col: 18, top: [elektron-analog-four, track 4], mode: thru}
+      - {col: 19, top: [elektron-digitakt-mk1, L], mode: thru}
+      - {col: 20, top: [elektron-digitakt-mk1, R], mode: thru}
+      - {col: 21, top: [dreadbox-typhon, L], mode: thru}
+      - {col: 22, top: [dreadbox-typhon, R], mode: thru}
+      - {col: 23, top: [behringer-gdi21, out], top_label: Guitar DI, mode: thru}
+      - {col: 24, top_label: Guest, mode: thru}      # MC-303, Timbre Wolf, Rhythm Wolf or Combo Deluxe, whichever is in use
     stations: {home: [0, 0]}
     surfaces:
       keyboard-tray:

@@ -66,6 +66,7 @@ change. Commit the refreshed `graph/public/*.json` with the change that caused i
 .venv/bin/python tools/validate_layout.py            # every rule, every variant; exits 1 on any error
 .venv/bin/python tools/validate_layout.py --selftest # eleven planted defects must each be caught
 .venv/bin/python tools/layout_sheet.py out.html        # printable setup sheet of the default layout: plan, 3-D view, heights, cables, order
+.venv/bin/python tools/patch_guide.py out.html         # one page: patchbay label strips, patch recipes, live rig
 ```
 
 After changing `layout.yaml`, `physical.yaml`, `layout_rules.yaml`, `inventory.yaml` or `connections.yaml`, re-run

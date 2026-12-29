@@ -164,10 +164,11 @@ def rear_point(it, surfaces):
     return cx + dx * halfd, cy + dy * halfd, (it["z0"] + it["z1"]) / 2
 
 
-def patchbay_sheet(specs, placed_ids, conns, setup="main-studio", with_404=True, via_mixer=()):
+def patchbay_sheet(specs, placed_ids, conns, setup="main-studio", with_404=True, via_mixer=(), extra=None):
     """Columns 1-8 normalled to the UMC1820 inputs as the owner's default (connections.yaml), 9-12 to the UMC404HD
     (a proposal, when it shares the rack), then every other source on its own top-row jack. Gear in `via_mixer` reaches the
-    patchbay through the keys mixer, so it has no jack of its own."""
+    patchbay through the keys mixer, so it has no jack of its own.
+    `extra` (a variant's patchbay_columns) replaces everything after column 8 with columns chosen by hand."""
     module_case = {p["module"]: p["case"] for p in conns.get("placements", [])}
     default = {}                                       # input number -> (source id, channel label)
     for ln in conns["links"]:
@@ -191,6 +192,8 @@ def patchbay_sheet(specs, placed_ids, conns, setup="main-studio", with_404=True,
         cols.append({"col": n, "top": key, "bottom": f"UMC1820 in {n}", "normal": ("owner default" if src[2] == "confirmed" else "proposal") if src else "open (owner: input 2 is open)"})
         if key:
             used.add(key)
+    if extra is not None:
+        return fixed_columns(cols, extra, specs)
     for n in range(1, 5) if with_404 else ():
         key = proposal_404[n] if proposal_404[n] in sources else None
         cols.append({"col": 8 + n, "top": key, "bottom": f"UMC404HD in {n}", "normal": "proposal" if key else "open"})
@@ -204,6 +207,40 @@ def patchbay_sheet(specs, placed_ids, conns, setup="main-studio", with_404=True,
     bays = math.ceil(len(cols) / per_bay)
     return {"columns": cols, "source_channels": len(sources), "bays_needed": bays, "columns_per_bay": per_bay,
             "spare_columns": bays * per_bay - len(cols)}
+
+
+def fixed_columns(cols, extra, specs, per_bay=24):
+    """The interface columns plus a variant's own patchbay_columns, checked: known items, no column used twice."""
+    for c in cols:
+        c["mode"] = "half-normal"
+    for e in extra:
+        for side in ("top", "bottom"):
+            if e.get(side) and e[side][0] not in specs:
+                raise SystemExit(f"patchbay column {e['col']}: {side} {e[side][0]!r} is not a known item")
+        if e.get("mode") not in ("normal", "half-normal", "thru"):
+            raise SystemExit(f"patchbay column {e['col']}: mode {e.get('mode')!r}")
+        b = e.get("bottom")
+        cols.append({"col": e["col"], "top": tuple(e["top"]) if e.get("top") else None,
+                     "bottom": e.get("bottom_label") or (f"{specs[b[0]]['name']} {b[1]}" if b else None),
+                     "normal": "proposal" if e["mode"] != "thru" else "none: patch by hand", "mode": e["mode"],
+                     "top_label": e.get("top_label"), "bottom_label": e.get("bottom_label"), "bottom_item": b})
+    nums = [c["col"] for c in cols]
+    if nums != sorted(set(nums)):
+        raise SystemExit(f"patchbay columns are repeated or out of order: {nums}")
+    bays = math.ceil(nums[-1] / per_bay)
+    sources = [c for c in cols if c["top"] and c["top"][0] != "behringer-umc1820"]
+    return {"columns": cols, "source_channels": len(sources), "bays_needed": bays, "columns_per_bay": per_bay,
+            "spare_columns": bays * per_bay - len(cols)}
+
+
+def bay_links(columns, by_id):
+    """One entry per item and direction for the cables behind a hand-chosen bay. Units in the same rack are left out."""
+    n = {}
+    for c in columns:
+        for item, key in ((c["top"], lambda i: (i, "patchbay-1")), (c.get("bottom_item"), lambda i: ("patchbay-1", i))):
+            if item and item[0] in by_id and by_id[item[0]].get("held_by") is None:
+                n[key(item[0])] = n.get(key(item[0]), 0) + 1
+    return [{"from": a, "to": b, "medium": "audio", "recorded": False, "channels": k} for (a, b), k in n.items()]
 
 
 def midi_plan(specs, placed_ids, conns):
@@ -289,13 +326,20 @@ def plan_variant(vid, v, specs, inv, conns, body, rules):
         a, b = module_case.get(ln["from"], ln["from"]), module_case.get(ln["to"], ln["to"])
         if a in by_id and b in by_id and a != b:
             links.append({"from": a, "to": b, "medium": ln["medium"], "recorded": ln["status"] == "confirmed"})
+    placed_ids = [p["id"] for p in placed]
+    bay = patchbay_sheet(specs, placed_ids, conns, setup, held.get("behringer-umc404hd") is not None, via_mixer, v.get("patchbay_columns"))
+    own_columns = "patchbay_columns" in v
     for iid in list(by_id):
+        if own_columns and iid not in via_mixer:       # bay_links covers these
+            continue
         if (specs.get(iid, {}).get("audio_outs") or 0) > 0 and iid in by_id:
             links.append({"from": iid, "to": "line-mixer-4ch" if iid in via_mixer else "patchbay-1", "medium": "audio", "recorded": iid in via_mixer,
                           "channels": specs[iid]["audio_outs"]})
-    links.append({"from": "custom-reel-case", "to": "patchbay-1", "medium": "audio", "recorded": False, "channels": 2})
+    if own_columns:
+        links += bay_links(bay["columns"], by_id)
+    else:
+        links.append({"from": "custom-reel-case", "to": "patchbay-1", "medium": "audio", "recorded": False, "channels": 2})
     runs = cable_runs(by_id, surfaces, links, rules)
-    placed_ids = [p["id"] for p in placed]
     xs = [s["footprint"]["x0"] for s in surfaces.values()] + [mo["x0"] for mo in mons]
     xe = [s["footprint"]["x1"] for s in surfaces.values()] + [mo["x1"] for mo in mons]
     ys = [s["footprint"]["y0"] for s in surfaces.values()] + [mo["y0"] for mo in mons]
@@ -311,7 +355,7 @@ def plan_variant(vid, v, specs, inv, conns, body, rules):
                           "status": sp["status"], "planned": sp["planned"]})
     layout = {"id": vid, "name": v["name"], "stations": v.get("stations", {"home": [0, 0]}), "description": v.get("description", ""), "surfaces": surfaces, "items": items_out,
               "held": held, "monitors": mons, "room": room, "cables": runs,
-              "patchbay": patchbay_sheet(specs, placed_ids, conns, setup, held.get("behringer-umc404hd") is not None, via_mixer), "midi": midi_plan(specs, placed_ids, conns),
+              "patchbay": bay, "midi": midi_plan(specs, placed_ids, conns),
               "power": power_plan(specs, placed, held)}
     layout["checks"] = validate_layout.validate(layout, specs, body, rules, inv)
     return layout

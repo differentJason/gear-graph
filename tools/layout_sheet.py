@@ -42,6 +42,17 @@ def name(i, items):
     return NAMES.get(i) or short_name(items.get(i, {"id": i, "name": i}))
 
 
+
+def jack(c, side, items):
+    """What a patchbay jack is called on paper: its own label if it has one, else the item's short name and channel."""
+    if c.get(f"{side}_label"):
+        return c[f"{side}_label"]
+    j = c["top"] if side == "top" else c.get("bottom_item")
+    if j:
+        return f"{name(j[0], items)} {'' if j[1] == 'out' else j[1]}".strip()
+    return (c["bottom"] or "").replace(" in ", " input ") if side == "bottom" else ""
+
+
 def cls(p):
     return "foot" if p["operated"] == "feet" and p["priority"] else {1: "near", 2: "roll"}.get(p["priority"], "idle")
 
@@ -312,14 +323,14 @@ def main():
     cables = []
     for m in ("audio", "midi", "clock", "usb"):
         for c in (c for c in L["cables"] if c["medium"] == m):
-            pair = " (L+R pair)" if c.get("channels") == 2 else ""
+            pair = " (L+R pair)" if c.get("channels") == 2 else f" ({c['channels']} cables)" if (c.get("channels") or 1) > 2 else ""
             new = ' <span class="new">new</span>' if (c["from"], c["to"]) in {("donner-b1", "patchbay-1"), ("midi-thru5", "korg-microkorg")} else ""
             cables.append(f"<tr><td>{kind[m]}</td><td>{escape(name(c['from'], items))}</td><td>{escape(name(c['to'], items))}{new}</td><td>{c['stock_m'] * 3.281:.0f} ft{pair}</td></tr>")
     pb = []
     for c in L["patchbay"]["columns"]:
-        if c["top"]:
+        if c["top"] or c.get("top_label"):
             tag = ' <span class="new">new</span>' if c["normal"] == "proposal" else ""
-            pb.append(f"<tr><td>{c['col']}</td><td>{escape(name(c['top'][0], items))} {'' if c['top'][1] == 'out' else c['top'][1]}{tag}</td><td>{c['bottom'].replace(' in ', ' input ') if c['bottom'] else 'Patch when needed'}</td></tr>")
+            pb.append(f"<tr><td>{c['col']}</td><td>{escape(jack(c, "top", items))}{tag}</td><td>{escape(jack(c, "bottom", items)) or 'Empty'}</td><td>{c.get('mode', 'half-normal').capitalize()}</td></tr>")
     steps = "".join(f"<li><b>{a}</b>{b.format(room=room, kz=inch(items['emu-proteus-mps']['z0']), kgap=inch(gap))}</li>" for a, b in ORDER)
     key = '<div class="key"><span style="--c:var(--near)">Reach without rolling</span><span style="--c:var(--roll)">Short roll</span><span style="--c:var(--idle)">Not played</span><span style="--c:var(--spk)">Speakers</span></div>'
     th = lambda *h: "<thead><tr>" + "".join(f"<th>{x}</th>" for x in h) + "</tr></thead>"
@@ -337,7 +348,7 @@ def main():
 <section><h2>Pedals under the main desk</h2><p>The front edge of the desk is at the bottom. Always-on pedals are in the grey back row.</p>{plan(L, items, nums, ["foot-zone"], True)}</section>
 <section><h2>Set-up order</h2><ol>{steps}</ol></section>
 <section><h2>Where each item goes</h2><p>Measure to the item's nearest edge from the end named. "Sits at" is the height of whatever is under it.</p><table>{th("No.", "Item", "Place", "Position", "Sits at")}<tbody>{"".join(rows)}</tbody></table></section>
-<section><h2>Patchbay</h2><p>Columns 1 to 8 connect by themselves, so a normal session needs no patch cables. The Digitakt records over USB. "New" marks a proposed routing that isn't in your current setup.</p><table>{th("Column", "Top row", "Bottom row")}<tbody>{"".join(pb)}</tbody></table></section>
+<section><h2>Patchbay</h2><p>Columns 1 to 8 connect by themselves, so a normal session needs no patch cables. DIRT, ECHO and MOD are the pedal loops. The Digitakt records over USB. "New" marks a proposed routing that isn't in your current setup.</p><table>{th("Column", "Top row (out)", "Bottom row (in)", "Switch")}<tbody>{"".join(pb)}</tbody></table></section>
 <section><h2>Cables</h2><p>Lengths are estimates that follow the cable tray and include slack. Measure before you buy.</p><table>{th("Type", "From", "To", "Length")}<tbody>{"".join(cables)}</tbody></table></section>
 </body></html>"""
     Path(sys.argv[1]).write_text(html)

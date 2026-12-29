@@ -127,4 +127,4 @@ items:
   deadbeat-echolation-station: {form: pedal, operated: feet, w: 12, d: 14, h: 6, status: allowance, audio_outs: 0, note: "Measure it."}
 
 # In scope but nothing to place: the headphones hang on a hook (the planner puts one at the centre desk).
-no_footprint: [akg-open-back-headphones, cme-u2midi-pro]   # the U2MIDI Pro is a USB-MIDI cable: no desk space
+no_footprint: [akg-open-back-headphones, cme-u2midi-pro, behringer-px3000]   # the U2MIDI Pro is a USB-MIDI cable: no desk space. The PX3000 sits in the rack, as patchbay-1 in layout.yaml

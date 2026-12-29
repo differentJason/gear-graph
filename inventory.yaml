@@ -5,7 +5,7 @@
 #         assumed    = carried over from the Feb 2025 list and not re-confirmed
 # in_use: false marks gear the owner lists as UNUSED. question: an open question shown on the Inventory page.
 # slice: true => gets a device page and a manual in this first slice (studio signal chain).
-updated: 2026-12-27
+updated: 2026-12-29
 
 items:
   # --- computers & software ---
@@ -19,6 +19,8 @@ items:
   - {id: behringer-umc1820, slice: true, name: Behringer UMC1820, manufacturer: Behringer, model: UMC1820, category: audio-interface, status: owned, role: "Main interface."}
   - {id: line-mixer-4ch, name: 4-channel line mixer, category: mixer, status: owned,
      note: "Added 2026-11-10 from the owner's routing answer: the E-mu Proteus MPS and Korg M1 go through it into UMC1820 Input 5/6 (setup main-studio-overbridge). Make and model not stated."}
+  - {id: behringer-px3000, name: Behringer Ultrapatch Pro PX3000, manufacturer: Behringer, model: PX3000, category: patchbay, status: owned,
+     note: "48-point, 3-mode balanced patchbay. Ordered 2026-12-27, due 2026-12-30; not yet wired. Its place and columns are patchbay-1 in layout.yaml."}
   - {id: yamaha-hs4, slice: true, name: Yamaha HS4 (pair), manufacturer: Yamaha, model: HS4, category: monitors, status: owned}
   - {id: akg-open-back-headphones, name: AKG open-back headphones, manufacturer: AKG, category: headphones, status: owned, note: "Model not specified."}
 
@@ -77,8 +79,8 @@ items:
   - {id: behringer-ultra-fuzz, name: Behringer Ultra Fuzz, manufacturer: Behringer, category: pedal-distortion, status: owned,
      note: "FLAG (2026-09-23, assistant, not owner-confirmed): a manual/image search identified this as model UZ400 (discontinued; no official page remains). Not added as `model:` until confirmed against the unit."}
   - {id: sonicake-tonegroup-10-band-eq, name: Sonicake ToneGroup 10-band EQ, manufacturer: Sonicake, category: pedal-eq, status: owned}
-  - {id: sonicake-levitate, name: Sonicake Levitate reverb/delay, manufacturer: Sonicake, category: pedal-time, status: owned}
-  - {id: deadbeat-echolation-station, name: Deadbeat Echolation Station, manufacturer: Deadbeat, category: pedal-time, status: owned}
+  - {id: sonicake-levitate, name: Sonicake Levitate reverb/delay, manufacturer: Sonicake, category: pedal-time, status: owned, note: "Mono (owner, 2026-12-29)."}
+  - {id: deadbeat-echolation-station, name: Deadbeat Echolation Station, manufacturer: Deadbeat, category: pedal-time, status: owned, note: "Mono (owner, 2026-12-29)."}
   - {id: behringer-digital-delay, slice: true, name: Behringer Digital Delay, manufacturer: Behringer, category: pedal-time, status: owned}
   - {id: behringer-chromatic-tuner, name: Behringer Chromatic Tuner, manufacturer: Behringer, category: pedal-utility, status: owned,
      note: "FLAG (2026-09-23, assistant, not owner-confirmed): a manual/image search identified this as model TU100. Behringer's CT100 is a cable tester, not a tuner, so CT100 would be the wrong model to search for. Not added as `model:` until confirmed against the unit."}

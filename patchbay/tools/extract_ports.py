@@ -179,15 +179,24 @@ def from_eurorack_pdfs(pdf_dir, known_devices, have_md):
 
 
 def from_connections(conn):
-    """Ports the owner named in connections.yaml, with direction from the cable's direction."""
-    found = defaultdict(dict)
+    """Ports the owner named in connections.yaml, with direction from the cable's direction. A proposed (unconfirmed) link
+    only adds a jack that differs in number from a confirmed one: "Input 2" beside "Input 1"."""
+    found, proposed = defaultdict(dict), []
+    unnumbered = lambda name: re.sub(r"\d+", "#", name)
     for link in conn.get("links", []):
         both = link.get("bidirectional")
         for end, direction in (("from", "out"), ("to", "in")):
             port = link.get(f"{end}_port")
-            if port:
-                found[link[end]][port] = {"dir": "bidir" if both else direction, "medium": link["medium"],
-                                          "evidence": "connections.yaml (owner-stated)"}
+            if not port:
+                continue
+            row = {"dir": "bidir" if both else direction, "medium": link["medium"], "evidence": "connections.yaml (owner-stated)"}
+            if link.get("status") == "confirmed":
+                found[link[end]][port] = row
+            else:
+                proposed.append((link[end], port, {**row, "evidence": "connections.yaml (proposed link)"}))
+    for dev, port, row in proposed:
+        if port not in found[dev] and any(unnumbered(port) == unnumbered(k) != k for k in found[dev]):
+            found[dev][port] = row
     return found
 
 

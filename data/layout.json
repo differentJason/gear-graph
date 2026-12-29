@@ -1,5 +1,5 @@
 {
- "inputs_sha256": "90fc1dfb300b417c45b44666c358ba7d65664454f04e4240f3551f270879a0c2",
+ "inputs_sha256": "9d9b17929a3914a3a4756b86c86f91418c881e56d9480f2aecb774385a33eb51",
  "default_variant": "l-desk",
  "body": {
   "seat_z": {
@@ -1863,30 +1863,30 @@
      "stock_m": 3.0
     },
     {
+     "from": "emu-proteus-mps",
+     "to": "line-mixer-4ch",
+     "medium": "audio",
+     "recorded": true,
+     "channels": 2,
+     "estimate_cm": 166,
+     "stock_m": 3.0
+    },
+    {
+     "from": "korg-microkorg",
+     "to": "line-mixer-4ch",
+     "medium": "audio",
+     "recorded": true,
+     "channels": 2,
+     "estimate_cm": 430,
+     "stock_m": 4.5
+    },
+    {
      "from": "behringer-rd-9",
      "to": "patchbay-1",
      "medium": "audio",
      "recorded": false,
      "channels": 1,
      "estimate_cm": 97,
-     "stock_m": 1.5
-    },
-    {
-     "from": "elektron-digitakt-mk1",
-     "to": "patchbay-1",
-     "medium": "audio",
-     "recorded": false,
-     "channels": 2,
-     "estimate_cm": 102,
-     "stock_m": 1.5
-    },
-    {
-     "from": "elektron-analog-four",
-     "to": "patchbay-1",
-     "medium": "audio",
-     "recorded": false,
-     "channels": 2,
-     "estimate_cm": 135,
      "stock_m": 1.5
     },
     {
@@ -1899,12 +1899,12 @@
      "stock_m": 1.5
     },
     {
-     "from": "dreadbox-typhon",
+     "from": "elektron-analog-four",
      "to": "patchbay-1",
      "medium": "audio",
      "recorded": false,
-     "channels": 2,
-     "estimate_cm": 99,
+     "channels": 4,
+     "estimate_cm": 135,
      "stock_m": 1.5
     },
     {
@@ -1917,49 +1917,103 @@
      "stock_m": 3.0
     },
     {
-     "from": "emu-proteus-mps",
-     "to": "line-mixer-4ch",
+     "from": "custom-reel-case",
+     "to": "patchbay-1",
      "medium": "audio",
-     "recorded": true,
+     "recorded": false,
      "channels": 2,
-     "estimate_cm": 166,
+     "estimate_cm": 261,
      "stock_m": 3.0
     },
     {
-     "from": "roland-mc-303",
-     "to": "patchbay-1",
+     "from": "patchbay-1",
+     "to": "proco-rat",
+     "medium": "audio",
+     "recorded": false,
+     "channels": 1,
+     "estimate_cm": 254,
+     "stock_m": 3.0
+    },
+    {
+     "from": "patchbay-1",
+     "to": "deadbeat-echolation-station",
+     "medium": "audio",
+     "recorded": false,
+     "channels": 1,
+     "estimate_cm": 196,
+     "stock_m": 3.0
+    },
+    {
+     "from": "patchbay-1",
+     "to": "electro-harmonix-modrex",
      "medium": "audio",
      "recorded": false,
      "channels": 2,
-     "estimate_cm": 328,
-     "stock_m": 4.5
+     "estimate_cm": 148,
+     "stock_m": 1.5
     },
     {
-     "from": "akai-timbre-wolf",
+     "from": "sonicake-tonegroup-10-band-eq",
      "to": "patchbay-1",
      "medium": "audio",
      "recorded": false,
      "channels": 1,
-     "estimate_cm": 390,
-     "stock_m": 4.5
+     "estimate_cm": 171,
+     "stock_m": 3.0
     },
     {
-     "from": "korg-microkorg",
-     "to": "line-mixer-4ch",
+     "from": "patchbay-1",
+     "to": "elektron-digitakt-mk1",
      "medium": "audio",
-     "recorded": true,
+     "recorded": false,
      "channels": 2,
-     "estimate_cm": 430,
-     "stock_m": 4.5
+     "estimate_cm": 102,
+     "stock_m": 1.5
     },
     {
-     "from": "akai-rhythm-wolf",
+     "from": "sonicake-levitate",
      "to": "patchbay-1",
      "medium": "audio",
      "recorded": false,
      "channels": 1,
-     "estimate_cm": 433,
-     "stock_m": 4.5
+     "estimate_cm": 170,
+     "stock_m": 3.0
+    },
+    {
+     "from": "electro-harmonix-modrex",
+     "to": "patchbay-1",
+     "medium": "audio",
+     "recorded": false,
+     "channels": 2,
+     "estimate_cm": 148,
+     "stock_m": 1.5
+    },
+    {
+     "from": "patchbay-1",
+     "to": "elektron-analog-four",
+     "medium": "audio",
+     "recorded": false,
+     "channels": 2,
+     "estimate_cm": 135,
+     "stock_m": 1.5
+    },
+    {
+     "from": "elektron-digitakt-mk1",
+     "to": "patchbay-1",
+     "medium": "audio",
+     "recorded": false,
+     "channels": 2,
+     "estimate_cm": 102,
+     "stock_m": 1.5
+    },
+    {
+     "from": "dreadbox-typhon",
+     "to": "patchbay-1",
+     "medium": "audio",
+     "recorded": false,
+     "channels": 2,
+     "estimate_cm": 99,
+     "stock_m": 1.5
     },
     {
      "from": "behringer-gdi21",
@@ -1969,24 +2023,6 @@
      "channels": 1,
      "estimate_cm": 140,
      "stock_m": 1.5
-    },
-    {
-     "from": "tc-electronic-combo-deluxe-65",
-     "to": "patchbay-1",
-     "medium": "audio",
-     "recorded": false,
-     "channels": 1,
-     "estimate_cm": 158,
-     "stock_m": 3.0
-    },
-    {
-     "from": "custom-reel-case",
-     "to": "patchbay-1",
-     "medium": "audio",
-     "recorded": false,
-     "channels": 2,
-     "estimate_cm": 261,
-     "stock_m": 3.0
     }
    ],
    "patchbay": {
@@ -1998,7 +2034,8 @@
        "out"
       ],
       "bottom": "UMC1820 in 1",
-      "normal": "owner default"
+      "normal": "owner default",
+      "mode": "half-normal"
      },
      {
       "col": 2,
@@ -2007,7 +2044,8 @@
        "out"
       ],
       "bottom": "UMC1820 in 2",
-      "normal": "proposal"
+      "normal": "proposal",
+      "mode": "half-normal"
      },
      {
       "col": 3,
@@ -2016,7 +2054,8 @@
        "L"
       ],
       "bottom": "UMC1820 in 3",
-      "normal": "owner default"
+      "normal": "owner default",
+      "mode": "half-normal"
      },
      {
       "col": 4,
@@ -2025,7 +2064,8 @@
        "R"
       ],
       "bottom": "UMC1820 in 4",
-      "normal": "owner default"
+      "normal": "owner default",
+      "mode": "half-normal"
      },
      {
       "col": 5,
@@ -2034,7 +2074,8 @@
        "L"
       ],
       "bottom": "UMC1820 in 5",
-      "normal": "owner default"
+      "normal": "owner default",
+      "mode": "half-normal"
      },
      {
       "col": 6,
@@ -2043,7 +2084,8 @@
        "R"
       ],
       "bottom": "UMC1820 in 6",
-      "normal": "owner default"
+      "normal": "owner default",
+      "mode": "half-normal"
      },
      {
       "col": 7,
@@ -2052,7 +2094,8 @@
        "L"
       ],
       "bottom": "UMC1820 in 7",
-      "normal": "owner default"
+      "normal": "owner default",
+      "mode": "half-normal"
      },
      {
       "col": 8,
@@ -2061,103 +2104,243 @@
        "R"
       ],
       "bottom": "UMC1820 in 8",
-      "normal": "owner default"
+      "normal": "owner default",
+      "mode": "half-normal"
      },
      {
       "col": 9,
       "top": [
-       "elektron-digitakt-mk1",
-       "L"
+       "behringer-umc1820",
+       "line out A"
       ],
-      "bottom": null,
-      "normal": "none: patch to any bottom jack"
+      "bottom": "DIRT in",
+      "normal": "proposal",
+      "mode": "half-normal",
+      "top_label": null,
+      "bottom_label": "DIRT in",
+      "bottom_item": [
+       "proco-rat",
+       "in"
+      ]
      },
      {
       "col": 10,
       "top": [
-       "elektron-digitakt-mk1",
-       "R"
+       "behringer-umc1820",
+       "line out B"
       ],
-      "bottom": null,
-      "normal": "none: patch to any bottom jack"
+      "bottom": "ECHO in",
+      "normal": "proposal",
+      "mode": "half-normal",
+      "top_label": null,
+      "bottom_label": "ECHO in",
+      "bottom_item": [
+       "deadbeat-echolation-station",
+       "in"
+      ]
      },
      {
       "col": 11,
       "top": [
-       "dreadbox-typhon",
-       "L"
+       "behringer-umc1820",
+       "line out C"
       ],
-      "bottom": null,
-      "normal": "none: patch to any bottom jack"
+      "bottom": "MOD in L",
+      "normal": "proposal",
+      "mode": "half-normal",
+      "top_label": null,
+      "bottom_label": "MOD in L",
+      "bottom_item": [
+       "electro-harmonix-modrex",
+       "in L"
+      ]
      },
      {
       "col": 12,
       "top": [
-       "dreadbox-typhon",
-       "R"
+       "behringer-umc1820",
+       "line out D"
       ],
-      "bottom": null,
-      "normal": "none: patch to any bottom jack"
+      "bottom": "MOD in R",
+      "normal": "proposal",
+      "mode": "half-normal",
+      "top_label": null,
+      "bottom_label": "MOD in R",
+      "bottom_item": [
+       "electro-harmonix-modrex",
+       "in R"
+      ]
      },
      {
       "col": 13,
       "top": [
-       "roland-mc-303",
-       "L"
+       "sonicake-tonegroup-10-band-eq",
+       "out"
       ],
-      "bottom": null,
-      "normal": "none: patch to any bottom jack"
+      "bottom": "Elektron Digitakt Mk1 in L",
+      "normal": "none: patch by hand",
+      "mode": "thru",
+      "top_label": "DIRT out",
+      "bottom_label": null,
+      "bottom_item": [
+       "elektron-digitakt-mk1",
+       "in L"
+      ]
      },
      {
       "col": 14,
       "top": [
-       "roland-mc-303",
-       "R"
+       "sonicake-levitate",
+       "out"
       ],
-      "bottom": null,
-      "normal": "none: patch to any bottom jack"
+      "bottom": "Elektron Digitakt Mk1 in R",
+      "normal": "none: patch by hand",
+      "mode": "thru",
+      "top_label": "ECHO out",
+      "bottom_label": null,
+      "bottom_item": [
+       "elektron-digitakt-mk1",
+       "in R"
+      ]
      },
      {
       "col": 15,
       "top": [
-       "akai-timbre-wolf",
-       "out"
+       "electro-harmonix-modrex",
+       "L"
       ],
-      "bottom": null,
-      "normal": "none: patch to any bottom jack"
+      "bottom": "Elektron Analog Four MKII in L",
+      "normal": "none: patch by hand",
+      "mode": "thru",
+      "top_label": "MOD out L",
+      "bottom_label": null,
+      "bottom_item": [
+       "elektron-analog-four",
+       "in L"
+      ]
      },
      {
       "col": 16,
       "top": [
-       "akai-rhythm-wolf",
-       "out"
+       "electro-harmonix-modrex",
+       "R"
       ],
-      "bottom": null,
-      "normal": "none: patch to any bottom jack"
+      "bottom": "Elektron Analog Four MKII in R",
+      "normal": "none: patch by hand",
+      "mode": "thru",
+      "top_label": "MOD out R",
+      "bottom_label": null,
+      "bottom_item": [
+       "elektron-analog-four",
+       "in R"
+      ]
      },
      {
       "col": 17,
+      "top": [
+       "elektron-analog-four",
+       "track 3"
+      ],
+      "bottom": null,
+      "normal": "none: patch by hand",
+      "mode": "thru",
+      "top_label": null,
+      "bottom_label": null,
+      "bottom_item": null
+     },
+     {
+      "col": 18,
+      "top": [
+       "elektron-analog-four",
+       "track 4"
+      ],
+      "bottom": null,
+      "normal": "none: patch by hand",
+      "mode": "thru",
+      "top_label": null,
+      "bottom_label": null,
+      "bottom_item": null
+     },
+     {
+      "col": 19,
+      "top": [
+       "elektron-digitakt-mk1",
+       "L"
+      ],
+      "bottom": null,
+      "normal": "none: patch by hand",
+      "mode": "thru",
+      "top_label": null,
+      "bottom_label": null,
+      "bottom_item": null
+     },
+     {
+      "col": 20,
+      "top": [
+       "elektron-digitakt-mk1",
+       "R"
+      ],
+      "bottom": null,
+      "normal": "none: patch by hand",
+      "mode": "thru",
+      "top_label": null,
+      "bottom_label": null,
+      "bottom_item": null
+     },
+     {
+      "col": 21,
+      "top": [
+       "dreadbox-typhon",
+       "L"
+      ],
+      "bottom": null,
+      "normal": "none: patch by hand",
+      "mode": "thru",
+      "top_label": null,
+      "bottom_label": null,
+      "bottom_item": null
+     },
+     {
+      "col": 22,
+      "top": [
+       "dreadbox-typhon",
+       "R"
+      ],
+      "bottom": null,
+      "normal": "none: patch by hand",
+      "mode": "thru",
+      "top_label": null,
+      "bottom_label": null,
+      "bottom_item": null
+     },
+     {
+      "col": 23,
       "top": [
        "behringer-gdi21",
        "out"
       ],
       "bottom": null,
-      "normal": "none: patch to any bottom jack"
+      "normal": "none: patch by hand",
+      "mode": "thru",
+      "top_label": "Guitar DI",
+      "bottom_label": null,
+      "bottom_item": null
      },
      {
-      "col": 18,
-      "top": [
-       "tc-electronic-combo-deluxe-65",
-       "out"
-      ],
+      "col": 24,
+      "top": null,
       "bottom": null,
-      "normal": "none: patch to any bottom jack"
+      "normal": "none: patch by hand",
+      "mode": "thru",
+      "top_label": "Guest",
+      "bottom_label": null,
+      "bottom_item": null
      }
     ],
-    "source_channels": 18,
+    "source_channels": 19,
     "bays_needed": 1,
     "columns_per_bay": 24,
-    "spare_columns": 6
+    "spare_columns": 0
    },
    "midi": {
     "midi_in_devices": [

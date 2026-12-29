@@ -329,7 +329,7 @@ behringer-umc1820:
     source: connections
   Input 2:
     dir: in
-    evidence: connections.yaml (owner-stated)
+    evidence: connections.yaml (proposed link)
     medium: audio
     source: connections
   Input 3/4:

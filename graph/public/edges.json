@@ -786,7 +786,19 @@
   "visibility": "public"
  },
  {
+  "dst": "file:tools/layout_sheet.py",
+  "rel": "CONTAINS",
+  "src": "app:kb-tools",
+  "visibility": "public"
+ },
+ {
   "dst": "file:tools/midi_reference.py",
+  "rel": "CONTAINS",
+  "src": "app:kb-tools",
+  "visibility": "public"
+ },
+ {
+  "dst": "file:tools/patch_guide.py",
   "rel": "CONTAINS",
   "src": "app:kb-tools",
   "visibility": "public"
@@ -1194,6 +1206,12 @@
   "visibility": "public"
  },
  {
+  "dst": "item:deadbeat-echolation-station",
+  "rel": "DESCRIBES",
+  "src": "data:connections.yaml",
+  "visibility": "public"
+ },
+ {
   "dst": "item:donner-b1",
   "rel": "DESCRIBES",
   "src": "data:connections.yaml",
@@ -1201,6 +1219,12 @@
  },
  {
   "dst": "item:dreadbox-typhon",
+  "rel": "DESCRIBES",
+  "src": "data:connections.yaml",
+  "visibility": "public"
+ },
+ {
+  "dst": "item:electro-harmonix-modrex",
   "rel": "DESCRIBES",
   "src": "data:connections.yaml",
   "visibility": "public"
@@ -1309,6 +1333,24 @@
  },
  {
   "dst": "item:moth-hunter-mods-razcalito",
+  "rel": "DESCRIBES",
+  "src": "data:connections.yaml",
+  "visibility": "public"
+ },
+ {
+  "dst": "item:proco-rat",
+  "rel": "DESCRIBES",
+  "src": "data:connections.yaml",
+  "visibility": "public"
+ },
+ {
+  "dst": "item:sonicake-levitate",
+  "rel": "DESCRIBES",
+  "src": "data:connections.yaml",
+  "visibility": "public"
+ },
+ {
+  "dst": "item:sonicake-tonegroup-10-band-eq",
   "rel": "DESCRIBES",
   "src": "data:connections.yaml",
   "visibility": "public"
@@ -1519,6 +1561,12 @@
  },
  {
   "dst": "item:behringer-hell-babe",
+  "rel": "DEFINES",
+  "src": "data:inventory.yaml",
+  "visibility": "public"
+ },
+ {
+  "dst": "item:behringer-px3000",
   "rel": "DEFINES",
   "src": "data:inventory.yaml",
   "visibility": "public"
@@ -3203,6 +3251,18 @@
  },
  {
   "dst": "file:tools/check_physical.py",
+  "rel": "DOCUMENTS",
+  "src": "doc:docs/about/runbook.md#the-knowledge-graph-and-the-power-budget",
+  "visibility": "public"
+ },
+ {
+  "dst": "file:tools/layout_sheet.py",
+  "rel": "DOCUMENTS",
+  "src": "doc:docs/about/runbook.md#the-knowledge-graph-and-the-power-budget",
+  "visibility": "public"
+ },
+ {
+  "dst": "file:tools/patch_guide.py",
   "rel": "DOCUMENTS",
   "src": "doc:docs/about/runbook.md#the-knowledge-graph-and-the-power-budget",
   "visibility": "public"
@@ -6482,6 +6542,86 @@
   "visibility": "public"
  },
  {
+  "dst": "fn:tools/layout_sheet.py:cls",
+  "rel": "DEFINES",
+  "src": "file:tools/layout_sheet.py",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:dim",
+  "rel": "DEFINES",
+  "src": "file:tools/layout_sheet.py",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:front",
+  "rel": "DEFINES",
+  "src": "file:tools/layout_sheet.py",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:inch",
+  "rel": "DEFINES",
+  "src": "file:tools/layout_sheet.py",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:jack",
+  "rel": "DEFINES",
+  "src": "file:tools/layout_sheet.py",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:label",
+  "rel": "DEFINES",
+  "src": "file:tools/layout_sheet.py",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:main",
+  "rel": "DEFINES",
+  "src": "file:tools/layout_sheet.py",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:name",
+  "rel": "DEFINES",
+  "src": "file:tools/layout_sheet.py",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:plan",
+  "rel": "DEFINES",
+  "src": "file:tools/layout_sheet.py",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:svg",
+  "rel": "DEFINES",
+  "src": "file:tools/layout_sheet.py",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:text",
+  "rel": "DEFINES",
+  "src": "file:tools/layout_sheet.py",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:view3d",
+  "rel": "DEFINES",
+  "src": "file:tools/layout_sheet.py",
+  "visibility": "public"
+ },
+ {
+  "dst": "term:roll",
+  "label": "roll",
+  "rel": "USES_TERM",
+  "src": "file:tools/layout_sheet.py",
+  "value": 1,
+  "visibility": "public"
+ },
+ {
   "dst": "fn:tools/midi_reference.py:controllers",
   "rel": "DEFINES",
   "src": "file:tools/midi_reference.py",
@@ -6506,6 +6646,26 @@
   "visibility": "public"
  },
  {
+  "dst": "fn:tools/patch_guide.py:main",
+  "rel": "DEFINES",
+  "src": "file:tools/patch_guide.py",
+  "visibility": "public"
+ },
+ {
+  "dst": "term:midi-thru",
+  "label": "thru",
+  "rel": "USES_TERM",
+  "src": "file:tools/patch_guide.py",
+  "value": 1,
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/plan_layout.py:bay_links",
+  "rel": "DEFINES",
+  "src": "file:tools/plan_layout.py",
+  "visibility": "public"
+ },
+ {
   "dst": "fn:tools/plan_layout.py:body_and_rules",
   "rel": "DEFINES",
   "src": "file:tools/plan_layout.py",
@@ -6525,6 +6685,12 @@
  },
  {
   "dst": "fn:tools/plan_layout.py:fit",
+  "rel": "DEFINES",
+  "src": "file:tools/plan_layout.py",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/plan_layout.py:fixed_columns",
   "rel": "DEFINES",
   "src": "file:tools/plan_layout.py",
   "visibility": "public"
@@ -11844,9 +12010,309 @@
   "visibility": "public"
  },
  {
+  "dst": "fn:tools/layout_sheet.py:text",
+  "rel": "CALLS",
+  "src": "fn:tools/layout_sheet.py:dim",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:text",
+  "rel": "CALLS",
+  "src": "fn:tools/layout_sheet.py:dim",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:cls",
+  "rel": "CALLS",
+  "src": "fn:tools/layout_sheet.py:front",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:cls",
+  "rel": "CALLS",
+  "src": "fn:tools/layout_sheet.py:front",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:inch",
+  "rel": "CALLS",
+  "src": "fn:tools/layout_sheet.py:front",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:label",
+  "rel": "CALLS",
+  "src": "fn:tools/layout_sheet.py:front",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:name",
+  "rel": "CALLS",
+  "src": "fn:tools/layout_sheet.py:front",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:svg",
+  "rel": "CALLS",
+  "src": "fn:tools/layout_sheet.py:front",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:text",
+  "rel": "CALLS",
+  "src": "fn:tools/layout_sheet.py:front",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:text",
+  "rel": "CALLS",
+  "src": "fn:tools/layout_sheet.py:front",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:name",
+  "rel": "CALLS",
+  "src": "fn:tools/layout_sheet.py:jack",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:text",
+  "rel": "CALLS",
+  "src": "fn:tools/layout_sheet.py:label",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:text",
+  "rel": "CALLS",
+  "src": "fn:tools/layout_sheet.py:label",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:text",
+  "rel": "CALLS",
+  "src": "fn:tools/layout_sheet.py:label",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:front",
+  "rel": "CALLS",
+  "src": "fn:tools/layout_sheet.py:main",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:front",
+  "rel": "CALLS",
+  "src": "fn:tools/layout_sheet.py:main",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:inch",
+  "rel": "CALLS",
+  "src": "fn:tools/layout_sheet.py:main",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:inch",
+  "rel": "CALLS",
+  "src": "fn:tools/layout_sheet.py:main",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:inch",
+  "rel": "CALLS",
+  "src": "fn:tools/layout_sheet.py:main",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:inch",
+  "rel": "CALLS",
+  "src": "fn:tools/layout_sheet.py:main",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:inch",
+  "rel": "CALLS",
+  "src": "fn:tools/layout_sheet.py:main",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:jack",
+  "rel": "CALLS",
+  "src": "fn:tools/layout_sheet.py:main",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:jack",
+  "rel": "CALLS",
+  "src": "fn:tools/layout_sheet.py:main",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:name",
+  "rel": "CALLS",
+  "src": "fn:tools/layout_sheet.py:main",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:name",
+  "rel": "CALLS",
+  "src": "fn:tools/layout_sheet.py:main",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:name",
+  "rel": "CALLS",
+  "src": "fn:tools/layout_sheet.py:main",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:plan",
+  "rel": "CALLS",
+  "src": "fn:tools/layout_sheet.py:main",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:plan",
+  "rel": "CALLS",
+  "src": "fn:tools/layout_sheet.py:main",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:view3d",
+  "rel": "CALLS",
+  "src": "fn:tools/layout_sheet.py:main",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/plan_layout.py:inputs_digest",
+  "rel": "CALLS",
+  "src": "fn:tools/layout_sheet.py:main",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/viz_layout.py:numbering",
+  "rel": "CALLS",
+  "src": "fn:tools/layout_sheet.py:main",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/viz_layout.py:short_name",
+  "rel": "CALLS",
+  "src": "fn:tools/layout_sheet.py:name",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:cls",
+  "rel": "CALLS",
+  "src": "fn:tools/layout_sheet.py:plan",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:cls",
+  "rel": "CALLS",
+  "src": "fn:tools/layout_sheet.py:plan",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:dim",
+  "rel": "CALLS",
+  "src": "fn:tools/layout_sheet.py:plan",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:dim",
+  "rel": "CALLS",
+  "src": "fn:tools/layout_sheet.py:plan",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:dim",
+  "rel": "CALLS",
+  "src": "fn:tools/layout_sheet.py:plan",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:dim",
+  "rel": "CALLS",
+  "src": "fn:tools/layout_sheet.py:plan",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:label",
+  "rel": "CALLS",
+  "src": "fn:tools/layout_sheet.py:plan",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:label",
+  "rel": "CALLS",
+  "src": "fn:tools/layout_sheet.py:plan",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:name",
+  "rel": "CALLS",
+  "src": "fn:tools/layout_sheet.py:plan",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:svg",
+  "rel": "CALLS",
+  "src": "fn:tools/layout_sheet.py:plan",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:text",
+  "rel": "CALLS",
+  "src": "fn:tools/layout_sheet.py:plan",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:text",
+  "rel": "CALLS",
+  "src": "fn:tools/layout_sheet.py:plan",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:cls",
+  "rel": "CALLS",
+  "src": "fn:tools/layout_sheet.py:view3d",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:svg",
+  "rel": "CALLS",
+  "src": "fn:tools/layout_sheet.py:view3d",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:text",
+  "rel": "CALLS",
+  "src": "fn:tools/layout_sheet.py:view3d",
+  "visibility": "public"
+ },
+ {
   "dst": "fn:tools/midi_reference.py:controllers",
   "rel": "CALLS",
   "src": "fn:tools/midi_reference.py:markdown",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:jack",
+  "rel": "CALLS",
+  "src": "fn:tools/patch_guide.py:main",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/layout_sheet.py:jack",
+  "rel": "CALLS",
+  "src": "fn:tools/patch_guide.py:main",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/plan_layout.py:inputs_digest",
+  "rel": "CALLS",
+  "src": "fn:tools/patch_guide.py:main",
   "visibility": "public"
  },
  {
@@ -11949,6 +12415,18 @@
   "dst": "fn:tools/plan_layout.py:box",
   "rel": "CALLS",
   "src": "fn:tools/plan_layout.py:pack_surface",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/plan_layout.py:fixed_columns",
+  "rel": "CALLS",
+  "src": "fn:tools/plan_layout.py:patchbay_sheet",
+  "visibility": "public"
+ },
+ {
+  "dst": "fn:tools/plan_layout.py:bay_links",
+  "rel": "CALLS",
+  "src": "fn:tools/plan_layout.py:plan_variant",
   "visibility": "public"
  },
  {
@@ -14899,6 +15377,18 @@
   "visibility": "public"
  },
  {
+  "dst": "cat:patchbay",
+  "rel": "IN_CATEGORY",
+  "src": "item:behringer-px3000",
+  "visibility": "public"
+ },
+ {
+  "dst": "mfr:Behringer",
+  "rel": "MADE_BY",
+  "src": "item:behringer-px3000",
+  "visibility": "public"
+ },
+ {
   "confirmed": "2026-09-20",
   "dst": "item:arturia-keystep",
   "from_port": "SYNC OUT",
@@ -15094,6 +15584,30 @@
   "visibility": "public"
  },
  {
+  "dst": "item:deadbeat-echolation-station",
+  "from_port": "line output",
+  "medium": "audio",
+  "note": "ECHO loop, column 10 half-normal.",
+  "rel": "CONNECTS",
+  "setup": "main-studio-overbridge",
+  "src": "item:behringer-umc1820",
+  "status": "unconfirmed",
+  "to_port": "input",
+  "visibility": "public"
+ },
+ {
+  "dst": "item:electro-harmonix-modrex",
+  "from_port": "line output",
+  "medium": "audio",
+  "note": "MOD loop, columns 11-12 half-normal, stereo.",
+  "rel": "CONNECTS",
+  "setup": "main-studio-overbridge",
+  "src": "item:behringer-umc1820",
+  "status": "unconfirmed",
+  "to_port": "MONO/L Input, R Input",
+  "visibility": "public"
+ },
+ {
   "bidirectional": true,
   "confirmed": "2026-09-20",
   "dst": "item:mac-mini-m4",
@@ -15115,6 +15629,18 @@
   "setup": "main-studio-overbridge",
   "src": "item:behringer-umc1820",
   "status": "confirmed",
+  "visibility": "public"
+ },
+ {
+  "dst": "item:proco-rat",
+  "from_port": "line output",
+  "medium": "audio",
+  "note": "DIRT loop, column 9 half-normal. Which line output is not chosen yet.",
+  "rel": "CONNECTS",
+  "setup": "main-studio-overbridge",
+  "src": "item:behringer-umc1820",
+  "status": "unconfirmed",
+  "to_port": "input",
   "visibility": "public"
  },
  {
@@ -15670,6 +16196,30 @@
   "visibility": "public"
  },
  {
+  "dst": "item:sonicake-levitate",
+  "from_port": "output",
+  "medium": "audio",
+  "note": "ECHO loop, mono: the owner says both pedals are mono (2026-12-29).",
+  "rel": "CONNECTS",
+  "setup": "main-studio-overbridge",
+  "src": "item:deadbeat-echolation-station",
+  "status": "unconfirmed",
+  "to_port": "input",
+  "visibility": "public"
+ },
+ {
+  "dst": "item:sonicake-levitate",
+  "from_port": "output",
+  "medium": "audio",
+  "note": "The Levitate is optional.",
+  "rel": "CONNECTS",
+  "setup": "live-rig",
+  "src": "item:deadbeat-echolation-station",
+  "status": "unconfirmed",
+  "to_port": "input",
+  "visibility": "public"
+ },
+ {
   "dst": "cat:pedal-time",
   "rel": "IN_CATEGORY",
   "src": "item:deadbeat-echolation-station",
@@ -15789,6 +16339,18 @@
   "visibility": "public"
  },
  {
+  "dst": "item:deadbeat-echolation-station",
+  "from_port": "TRACK 4",
+  "medium": "audio",
+  "note": "A mono (TS) cable. The track also stays in the main mix, so the pedals are set fully wet.",
+  "rel": "CONNECTS",
+  "setup": "live-rig",
+  "src": "item:elektron-analog-four",
+  "status": "unconfirmed",
+  "to_port": "input",
+  "visibility": "public"
+ },
+ {
   "dst": "manual:elektron-analog-four-mkii-manual",
   "rel": "HAS_MANUAL",
   "src": "item:elektron-analog-four",
@@ -15820,6 +16382,18 @@
   "visibility": "public"
  },
  {
+  "dst": "item:elektron-analog-four",
+  "from_port": "MIDI OUT/SYNC A",
+  "medium": "midi",
+  "note": "The Digitakt is the clock.",
+  "rel": "CONNECTS",
+  "setup": "live-rig",
+  "src": "item:elektron-digitakt-mk1",
+  "status": "unconfirmed",
+  "to_port": "MIDI IN",
+  "visibility": "public"
+ },
+ {
   "confirmed": "2026-09-23",
   "dst": "item:elektron-analog-four",
   "from_port": "MIDI THRU/SYNC B",
@@ -15829,6 +16403,18 @@
   "setup": "main-studio",
   "src": "item:elektron-digitakt-mk1",
   "status": "confirmed",
+  "visibility": "public"
+ },
+ {
+  "dst": "item:elektron-analog-four",
+  "from_port": "OUTPUT L/R",
+  "medium": "audio",
+  "note": "Level, pan and effect sends on the FX track EXT IN page. The Analog Four MAIN OUT L/R then feeds the PA.",
+  "rel": "CONNECTS",
+  "setup": "live-rig",
+  "src": "item:elektron-digitakt-mk1",
+  "status": "unconfirmed",
+  "to_port": "AUDIO INPUT L/R",
   "visibility": "public"
  },
  {
@@ -16833,6 +17419,18 @@
   "visibility": "public"
  },
  {
+  "dst": "item:sonicake-tonegroup-10-band-eq",
+  "from_port": "output",
+  "medium": "audio",
+  "note": "DIRT loop.",
+  "rel": "CONNECTS",
+  "setup": "main-studio-overbridge",
+  "src": "item:proco-rat",
+  "status": "unconfirmed",
+  "to_port": "input",
+  "visibility": "public"
+ },
+ {
   "dst": "cat:pedal-distortion",
   "rel": "IN_CATEGORY",
   "src": "item:proco-rat",
@@ -16908,6 +17506,18 @@
   "dst": "mfr:Schecter",
   "rel": "MADE_BY",
   "src": "item:schecter-ultra-iii",
+  "visibility": "public"
+ },
+ {
+  "dst": "item:elektron-digitakt-mk1",
+  "from_port": "output",
+  "medium": "audio",
+  "note": "Level and effect sends on the EXTERNAL MIXER page; sampling MON must be NO.",
+  "rel": "CONNECTS",
+  "setup": "live-rig",
+  "src": "item:sonicake-levitate",
+  "status": "unconfirmed",
+  "to_port": "INPUT L",
   "visibility": "public"
  },
  {

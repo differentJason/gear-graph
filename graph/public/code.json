@@ -1,6 +1,6 @@
 {
  "generated_by": "tools/build_code_graph.py",
- "inputs_sha256": "65772068a1d971664716c52a663c0faf6b75bb7435f3aa5072df82bd301bed6f",
+ "inputs_sha256": "f02aabd7fabca281c3e24755f9c7ec888f77c6d7b57e380122e762aca84479ca",
  "inputs": [
   "TERMS.yaml",
   "docs/about/architecture.md",
@@ -33,7 +33,9 @@
   "tools/convert_manual.py",
   "tools/draw_devices.py",
   "tools/fetch_specs.py",
+  "tools/layout_sheet.py",
   "tools/midi_reference.py",
+  "tools/patch_guide.py",
   "tools/plan_layout.py",
   "tools/query_graph.py",
   "tools/site_theme.py",
@@ -71,12 +73,12 @@
   "skipped_matches": {
    "accent": 3,
    "chain": 6,
-   "fill": 18,
+   "fill": 21,
    "filter": 6,
    "pattern": 18,
    "project": 10,
    "song": 8,
-   "step": 17,
+   "step": 18,
    "tie": 15
   }
  },
@@ -85,8 +87,8 @@
    "system": 2,
    "dataset": 25,
    "app": 3,
-   "code_file": 32,
-   "function": 379,
+   "code_file": 34,
+   "function": 394,
    "api_route": 7,
    "ui_action": 34,
    "doc_section": 66
@@ -94,18 +96,18 @@
   "edges": {
    "PART_OF": 25,
    "USES": 4,
-   "CONTAINS": 98,
-   "DEFINES": 379,
+   "CONTAINS": 100,
+   "DEFINES": 394,
    "READS": 116,
-   "CALLS": 1055,
+   "CALLS": 1107,
    "REQUESTS": 9,
    "HANDLED_BY": 60,
    "WRITES": 14,
    "SERVED_BY": 12,
-   "DOCUMENTS": 115,
+   "DOCUMENTS": 117,
    "BUILT_BY": 2,
    "PUBLISHES": 12,
-   "USES_TERM": 117
+   "USES_TERM": 119
   }
  },
  "coverage": {
@@ -1154,9 +1156,21 @@
    "language": "python"
   },
   {
+   "id": "file:tools/layout_sheet.py",
+   "type": "code_file",
+   "name": "tools/layout_sheet.py",
+   "language": "python"
+  },
+  {
    "id": "file:tools/midi_reference.py",
    "type": "code_file",
    "name": "tools/midi_reference.py",
+   "language": "python"
+  },
+  {
+   "id": "file:tools/patch_guide.py",
+   "type": "code_file",
+   "name": "tools/patch_guide.py",
    "language": "python"
   },
   {
@@ -1396,7 +1410,7 @@
    "type": "function",
    "name": "main",
    "language": "python",
-   "line": 194
+   "line": 203
   },
   {
    "id": "fn:patchbay/tools/patchbay.py:Handler.body",
@@ -3079,6 +3093,90 @@
    "line": 54
   },
   {
+   "id": "fn:tools/layout_sheet.py:cls",
+   "type": "function",
+   "name": "cls",
+   "language": "python",
+   "line": 56
+  },
+  {
+   "id": "fn:tools/layout_sheet.py:dim",
+   "type": "function",
+   "name": "dim",
+   "language": "python",
+   "line": 88
+  },
+  {
+   "id": "fn:tools/layout_sheet.py:front",
+   "type": "function",
+   "name": "front",
+   "language": "python",
+   "line": 212
+  },
+  {
+   "id": "fn:tools/layout_sheet.py:inch",
+   "type": "function",
+   "name": "inch",
+   "language": "python",
+   "line": 35
+  },
+  {
+   "id": "fn:tools/layout_sheet.py:jack",
+   "type": "function",
+   "name": "jack",
+   "language": "python",
+   "line": 46
+  },
+  {
+   "id": "fn:tools/layout_sheet.py:label",
+   "type": "function",
+   "name": "label",
+   "language": "python",
+   "line": 65
+  },
+  {
+   "id": "fn:tools/layout_sheet.py:main",
+   "type": "function",
+   "name": "main",
+   "language": "python",
+   "line": 298
+  },
+  {
+   "id": "fn:tools/layout_sheet.py:name",
+   "type": "function",
+   "name": "name",
+   "language": "python",
+   "line": 41
+  },
+  {
+   "id": "fn:tools/layout_sheet.py:plan",
+   "type": "function",
+   "name": "plan",
+   "language": "python",
+   "line": 101
+  },
+  {
+   "id": "fn:tools/layout_sheet.py:svg",
+   "type": "function",
+   "name": "svg",
+   "language": "python",
+   "line": 97
+  },
+  {
+   "id": "fn:tools/layout_sheet.py:text",
+   "type": "function",
+   "name": "text",
+   "language": "python",
+   "line": 60
+  },
+  {
+   "id": "fn:tools/layout_sheet.py:view3d",
+   "type": "function",
+   "name": "view3d",
+   "language": "python",
+   "line": 139
+  },
+  {
    "id": "fn:tools/midi_reference.py:controllers",
    "type": "function",
    "name": "controllers",
@@ -3091,6 +3189,20 @@
    "name": "markdown",
    "language": "python",
    "line": 14
+  },
+  {
+   "id": "fn:tools/patch_guide.py:main",
+   "type": "function",
+   "name": "main",
+   "language": "python",
+   "line": 31
+  },
+  {
+   "id": "fn:tools/plan_layout.py:bay_links",
+   "type": "function",
+   "name": "bay_links",
+   "language": "python",
+   "line": 236
   },
   {
    "id": "fn:tools/plan_layout.py:body_and_rules",
@@ -3118,7 +3230,14 @@
    "type": "function",
    "name": "fit",
    "language": "python",
-   "line": 320
+   "line": 364
+  },
+  {
+   "id": "fn:tools/plan_layout.py:fixed_columns",
+   "type": "function",
+   "name": "fixed_columns",
+   "language": "python",
+   "line": 212
   },
   {
    "id": "fn:tools/plan_layout.py:inputs_digest",
@@ -3146,14 +3265,14 @@
    "type": "function",
    "name": "main",
    "language": "python",
-   "line": 327
+   "line": 371
   },
   {
    "id": "fn:tools/plan_layout.py:midi_plan",
    "type": "function",
    "name": "midi_plan",
    "language": "python",
-   "line": 209
+   "line": 246
   },
   {
    "id": "fn:tools/plan_layout.py:monitors",
@@ -3181,14 +3300,14 @@
    "type": "function",
    "name": "plan_variant",
    "language": "python",
-   "line": 243
+   "line": 280
   },
   {
    "id": "fn:tools/plan_layout.py:power_plan",
    "type": "function",
    "name": "power_plan",
    "language": "python",
-   "line": 222
+   "line": 259
   },
   {
    "id": "fn:tools/plan_layout.py:rear_point",
@@ -7473,8 +7592,258 @@
    "rel": "CALLS"
   },
   {
+   "src": "fn:tools/layout_sheet.py:dim",
+   "dst": "fn:tools/layout_sheet.py:text",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/layout_sheet.py:dim",
+   "dst": "fn:tools/layout_sheet.py:text",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/layout_sheet.py:front",
+   "dst": "fn:tools/layout_sheet.py:cls",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/layout_sheet.py:front",
+   "dst": "fn:tools/layout_sheet.py:cls",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/layout_sheet.py:front",
+   "dst": "fn:tools/layout_sheet.py:inch",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/layout_sheet.py:front",
+   "dst": "fn:tools/layout_sheet.py:label",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/layout_sheet.py:front",
+   "dst": "fn:tools/layout_sheet.py:name",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/layout_sheet.py:front",
+   "dst": "fn:tools/layout_sheet.py:svg",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/layout_sheet.py:front",
+   "dst": "fn:tools/layout_sheet.py:text",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/layout_sheet.py:front",
+   "dst": "fn:tools/layout_sheet.py:text",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/layout_sheet.py:jack",
+   "dst": "fn:tools/layout_sheet.py:name",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/layout_sheet.py:label",
+   "dst": "fn:tools/layout_sheet.py:text",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/layout_sheet.py:label",
+   "dst": "fn:tools/layout_sheet.py:text",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/layout_sheet.py:label",
+   "dst": "fn:tools/layout_sheet.py:text",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/layout_sheet.py:main",
+   "dst": "fn:tools/layout_sheet.py:front",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/layout_sheet.py:main",
+   "dst": "fn:tools/layout_sheet.py:front",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/layout_sheet.py:main",
+   "dst": "fn:tools/layout_sheet.py:inch",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/layout_sheet.py:main",
+   "dst": "fn:tools/layout_sheet.py:inch",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/layout_sheet.py:main",
+   "dst": "fn:tools/layout_sheet.py:inch",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/layout_sheet.py:main",
+   "dst": "fn:tools/layout_sheet.py:inch",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/layout_sheet.py:main",
+   "dst": "fn:tools/layout_sheet.py:inch",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/layout_sheet.py:main",
+   "dst": "fn:tools/layout_sheet.py:jack",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/layout_sheet.py:main",
+   "dst": "fn:tools/layout_sheet.py:jack",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/layout_sheet.py:main",
+   "dst": "fn:tools/layout_sheet.py:name",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/layout_sheet.py:main",
+   "dst": "fn:tools/layout_sheet.py:name",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/layout_sheet.py:main",
+   "dst": "fn:tools/layout_sheet.py:name",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/layout_sheet.py:main",
+   "dst": "fn:tools/layout_sheet.py:plan",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/layout_sheet.py:main",
+   "dst": "fn:tools/layout_sheet.py:plan",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/layout_sheet.py:main",
+   "dst": "fn:tools/layout_sheet.py:view3d",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/layout_sheet.py:main",
+   "dst": "fn:tools/plan_layout.py:inputs_digest",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/layout_sheet.py:main",
+   "dst": "fn:tools/viz_layout.py:numbering",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/layout_sheet.py:name",
+   "dst": "fn:tools/viz_layout.py:short_name",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/layout_sheet.py:plan",
+   "dst": "fn:tools/layout_sheet.py:cls",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/layout_sheet.py:plan",
+   "dst": "fn:tools/layout_sheet.py:cls",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/layout_sheet.py:plan",
+   "dst": "fn:tools/layout_sheet.py:dim",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/layout_sheet.py:plan",
+   "dst": "fn:tools/layout_sheet.py:dim",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/layout_sheet.py:plan",
+   "dst": "fn:tools/layout_sheet.py:dim",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/layout_sheet.py:plan",
+   "dst": "fn:tools/layout_sheet.py:dim",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/layout_sheet.py:plan",
+   "dst": "fn:tools/layout_sheet.py:label",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/layout_sheet.py:plan",
+   "dst": "fn:tools/layout_sheet.py:label",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/layout_sheet.py:plan",
+   "dst": "fn:tools/layout_sheet.py:name",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/layout_sheet.py:plan",
+   "dst": "fn:tools/layout_sheet.py:svg",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/layout_sheet.py:plan",
+   "dst": "fn:tools/layout_sheet.py:text",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/layout_sheet.py:plan",
+   "dst": "fn:tools/layout_sheet.py:text",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/layout_sheet.py:view3d",
+   "dst": "fn:tools/layout_sheet.py:cls",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/layout_sheet.py:view3d",
+   "dst": "fn:tools/layout_sheet.py:svg",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/layout_sheet.py:view3d",
+   "dst": "fn:tools/layout_sheet.py:text",
+   "rel": "CALLS"
+  },
+  {
    "src": "fn:tools/midi_reference.py:markdown",
    "dst": "fn:tools/midi_reference.py:controllers",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/patch_guide.py:main",
+   "dst": "fn:tools/layout_sheet.py:jack",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/patch_guide.py:main",
+   "dst": "fn:tools/layout_sheet.py:jack",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/patch_guide.py:main",
+   "dst": "fn:tools/plan_layout.py:inputs_digest",
    "rel": "CALLS"
   },
   {
@@ -7560,6 +7929,16 @@
   {
    "src": "fn:tools/plan_layout.py:pack_surface",
    "dst": "fn:tools/plan_layout.py:box",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/plan_layout.py:patchbay_sheet",
+   "dst": "fn:tools/plan_layout.py:fixed_columns",
+   "rel": "CALLS"
+  },
+  {
+   "src": "fn:tools/plan_layout.py:plan_variant",
+   "dst": "fn:tools/plan_layout.py:bay_links",
    "rel": "CALLS"
   },
   {
@@ -9504,7 +9883,17 @@
   },
   {
    "src": "app:kb-tools",
+   "dst": "file:tools/layout_sheet.py",
+   "rel": "CONTAINS"
+  },
+  {
+   "src": "app:kb-tools",
    "dst": "file:tools/midi_reference.py",
+   "rel": "CONTAINS"
+  },
+  {
+   "src": "app:kb-tools",
+   "dst": "file:tools/patch_guide.py",
    "rel": "CONTAINS"
   },
   {
@@ -11028,6 +11417,66 @@
    "rel": "DEFINES"
   },
   {
+   "src": "file:tools/layout_sheet.py",
+   "dst": "fn:tools/layout_sheet.py:cls",
+   "rel": "DEFINES"
+  },
+  {
+   "src": "file:tools/layout_sheet.py",
+   "dst": "fn:tools/layout_sheet.py:dim",
+   "rel": "DEFINES"
+  },
+  {
+   "src": "file:tools/layout_sheet.py",
+   "dst": "fn:tools/layout_sheet.py:front",
+   "rel": "DEFINES"
+  },
+  {
+   "src": "file:tools/layout_sheet.py",
+   "dst": "fn:tools/layout_sheet.py:inch",
+   "rel": "DEFINES"
+  },
+  {
+   "src": "file:tools/layout_sheet.py",
+   "dst": "fn:tools/layout_sheet.py:jack",
+   "rel": "DEFINES"
+  },
+  {
+   "src": "file:tools/layout_sheet.py",
+   "dst": "fn:tools/layout_sheet.py:label",
+   "rel": "DEFINES"
+  },
+  {
+   "src": "file:tools/layout_sheet.py",
+   "dst": "fn:tools/layout_sheet.py:main",
+   "rel": "DEFINES"
+  },
+  {
+   "src": "file:tools/layout_sheet.py",
+   "dst": "fn:tools/layout_sheet.py:name",
+   "rel": "DEFINES"
+  },
+  {
+   "src": "file:tools/layout_sheet.py",
+   "dst": "fn:tools/layout_sheet.py:plan",
+   "rel": "DEFINES"
+  },
+  {
+   "src": "file:tools/layout_sheet.py",
+   "dst": "fn:tools/layout_sheet.py:svg",
+   "rel": "DEFINES"
+  },
+  {
+   "src": "file:tools/layout_sheet.py",
+   "dst": "fn:tools/layout_sheet.py:text",
+   "rel": "DEFINES"
+  },
+  {
+   "src": "file:tools/layout_sheet.py",
+   "dst": "fn:tools/layout_sheet.py:view3d",
+   "rel": "DEFINES"
+  },
+  {
    "src": "file:tools/midi_reference.py",
    "dst": "fn:tools/midi_reference.py:controllers",
    "rel": "DEFINES"
@@ -11035,6 +11484,16 @@
   {
    "src": "file:tools/midi_reference.py",
    "dst": "fn:tools/midi_reference.py:markdown",
+   "rel": "DEFINES"
+  },
+  {
+   "src": "file:tools/patch_guide.py",
+   "dst": "fn:tools/patch_guide.py:main",
+   "rel": "DEFINES"
+  },
+  {
+   "src": "file:tools/plan_layout.py",
+   "dst": "fn:tools/plan_layout.py:bay_links",
    "rel": "DEFINES"
   },
   {
@@ -11055,6 +11514,11 @@
   {
    "src": "file:tools/plan_layout.py",
    "dst": "fn:tools/plan_layout.py:fit",
+   "rel": "DEFINES"
+  },
+  {
+   "src": "file:tools/plan_layout.py",
+   "dst": "fn:tools/plan_layout.py:fixed_columns",
    "rel": "DEFINES"
   },
   {
@@ -11805,6 +12269,16 @@
   {
    "src": "doc:docs/about/runbook.md#the-knowledge-graph-and-the-power-budget",
    "dst": "file:tools/check_physical.py",
+   "rel": "DOCUMENTS"
+  },
+  {
+   "src": "doc:docs/about/runbook.md#the-knowledge-graph-and-the-power-budget",
+   "dst": "file:tools/layout_sheet.py",
+   "rel": "DOCUMENTS"
+  },
+  {
+   "src": "doc:docs/about/runbook.md#the-knowledge-graph-and-the-power-budget",
+   "dst": "file:tools/patch_guide.py",
    "rel": "DOCUMENTS"
   },
   {
@@ -14104,6 +14578,20 @@
    "rel": "USES_TERM",
    "count": 1,
    "label": "keyboard"
+  },
+  {
+   "src": "file:tools/layout_sheet.py",
+   "dst": "term:roll",
+   "rel": "USES_TERM",
+   "count": 1,
+   "label": "roll"
+  },
+  {
+   "src": "file:tools/patch_guide.py",
+   "dst": "term:midi-thru",
+   "rel": "USES_TERM",
+   "count": 1,
+   "label": "thru"
   },
   {
    "src": "file:tools/plan_layout.py",

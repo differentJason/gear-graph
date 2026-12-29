@@ -353,6 +353,12 @@
   "visibility": "public"
  },
  {
+  "id": "cat:patchbay",
+  "name": "patchbay",
+  "type": "category",
+  "visibility": "public"
+ },
+ {
   "id": "cat:pedal-distortion",
   "name": "pedal-distortion",
   "type": "category",
@@ -1248,8 +1254,22 @@
   "visibility": "public"
  },
  {
+  "id": "file:tools/layout_sheet.py",
+  "name": "tools/layout_sheet.py",
+  "role": "python",
+  "type": "code_file",
+  "visibility": "public"
+ },
+ {
   "id": "file:tools/midi_reference.py",
   "name": "tools/midi_reference.py",
+  "role": "python",
+  "type": "code_file",
+  "visibility": "public"
+ },
+ {
+  "id": "file:tools/patch_guide.py",
+  "name": "tools/patch_guide.py",
   "role": "python",
   "type": "code_file",
   "visibility": "public"
@@ -1526,7 +1546,7 @@
   "name": "main",
   "role": "python",
   "type": "function",
-  "value": 194,
+  "value": 203,
   "visibility": "public"
  },
  {
@@ -3450,6 +3470,102 @@
   "visibility": "public"
  },
  {
+  "id": "fn:tools/layout_sheet.py:cls",
+  "name": "cls",
+  "role": "python",
+  "type": "function",
+  "value": 56,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/layout_sheet.py:dim",
+  "name": "dim",
+  "role": "python",
+  "type": "function",
+  "value": 88,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/layout_sheet.py:front",
+  "name": "front",
+  "role": "python",
+  "type": "function",
+  "value": 212,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/layout_sheet.py:inch",
+  "name": "inch",
+  "role": "python",
+  "type": "function",
+  "value": 35,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/layout_sheet.py:jack",
+  "name": "jack",
+  "role": "python",
+  "type": "function",
+  "value": 46,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/layout_sheet.py:label",
+  "name": "label",
+  "role": "python",
+  "type": "function",
+  "value": 65,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/layout_sheet.py:main",
+  "name": "main",
+  "role": "python",
+  "type": "function",
+  "value": 298,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/layout_sheet.py:name",
+  "name": "name",
+  "role": "python",
+  "type": "function",
+  "value": 41,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/layout_sheet.py:plan",
+  "name": "plan",
+  "role": "python",
+  "type": "function",
+  "value": 101,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/layout_sheet.py:svg",
+  "name": "svg",
+  "role": "python",
+  "type": "function",
+  "value": 97,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/layout_sheet.py:text",
+  "name": "text",
+  "role": "python",
+  "type": "function",
+  "value": 60,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/layout_sheet.py:view3d",
+  "name": "view3d",
+  "role": "python",
+  "type": "function",
+  "value": 139,
+  "visibility": "public"
+ },
+ {
   "id": "fn:tools/midi_reference.py:controllers",
   "name": "controllers",
   "role": "python",
@@ -3463,6 +3579,22 @@
   "role": "python",
   "type": "function",
   "value": 14,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/patch_guide.py:main",
+  "name": "main",
+  "role": "python",
+  "type": "function",
+  "value": 31,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/plan_layout.py:bay_links",
+  "name": "bay_links",
+  "role": "python",
+  "type": "function",
+  "value": 236,
   "visibility": "public"
  },
  {
@@ -3494,7 +3626,15 @@
   "name": "fit",
   "role": "python",
   "type": "function",
-  "value": 320,
+  "value": 364,
+  "visibility": "public"
+ },
+ {
+  "id": "fn:tools/plan_layout.py:fixed_columns",
+  "name": "fixed_columns",
+  "role": "python",
+  "type": "function",
+  "value": 212,
   "visibility": "public"
  },
  {
@@ -3526,7 +3666,7 @@
   "name": "main",
   "role": "python",
   "type": "function",
-  "value": 327,
+  "value": 371,
   "visibility": "public"
  },
  {
@@ -3534,7 +3674,7 @@
   "name": "midi_plan",
   "role": "python",
   "type": "function",
-  "value": 209,
+  "value": 246,
   "visibility": "public"
  },
  {
@@ -3566,7 +3706,7 @@
   "name": "plan_variant",
   "role": "python",
   "type": "function",
-  "value": 243,
+  "value": 280,
   "visibility": "public"
  },
  {
@@ -3574,7 +3714,7 @@
   "name": "power_plan",
   "role": "python",
   "type": "function",
-  "value": 222,
+  "value": 259,
   "visibility": "public"
  },
  {
@@ -4584,6 +4724,16 @@
   "in_use": true,
   "manufacturer": "Behringer",
   "name": "Behringer Hell Babe",
+  "status": "owned",
+  "type": "item",
+  "visibility": "public"
+ },
+ {
+  "category": "patchbay",
+  "id": "item:behringer-px3000",
+  "in_use": true,
+  "manufacturer": "Behringer",
+  "name": "Behringer Ultrapatch Pro PX3000",
   "status": "owned",
   "type": "item",
   "visibility": "public"
